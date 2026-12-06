@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Design: every module ≥90% statement coverage - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Design: every module \u226590% statement coverage";
+        var mkdocs_page_input_path = "superpowers/specs/2026-12-05-module-coverage-floor-design.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Design: every module ≥90% statement coverage</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="design-every-module-90-statement-coverage">Design: every module ≥90% statement coverage</h1>
+<p>Date: 2026-12-05
+Status: approved 2026-12-05 (maintainer); campaign executing via subagent-driven development
+Scope: the 109 measured modules of <code>apps/predbat/*.py</code> (as reported by <code>coverage/run_cov</code>)</p>
+<h2 id="intent-and-why">Intent and why</h2>
+<p>The maintainer wants every module to reach ≥90% statement coverage. The aggregate is
+healthy — 91.4% overall (6,355 uncovered of 73,886 statements, full run of 2026-12-05) —
+but the aggregate hides the distribution: 27 modules sit under 90%, some far under
+(stromligning.py 9%, annual_http.py 12%, plugin_system.py 18%). A per-module floor stops
+any one module rotting to a tenth of its statements uncovered while the headline stays green.</p>
+<p>Baseline (full run 2026-12-05, <code>coverage/cov_run_full.log</code> + <code>coverage/htmlcov/</code>):</p>
+<ul>
+<li>109 modules measured; 27 under 90% by display-rounded percentages; 2,840 uncovered
+  statements across them. On exact statement counts the under-floor set is <strong>30</strong> modules
+  (decision 7) — the display rounds 89.5–89.9% up to "90%".</li>
+<li>Two of the 27 are protobuf-generated (<code>gateway_status_pb2.py</code> 27%,
+  <code>enphase_livestream_pb2.py</code> 31%) — excluded from measurement, not tested (see Goals).</li>
+<li>The table below lists 25 (display-rounded basis); the exact-count set adds five more
+  (decision 7). The 25 carry 2,780 uncovered statements between them. web.py alone is 979 —
+  more than the next four combined. Most of the rest sit at 84–89%: a few test cases from
+  the bar, not a rewrite.</li>
+<li>Modules already ≥90% hold another 3,515 uncovered statements. Out of scope: the goal is a
+  per-module floor, not a global raise.</li>
+</ul>
+<h2 id="goals">Goals</h2>
+<ol>
+<li>Every measured module ≥90% statement coverage, measured exactly (covered/total ≥ 0.90
+   on statement counts, not the rounded percentage the HTML report displays). The
+   campaign's finish line is the <strong>fixed 30-module exact-count backlog</strong> of the 2026-12-05
+   baseline (decision 7);
+   after the campaign the enforcement check makes ≥90% a <strong>dynamic property of main</strong> —
+   any module drifting below is caught and fixed as maintenance, not campaign scope.</li>
+<li><code>gateway_status_pb2.py</code> and <code>enphase_livestream_pb2.py</code> excluded from measurement via
+   the omit list in <code>coverage/run_cov</code>. Generated code; testing it is coverage theatre.</li>
+<li>At campaign end, a check that enforces the floor so it does not rot back (wiring in
+   Enforcement below).</li>
+</ol>
+<h2 id="non-goals">Non-goals</h2>
+<ul>
+<li>Modules already ≥90% stay as they are.</li>
+<li>100% coverage anywhere; branch coverage (the report shows a branch column; the floor is
+  statements only).</li>
+<li>Reworking test infrastructure beyond registering new tests: <code>TEST_REGISTRY</code>,
+  <code>select_tests.py</code>, <code>run_shuffle</code>, the fake-cloud harnesses stay as they are.</li>
+</ul>
+<h2 id="anti-goals-what-would-make-this-a-failure-even-if-it-technically-works">Anti-goals (what would make this a failure even if it technically works)</h2>
+<ul>
+<li><strong>Coverage theatre.</strong> Tests that exist only to move a line number. Every new test asserts
+  real behaviour. If a test can only exist to cover a line, that is a signal the code is
+  dead or needs reshaping — say so instead of writing the test.</li>
+<li><strong>Silent exclusions.</strong> Omitting real code from measurement to hit the floor. Exclusions
+  are limited to generated files and are recorded here and in <code>run_cov</code>.</li>
+<li><strong>CI-time regression.</strong> The quick suite is what CI runs on every PR, and its runtime is
+  recently-won ground (PRs #6415, #6417, #6436 moved work to slow or made it cheaper).
+  New tests respect the quick/slow split: a new test defaults to quick unless it needs the
+  kernel or is heavy. Budget (my call): the campaign inflates the quick suite's wall time
+  by no more than ~10% over its 2026-12-05 baseline; beyond that, tests move to slow.
+  Tracked with the existing <code>--timings-out</code> mechanism.</li>
+</ul>
+<h2 id="constraints">Constraints</h2>
+<ul>
+<li>Tests run with <code>coverage/</code> as the working directory; new tests register in
+  <code>TEST_REGISTRY</code> (<code>apps/predbat/unit_test.py</code> ~line 643) as
+  <code>(name, function, description, slow)</code>.</li>
+<li>Docstrings on every function and class (repo convention, enforced by interrogate).</li>
+<li>Test-order independence: each test gets its own <code>PredBat</code> via <code>create_predbat()</code>;
+  module-level state that leaks between tests is a known hazard (issue #5079). New tests
+  must not depend on run order; <code>./run_shuffle --hunt --quick</code> if a failure looks
+  order-dependent.</li>
+<li>pre-commit: black (line-length 256), ruff (F401,E713,F811,E722,F821,F841,E712,B007,B006),
+  cspell (en-GB dictionary), trailing-whitespace/end-of-file fixers.</li>
+<li>CI runs <code>unit_test.py --quick --jobs 4</code> with <code>PREDBAT_KERNEL_REQUIRED=1</code>; kernel binaries
+  are committed and verified. Tests touching kernel behaviour need the built kernel
+  (<code>apps/predbat/build_kernel.sh</code>); stale kernel binaries are a documented trap
+  (<code>tools/debug-journal.md</code>).</li>
+<li>Upstream is <code>springfall2008/batpred</code>; work lands via PR.</li>
+</ul>
+<h2 id="approaches-considered">Approaches considered</h2>
+<ol>
+<li><strong>Smallest-first (chosen).</strong> Knock out the small gaps first, building the per-module
+   triage rhythm and shrinking the under-90 count fast; middle band next; web.py last,
+   with full context. Momentum early; the hard web.py decisions get made warmed up.</li>
+<li><strong>Biggest-first.</strong> Attack web.py's 979 while there is slack, then cascade down. Gets the
+   hardest module out of the way, but it is a slog before anything visibly improves, and the
+   triage rhythm gets learned on the worst module instead of the easiest.</li>
+<li><strong>By area.</strong> All inverter integrations together (one fake-cloud pattern reused), then the
+   web layer, then annual. Best pattern reuse, but the under-90 count stays high longest and
+   the campaign's progress is hardest to see.</li>
+</ol>
+<p>Chosen: 1. The ordering below is by uncovered-statement count, ascending.</p>
+<h2 id="the-per-module-rhythm">The per-module rhythm</h2>
+<p>For each module under the floor, in order:</p>
+<ol>
+<li><strong>Measure.</strong> The module's page in <code>coverage/htmlcov/</code> lists every uncovered line.</li>
+<li><strong>Triage</strong> each uncovered region into: testable logic → tests; dead/unreachable code →
+   delete (counts toward the floor and shrinks the codebase); structurally untestable glue →
+   surface it to the maintainer, never silently exclude.</li>
+<li><strong>Write tests</strong> following existing patterns: fake-cloud harnesses for integrations
+   (<code>teslemetry_fake_cloud.py</code>, <code>gecloud_fake_cloud.py</code>, giv-cloud-server), handler stubs for
+   the web layer, <code>create_predbat()</code> for engine behaviour.</li>
+<li><strong>Register</strong> each test in <code>TEST_REGISTRY</code>; mark slow only if it genuinely is slow.</li>
+<li><strong>Verify.</strong> Full-suite coverage run (≈23 min) for the batch; confirm the module is
+   ≥90% exactly before moving on. Runs happen in the background while the next module is
+   triaged.</li>
+</ol>
+<h3 id="order-ascending-uncovered-statements-generated-files-excluded">Order (ascending uncovered statements; generated files excluded)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>Missing</th>
+<th>Currently</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>annual_http.py</td>
+<td>14</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>energydataservice.py</td>
+<td>17</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>predbat_metrics.py</td>
+<td>19</td>
+<td>87%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>annual_job.py</td>
+<td>20</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>temperature.py</td>
+<td>23</td>
+<td>87%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>alertfeed.py</td>
+<td>30</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>annual_load.py</td>
+<td>30</td>
+<td>84%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>chat_tools.py</td>
+<td>40</td>
+<td>89%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>hass.py</td>
+<td>47</td>
+<td>71%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>futurerate.py</td>
+<td>54</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>11</td>
+<td>stromligning.py</td>
+<td>61</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>storage.py</td>
+<td>67</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>13</td>
+<td>compare.py</td>
+<td>67</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>14</td>
+<td>web_chat.py</td>
+<td>68</td>
+<td>85%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>axle.py</td>
+<td>77</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>16</td>
+<td>plugin_system.py</td>
+<td>85</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>17</td>
+<td>load_ml_component.py</td>
+<td>94</td>
+<td>85%</td>
+</tr>
+<tr>
+<td>18</td>
+<td>deye.py</td>
+<td>98</td>
+<td>89%</td>
+</tr>
+<tr>
+<td>19</td>
+<td>annual.py</td>
+<td>134</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>agent_tools.py</td>
+<td>143</td>
+<td>83%</td>
+</tr>
+<tr>
+<td>21</td>
+<td>web_mcp.py</td>
+<td>145</td>
+<td>76%</td>
+</tr>
+<tr>
+<td>22</td>
+<td>chat.py</td>
+<td>147</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>23</td>
+<td>kraken.py</td>
+<td>148</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>24</td>
+<td>userinterface.py</td>
+<td>173</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>25</td>
+<td>web.py</td>
+<td>979</td>
+<td>77%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rounding correction (decision 7):</strong> the table's percentages are htmlcov's display-rounded
+values. Five modules that display as 90% measure under the floor on exact statement counts
+and join the campaign: sigenergy 89.77% (198 missing), growatt 89.80% (127), components
+89.56% (26), carbon 89.52% (11), live_display 89.90% (10). The campaign's finish line is
+the exact-count set (30 modules at baseline), not this table.</p>
+<p>Notes on the embarrassing trio — stromligning.py (9%), annual_http.py (12%),
+plugin_system.py (18%): triage first. A module this untested may be experimental, dead, or
+simply new; deletion or an honest "WIP, excluded until it has users" beats ten theatre
+tests. plugin_system.py is an extension point — whether it deserves tests depends on
+whether anything plugs into it yet.</p>
+<h3 id="measurement-and-the-floor-definition">Measurement and the floor definition</h3>
+<ul>
+<li>The floor is measured by a <strong>full</strong> run (<code>./run_cov</code> with no <code>--quick</code>), because <code>--quick</code>
+  skips slow tests and would report lower per-module numbers than the floor is defined
+  against. The enforcement check must run the same suite shape.</li>
+<li>Exact counts come from the coverage data (htmlcov <code>data-ratio="covered total"</code> cells or
+  the <code>.coverage</code> sqlite), not the rounded display percentages.</li>
+</ul>
+<h3 id="enforcement-campaign-end">Enforcement (campaign end)</h3>
+<ul>
+<li>A check script (new, in <code>tools/</code> or <code>coverage/</code>) that reads a full-run coverage result and
+  fails listing any measured module under 90%, with the generated files omitted.</li>
+<li><strong>Sequencing (my call):</strong> the check lands in the campaign's <em>final</em> PR, when every module
+  is already ≥90%, so main's nightly is green from day one — no transition exemption list,
+  no weeks of red. (Landing it with the first module PR would fail nightly for every
+  not-yet-fixed module.)</li>
+<li><strong>Wiring (decided, maintainer may revisit):</strong> nightly-only to start — <code>code-quality.yml</code>
+  already has a nightly schedule on main, and a full-suite coverage run per PR would add
+  ≈23 minutes to every PR. A PR gate can follow once the floor is real and the nightly has
+  proven the check.</li>
+</ul>
+<h3 id="where-the-work-happens">Where the work happens</h3>
+<p>A git worktree at <code>.worktrees/coverage-90-floor</code>, on per-batch branches
+(<code>coverage/small-modules</code>, <code>coverage/integrations</code>, <code>coverage/annual-ml</code>,
+<code>coverage/chat-agent</code>, <code>coverage/web-layer</code>, <code>coverage/enforcement</code>), each cut from fresh
+<code>origin/main</code> (or stacked while the previous campaign branch is unmerged) — the repo's
+established convention for parallel efforts, and it leaves the main checkout on its current
+branch untouched. (My call; the repo already uses
+<code>.worktrees/</code> for solis-discovery, board-memory and friends.)</p>
+<h2 id="resolved-decisions">Resolved decisions</h2>
+<p>Builder check ran 2026-12-05 and raised five questions; all resolved:</p>
+<ol>
+<li><strong>PR shape (maintainer, 2026-12-05): area-grouped.</strong> ~5–6 PRs: small-modules batch,
+   integrations batch, web layer, annual batch, enforcement PR last. Each PR independently
+   green; upstream merges one at a time.</li>
+<li><strong>Frozen vs dynamic floor (my call):</strong> campaign finish line is the fixed 30-module
+   exact-count backlog (decision 7); post-campaign the check makes ≥90% dynamic on main
+   (see Goals).</li>
+<li><strong>Enforcement sequencing and wiring (my call / decided):</strong> check lands in the final PR;
+   nightly-only to start (see Enforcement).</li>
+<li><strong>The embarrassing trio (builder-verified, settled):</strong> stromligning.py, annual_http.py
+   and plugin_system.py are all live, user-facing code — fetch.py, predbat.py and
+   annual_load.py import them — so deletion is off the table; they get real tests like
+   everything else.</li>
+<li><strong>Exclusion authority for real code (my call):</strong> none by default. If web.py triage finds
+   genuinely untestable glue, each exclusion is brought to the maintainer individually with
+   justification, recorded here, and marked in code with <code># pragma: no cover</code> (travels with
+   the code, unlike an omit-list entry). The omit list stays limited to the generated files.</li>
+<li><strong>Quick-suite budget (my call):</strong> ≤ ~10% wall-time growth over the 2026-12-05 baseline
+   (see Anti-goals).</li>
+<li><strong>The exact-count finish line is 30 modules (controller ruling F6, during execution).</strong>
+   The 25-module table above was built from display-rounded percentages; five modules that
+   display as 90% measure under the floor on exact statement counts and join the campaign:
+   sigenergy 89.77% (198 missing), growatt 89.80% (127), components 89.56% (26), carbon
+   89.52% (11), live_display 89.90% (10). Placement: growatt and sigenergy join the
+   integrations batch; components, carbon and live_display join small-modules. Sigenergy is
+   borderline across tree states (89.77% on the campaign baseline vs 90.44% on the older
+   run that produced the table), so the integrations batch aims for margin on it, not a
+   90.01% pass.</li>
+</ol>
+<h2 id="whats-left-to-the-builder">What's left to the builder</h2>
+<ul>
+<li>Per-module triage outcomes (test / delete / reshape) — decided inside the rhythm above;
+  anything deleted or excluded-with-justification is recorded here as it happens.</li>
+<li>The exact area-group boundaries for the PRs (proposed in the plan).</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

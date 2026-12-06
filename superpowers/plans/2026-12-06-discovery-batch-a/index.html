@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>SolaX, Enphase and Growatt through discovery: Implementation Plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "SolaX, Enphase and Growatt through discovery: Implementation Plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-06-discovery-batch-a.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">SolaX, Enphase and Growatt through discovery: Implementation Plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="solax-enphase-and-growatt-through-discovery-implementation-plan">SolaX, Enphase and Growatt through discovery: Implementation Plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> The discovery coordinator configures SolaX Cloud, Enphase and Growatt inverters from their records, with
+the old <code>automatic_config()</code> writes kept as <code>_legacy_bindings()</code> and a passive checker logging any difference.</p>
+<p><strong>Architecture:</strong> The recipe Solis Cloud used (<code>solis.py</code> <code>automatic_config</code>, <code>_automatic_options</code>,
+<code>check_automatic_config</code>, <code>_check_automatic_config</code>, <code>_legacy_bindings</code>), applied to each component with its own
+exceptions. One task per component, each on its own branch from <code>main</code> and its own PR.</p>
+<p><strong>Tech Stack:</strong> Python 3, Predbat component framework, <code>coordinator.py</code> / <code>bindings.py</code>, the repo's own test runner.</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-06-discovery-batch-a-design.md</code></p>
+<h2 id="global-constraints">Global Constraints</h2>
+<ul>
+<li>Line length 256 (Black), 250 (Flake8); a docstring on every new function and class (<code>interrogate</code> 100%).</li>
+<li>British English in code, comments and docs (CSpell <code>en-gb</code>); add new words to <code>.cspell/custom-dictionary-workspace.txt</code>.</li>
+<li><code>lower_case_with_underscores</code> names. Never <code>git stash</code> in this checkout.</li>
+<li>Tests run from <code>coverage/</code> with output saved to a file, then read: <code>./run_all --test &lt;name&gt; &gt; /tmp/... 2&gt;&amp;1</code>.</li>
+<li>Commits end with <code>Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</code>.</li>
+<li><code>automatic_config()</code> never raises. It returns True once opted in; <code>run()</code> calls it every cycle while
+  <code>self.automatic and not self.automatic_config_done</code> (set from its return), not only on the first cycle.</li>
+<li>No inverter Predbat can drive is an error (maintainer, 6 Dec 2026): for SolaX and Enphase, while <code>automatic</code> is on
+  and there is nothing to configure, <code>run()</code> files its report, logs the warning once, and returns False (the
+  component is unhealthy and retried, as today). Growatt is unchanged: it never failed for this.</li>
+<li>With no coordinator it logs once <code>"Warn: &lt;Name&gt;: automatic configuration needs the discovery coordinator, which is not available - no inverter is configured"</code> and returns False.</li>
+<li>The checker follows Solis's contract: synchronous, no I/O, never raises (a failure is one Info line and <code>[]</code>),
+  each distinct line logged once per process (<code>_log_check_once</code>), Info where <code>apps.yaml</code> gives the slot a value for a
+  kept setting, Warn otherwise, and <code>"&lt;Name&gt;: discovery configuration matches the previous automatic configuration"</code>
+  when there is no Warn. Invert flags are compared as bools; summed settings by the entities they count.</li>
+<li>No <code>reset_settings</code> for any of the three.</li>
+<li>Each component's existing tests that assert on what <code>automatic_config()</code> wrote now read the old configuration
+  through a test helper <code>_apply_legacy(component)</code> that writes <code>_legacy_bindings()</code> with <code>set_arg</code> (Growatt:
+  <code>set_arg_auto</code>, <code>export_limit</code> with <code>overwrite=False</code>), as <code>tests/test_solis.py:1305</code> does. Their assertions stay as
+  they are. Contract tests that compare a record with <code>capture_automatic_config()</code> compare it with
+  <code>_legacy_bindings()</code> instead.</li>
+<li>Acceptance tests go in each component's own test module (not <code>test_discovery_automatic.py</code>), so the three PRs do
+  not conflict. They build a real component on <code>MockBase</code> with a real <code>Coordinator</code> through
+  <code>mock_base.CoordinatorHarness</code>, as <code>tests/test_discovery_automatic.py</code> <code>_solis_site()</code> does, and assert args equal
+  <code>_legacy_bindings()</code> under the rules above with no checker Warn.</li>
+</ul>
+<h2 id="review-focus">Review Focus</h2>
+<ol>
+<li>A restart where SolaX's cached <code>plant_inverters</code> (from <code>load_static_info</code>) names plants before their first realtime poll: the record and the legacy bindings must agree on slot order, and nothing configures from half-read data.</li>
+<li>Enphase schedules (CFG/DTG support) read on a later cycle than the battery capacity: the component must opt in on that later cycle, not never.</li>
+<li>Growatt energy counters arriving for one device a cycle after the other: no partial total is ever bound, and the full total is bound once both report.</li>
+<li>A user's <code>apps.yaml</code> that already holds a full SolaX/Enphase/Growatt configuration (from the old cloud writes being saved in a template): every slot keeps its place and the checker stays quiet.</li>
+<li><code>automatic</code> switched off: none of the three opts in, reports still filed, nothing written.</li>
+</ol>
+<hr />
+<h3 id="task-1-solax-cloud">Task 1: SolaX Cloud</h3>
+<p>Branch <code>feat/solax-discovery</code> (already created from <code>main</code>); this branch also carries the spec and this plan.</p>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/solax.py</code> (<code>automatic_config</code> <code>:625-700</code>, <code>run</code> <code>:3281-3285</code>; add <code>_legacy_bindings</code>, <code>check_automatic_config</code>, <code>_check_automatic_config</code>, <code>_log_check_once</code>, <code>_warn_check</code>, <code>_check_manual_solax_slots</code>)
+- Modify: <code>apps/predbat/tests/test_solax.py</code> (<code>_solax_discovery_tests</code> <code>:168-292</code>, <code>test_battery_power_config_main</code> <code>:6932+</code>, <code>test_automatic_config_main</code> <code>:7302-7445</code>, <code>test_run_main</code> Test 6 <code>:7778-7803</code>)
+- Modify: <code>docs/components.md</code> (SolaX section and the converted list), <code>docs/discovery-catalogue.md</code> (converted list)
+- Add: <code>docs/superpowers/specs/2026-12-06-discovery-batch-a-design.md</code>, <code>docs/superpowers/plans/2026-12-06-discovery-batch-a.md</code></p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>SOLAX_MODBUS_INVERTER_TYPES = ("sx4", "solax")</code> (module constant); <code>SolaxAPI._legacy_bindings(self) -&gt; dict</code>;
+  <code>SolaxAPI.automatic_config(self) -&gt; bool</code> (async); <code>SolaxAPI.check_automatic_config(self, slots) -&gt; list</code>;
+  <code>SolaxAPI.automatic_config_done: bool</code>, <code>automatic_unavailable_warned: bool</code>, <code>automatic_check_logged: set</code>.
+- Device ids: <code>"solax:{first inverter serial of the plant}"</code>, plants in <code>_discovery_plants()</code> order.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong> in <code>tests/test_solax.py</code>, registered in <code>run_solax_tests</code>:</li>
+<li><code>test_solax_legacy_bindings_one_and_two_plants</code>: <code>_legacy_bindings()</code> for the existing 1- and 2-plant fixtures
+    has <code>inverter_type == ["SolaxCloud"] * n</code>, <code>num_inverters == n</code>, <code>battery_power_invert == ["True"] * n</code>,
+    <code>battery_min_soc == [10] * n</code>, <code>battery_temperature_history</code> a scalar naming plant 0's sensor; <code>{}</code> when no plant
+    has both an inverter and a battery.</li>
+<li><code>test_solax_automatic_config_opts_in</code>: with <code>allow_automatic_config</code> and <code>refresh_discovery</code> replaced by recorders,
+    <code>automatic_config()</code> returns True, calls <code>allow_automatic_config()</code> with no keywords, then <code>refresh_discovery()</code>
+    once, and calls no <code>set_arg</code>/<code>set_arg_auto</code>.</li>
+<li><code>test_solax_automatic_config_no_battery_plant</code>: returns False, never raises, logs the Warn line once across two
+    calls; <code>run(0, first=True)</code> returns False, the report is filed, and <code>update_success_timestamp</code> did not run.</li>
+<li><code>test_solax_no_coordinator_warns_once</code>: <code>allow_automatic_config</code> answering False twice gives one Warn line.</li>
+<li><code>test_solax_run_asks_until_opted_in</code>: <code>run()</code> calls <code>automatic_config</code> on cycles 1 and 2 when the first answers
+    False, and not on cycle 3 after the second answered True.</li>
+<li>Acceptance (<code>_solax_site(plants, apps_yaml=None, gecloud_records=None) -&gt; (base, api, log_lines)</code>):
+    <code>test_accept_solax_one_plant</code>, <code>test_accept_solax_two_plants</code> (args equal the legacy bindings, checker quiet);
+    <code>test_accept_solax_manual_slot_kept</code> (an <code>apps.yaml</code> GivTCP-style slot 0 stays slot 0, SolaX takes slot 1);
+    <code>test_accept_solax_leftover_modbus_slot_warns</code> (an <code>apps.yaml</code> slot with <code>inverter_type: SX4</code> gives one Warn naming
+    that slot); <code>test_accept_solax_after_gecloud_checker_quiet</code> (opted-in GE Cloud records holding slot 0 carry
+    <code>battery_temperature_history</code>; SolaX's checker does not compare it and stays quiet).</li>
+<li>Checker: <code>test_solax_checker_warns_on_difference</code> (change <code>base.args["reserve"][0]</code> after configuring → one Warn
+    naming <code>reserve[0]</code>); <code>test_solax_checker_never_raises</code> (a <code>_legacy_bindings</code> that raises → <code>[]</code> and one Info line).</li>
+<li>[ ] <strong>Step 2: Run them and watch them fail.</strong> <code>cd coverage &amp;&amp; ./run_all --test solax &gt; /tmp/solax.log 2&gt;&amp;1</code>; Expected: the new tests fail (<code>_legacy_bindings</code> missing, <code>automatic_config</code> raising or writing).</li>
+<li>[ ] <strong>Step 3: Implement.</strong></li>
+<li><code>_legacy_bindings()</code> is today's writes as a dict. <code>{}</code> replaces the <code>ValueError</code>.</li>
+<li><code>automatic_config()</code> and <code>run()</code> follow the Global Constraints. The no-plant Warn line reuses the old
+    <code>ValueError</code> text after <code>"Warn: SolaX API: "</code>.</li>
+<li>The checker is Solis's shape, with three differences. It maps legacy index <em>i</em> to the slot of
+    <code>"solax:{serial}"</code>. It skips <code>battery_temperature_history</code> when any non-SolaX discovered device holds a slot below
+    SolaX's first, as <code>gateway.py</code> <code>_check_automatic_config</code> (<code>site_elsewhere</code>) does. And
+    <code>_check_manual_solax_slots()</code> warns for each slot not given to a SolaX record whose <code>inverter_type</code> lowercased is
+    in <code>SOLAX_MODBUS_INVERTER_TYPES</code>, with the docstring note that this warning outlives the checker.</li>
+<li>[ ] <strong>Step 4: Move the existing tests to <code>_apply_legacy(api)</code>.</strong></li>
+<li><code>test_automatic_config_main</code> Test 4 expects <code>_legacy_bindings() == {}</code> in place of <code>ValueError</code>.</li>
+<li>The <code>:275-292</code> test asserts that the report is filed and that <code>run()</code> returns False.</li>
+<li><code>test_run_main</code> Test 6 asserts that <code>automatic_config</code> is called while not done.</li>
+<li>The contract check at <code>:206-216</code> compares the record with <code>_legacy_bindings()</code>.</li>
+<li>[ ] <strong>Step 5: Run and pass.</strong> <code>./run_all --test solax &gt; /tmp/solax.log 2&gt;&amp;1</code>; Expected: all pass. Then <code>./run_all --quick &gt; /tmp/quick.log 2&gt;&amp;1</code>; Expected: no failures.</li>
+<li>[ ] <strong>Step 6: Docs.</strong></li>
+<li>The <code>docs/components.md</code> SolaX section says configuration comes through discovery, that manual slots are kept, and that a leftover SX4 slot is warned about.</li>
+<li>Add SolaX Cloud to the converted lists in <code>docs/components.md</code> and <code>docs/discovery-catalogue.md</code>.</li>
+<li>[ ] <strong>Step 7: Commit</strong> spec, plan, code, tests and docs: <code>feat(solax): SolaX Cloud configured through discovery</code>. Run <code>cd coverage &amp;&amp; ./run_pre_commit</code> first; Expected: every hook passes.</li>
+</ul>
+<h3 id="task-2-enphase">Task 2: Enphase</h3>
+<p>Branch <code>feat/enphase-discovery</code>, from <code>origin/main</code> (<code>git checkout -b feat/enphase-discovery origin/main</code>).</p>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/enphase.py</code> (<code>automatic_config</code> <code>:1515-1566</code>, <code>run</code> <code>:490-500</code>; add <code>_configure_blocker</code>, <code>_automatic_options</code>, <code>_legacy_bindings</code>, the checker methods)
+- Modify: <code>apps/predbat/tests/test_enphase_api.py</code> (<code>:1023-1051</code>, <code>:1054</code>, <code>:1070</code>, <code>:1271-1290</code>, <code>:2677</code>, <code>:2686</code>, <code>:2712</code>)
+- Modify: <code>docs/components.md</code>, <code>docs/discovery-catalogue.md</code></p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>EnphaseAPI._configure_blocker(self) -&gt; str | None</code> (the old <code>ValueError</code> message, or None when the site
+  can be configured); <code>_automatic_options(self) -&gt; dict</code> (<code>{"skip_settings": ("pv_today", "pv_power")}</code> under
+  <code>automatic_ignore_pv</code>, else <code>{}</code>); <code>_legacy_bindings(self) -&gt; dict</code> (<code>{}</code> whenever <code>_configure_blocker()</code> is not
+  None); <code>automatic_config(self) -&gt; bool</code>; <code>check_automatic_config(self, slots) -&gt; list</code>.
+- Device id: <code>"enphase:{gateway_serial(self.today.get(site_id))}"</code>, one slot.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong> in <code>tests/test_enphase_api.py</code>, registered in <code>run_enphase_api_tests</code>:</li>
+<li><code>test_enphase_opts_in_only_with_cfg_and_dtg</code>:<ul>
+<li>No CFG means <code>automatic_config()</code> returns False and <code>allow_automatic_config</code> is not called.</li>
+<li>No DTG gives the same result.</li>
+<li>With both, it opts in with <code>_automatic_options()</code>.</li>
+<li>The Warn line <code>"Warn: Enphase: Automatic configuration skipped - &lt;reason&gt;"</code> is logged once per reason across repeated calls.</li>
+</ul>
+</li>
+<li><code>test_enphase_opts_in_when_schedules_arrive_later</code>: cycle 1 has no schedules (not opted in), cycle 2 has CFG and DTG supported (opted in).</li>
+<li><code>test_enphase_ignore_pv_skips_pv</code>: <code>_automatic_options() == {"skip_settings": ("pv_today", "pv_power")}</code>.</li>
+<li><code>test_run_no_battery_returns_false_without_raising</code> keeps its name and assertion: <code>run()</code> returns False.</li>
+<li><code>test_enphase_run_without_dtg_is_an_error</code>: with automatic on and no DTG, <code>run()</code> returns False, the report is filed and the Warn is logged once over two cycles; once DTG is supported a later <code>run()</code> opts in and returns True.</li>
+<li>Acceptance (<code>_enphase_site(cfg=True, dtg=True, ignore_pv=False, apps_yaml=None)</code>):<ul>
+<li><code>test_accept_enphase_one_site</code>: args match the legacy bindings and the checker is quiet.</li>
+<li><code>test_accept_enphase_ignore_pv_keeps_user_pv</code>: <code>apps.yaml</code> <code>pv_today</code> and <code>pv_power</code> are kept.</li>
+<li><code>test_accept_enphase_manual_slot_kept</code>.</li>
+<li><code>test_accept_enphase_without_dtg_configures_nothing</code>: args equal <code>apps.yaml</code>, with no <code>inverter_type</code> written.</li>
+</ul>
+</li>
+<li>Checker: <code>test_enphase_checker_warns_on_difference</code>, <code>test_enphase_checker_never_raises</code>.</li>
+<li>[ ] <strong>Step 2: Run them and watch them fail.</strong> <code>./run_all --test enphase_api &gt; /tmp/enphase.log 2&gt;&amp;1</code>.</li>
+<li>[ ] <strong>Step 3: Implement.</strong></li>
+<li><code>run()</code> loses its <code>try/except ValueError</code>; it returns False while <code>_configure_blocker()</code> is not None and <code>automatic</code> is on, per the Global Constraints.</li>
+<li>The checker is Solis's shape for one slot.</li>
+<li>[ ] <strong>Step 4: Move the existing tests to <code>_apply_legacy(api)</code>.</strong></li>
+<li>The two <code>*_raises</code> tests assert that <code>_configure_blocker()</code> returns the old message and <code>_legacy_bindings() == {}</code>.</li>
+<li>The <code>:2677</code> and <code>:2686</code> contract tests compare the record with <code>_legacy_bindings()</code>.</li>
+<li>The <code>:2712</code> test asserts that the catalogue is filed and that <code>run()</code> returns False.</li>
+<li>[ ] <strong>Step 5: Run and pass</strong>, then run the quick suite as in Task 1.</li>
+<li>[ ] <strong>Step 6: Docs</strong>, as in Task 1. The Enphase section says the site is configured only once charge and export scheduling are both supported.</li>
+<li>[ ] <strong>Step 7: Commit</strong> <code>feat(enphase): Enphase configured through discovery</code> after <code>./run_pre_commit</code>.</li>
+</ul>
+<h3 id="task-3-growatt">Task 3: Growatt</h3>
+<p>Branch <code>feat/growatt-discovery</code>, from <code>origin/main</code>.</p>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/growatt.py</code> (<code>automatic_config</code> <code>:710-752</code>, <code>build_discovery</code> <code>:1535-1571</code>, <code>_discovery_entities</code> <code>:1504-1533</code>, <code>run</code> <code>:1618-1623</code>; add <code>_automatic_options</code>, <code>_legacy_bindings</code>, the checker methods)
+- Modify: <code>apps/predbat/tests/test_growatt.py</code> (<code>:422</code>, <code>:468</code>, <code>:968</code>, <code>:1610</code>, <code>:1652</code>)
+- Modify: <code>docs/components.md</code>, <code>docs/discovery-catalogue.md</code>, <code>docs/superpowers/plans/2026-12-05-discovery-rollout-roadmap.md</code> (tick batch A)</p>
+<p><strong>Interfaces:</strong>
+- Produces:
+  - <code>GrowattAPI._discovery_entities(self, sn, counters) -&gt; dict</code>. <code>counters</code> is the set of energy leaves every device reports; update every caller.
+  - <code>_automatic_options(self) -&gt; dict</code>, which is <code>{"skip_settings": ("pv_today", "pv_power") if self.automatic_ignore_pv else (), "keep_user_settings": ("export_limit",)}</code>.
+  - <code>_legacy_bindings(self) -&gt; dict</code>, which is <code>{}</code> with no devices.
+  - <code>automatic_config(self) -&gt; bool</code>.
+  - <code>check_automatic_config(self, slots) -&gt; list</code>.
+- Device ids: <code>"growatt:{sn}"</code> in <code>device_list</code> order.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong> in <code>tests/test_growatt.py</code>, registered in <code>run_growatt_tests</code>:</li>
+<li><code>test_growatt_record_counters_all_or_none</code>: with two devices, where only A reports <code>load_today</code> and both report <code>import_today</code>, neither record binds <code>load_today</code> and both bind <code>import_today</code>.</li>
+<li><code>test_growatt_record_counters_bound_once_every_device_reports</code>: the same site after B's <code>load_today</code> arrives, so both records bind it.</li>
+<li><code>test_growatt_automatic_config_opts_in</code>: it opts in with <code>_automatic_options()</code> and writes nothing.</li>
+<li><code>test_growatt_run_asks_until_opted_in</code>.</li>
+<li>Acceptance (<code>_growatt_site(devices, apps_yaml=None, ignore_pv=False)</code>):<ul>
+<li><code>test_accept_growatt_two_devices</code>: args match the legacy bindings and the checker is quiet.</li>
+<li><code>test_accept_growatt_rating_falls_back_per_slot</code>: B reports no battery capacity and <code>apps.yaml</code> has <code>soc_max: [5.0, 9.5]</code>, so <code>soc_max == ["sensor.predbat_growatt_&lt;a&gt;_battery_capacity", 9.5]</code> and the checker is quiet.</li>
+<li><code>test_accept_growatt_user_export_limit_wins</code>: <code>apps.yaml</code> <code>export_limit: [3000]</code> is kept, with an Info line and no Warn.</li>
+<li><code>test_accept_growatt_ignore_pv</code>.</li>
+<li><code>test_accept_growatt_partial_counters_not_summed</code>: B lacks <code>load_today</code>, so <code>load_today</code> is unchanged from <code>apps.yaml</code> (absent stays absent).</li>
+</ul>
+</li>
+<li>Checker: <code>test_growatt_checker_warns_on_difference</code>, <code>test_growatt_checker_never_raises</code>.</li>
+<li>[ ] <strong>Step 2: Run them and watch them fail.</strong> <code>./run_all --test growatt &gt; /tmp/growatt.log 2&gt;&amp;1</code>.</li>
+<li>[ ] <strong>Step 3: Implement.</strong></li>
+<li><code>build_discovery()</code> computes <code>counters</code> once across <code>device_list</code> and passes it to each <code>_discovery_entities()</code>.</li>
+<li><code>automatic_config()</code>, <code>run()</code> and the checker follow the Global Constraints. <code>run()</code> keeps its <code>first and not live_ok</code> deferral before asking.</li>
+<li>The checker compares ratings only where the legacy bindings carry them, since they are all-or-none.</li>
+<li>[ ] <strong>Step 4: Move the existing tests to <code>_apply_legacy(api)</code>.</strong> The <code>:468</code> contract test compares the record with <code>_legacy_bindings()</code>, and the <code>:1610</code> test asserts that <code>export_limit</code> is in <code>keep_user_settings</code>.</li>
+<li>[ ] <strong>Step 5: Run and pass</strong>, then run the quick suite.</li>
+<li>[ ] <strong>Step 6: Docs</strong>, as in Task 1, and tick batch A in the roadmap.</li>
+<li>[ ] <strong>Step 7: Commit</strong> <code>feat(growatt): Growatt configured through discovery</code> after <code>./run_pre_commit</code>.</li>
+</ul>
+<h2 id="shared-file-conflicts">Shared-file conflicts</h2>
+<p>The three PRs each edit the converted-components line in <code>docs/components.md</code> and the list in
+<code>docs/discovery-catalogue.md</code>. Whichever merges second and third merges <code>main</code> in and keeps every name (no
+force-push).</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

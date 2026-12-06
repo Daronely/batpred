@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Fox Cloud automatic configuration through discovery: implementation plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Fox Cloud automatic configuration through discovery: implementation plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-04-fox-discovery.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Fox Cloud automatic configuration through discovery: implementation plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="fox-cloud-automatic-configuration-through-discovery-implementation-plan">Fox Cloud automatic configuration through discovery: implementation plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> Fox Cloud configures its inverters through the discovery coordinator, losing no generation. A record can name extra entities for the summed settings, so a battery inverter's metered third-party generator (CT2) is still counted.</p>
+<p><strong>Architecture:</strong>
+- A new record container, <code>extra_entities</code>, is validated in <code>coordinator.py</code>.
+- <code>bindings.py</code> carries it into the slot entry, and <code>desired_args()</code> appends it to the summed lists.
+- <code>FoxAPI</code> reports it, and opts in through <code>allow_automatic_config()</code>. Its old <code>automatic_config()</code> body survives as a pure <code>_legacy_bindings()</code>, which a passive <code>check_automatic_config()</code> compares against. This is the shape GE Cloud (#6188) and GivTCP (#6514) already use.</p>
+<p><strong>Tech Stack:</strong> Python 3; Predbat's own test runner (<code>coverage/run_all</code>).</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-04-fox-discovery-automatic-config-design.md</code></p>
+<h2 id="global-constraints">Global Constraints</h2>
+<ul>
+<li>Run tests from <code>coverage/</code> with <code>./run_all --test &lt;name&gt;</code>. Save the output to a file in the scratchpad, then read the file: never pipe it to grep.</li>
+<li>Every new function and class has a docstring (interrogate 100%). Names are <code>lower_case_with_underscores</code>. Black line length is 256. Spelling is British English; add new words to <code>.cspell/custom-dictionary-workspace.txt</code>.</li>
+<li><strong>Valid keys for <code>extra_entities</code>:</strong> exactly <code>SUMMED_SETTINGS</code> (<code>load_today</code>, <code>import_today</code>, <code>export_today</code>, <code>pv_today</code>, <code>pv_power</code>).</li>
+<li><strong>Order of a summed list:</strong> the slot entries; then each discovered slot's extra entity ids, in slot order; then the site extras (the user's apps.yaml extras, then PV-only devices). An extra already present anywhere in that list is not added.</li>
+<li><strong>Fox opt-in arguments:</strong></li>
+<li><code>skip_settings=("pv_today", "pv_power")</code> when <code>self.automatic_ignore_pv</code>, else <code>()</code>;</li>
+<li><code>keep_user_settings=()</code>;</li>
+<li><code>include_pv_only=True</code>.</li>
+<li>When no Fox device qualifies as a battery inverter, Fox logs a Warn line and raises nothing.</li>
+<li>Commit messages end with <code>Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</code>.</li>
+<li>Before editing a symbol, run GitNexus <code>impact</code>, falling back to grep for callers when the index is stale. Run <code>detect_changes</code> before each commit.</li>
+</ul>
+<h2 id="review-focus">Review Focus</h2>
+<ol>
+<li><strong>A user's apps.yaml already lists the CT2 sensor</strong> (<code>feedin2</code>) as a <code>pv_today</code> extra. It must be counted once. Covered by Task 2's dedupe test.</li>
+<li><strong><code>fox_automatic_ignore_pv</code> on a CT2 site.</strong> No extras are added, and <code>pv_today</code>/<code>pv_power</code> stay exactly as apps.yaml has them. Covered by Task 2's skip test and Task 8.</li>
+<li><strong>First run with <code>device_list</code> read but <code>device_detail</code> still empty.</strong> No driven device yet, so Warn only. When detail arrives on a later cycle, the coordinator configures the inverter without a restart. Covered by Task 6.</li>
+<li><strong>An existing install with a hand-written FoxCloud slot</strong> whose entities name the serial (for example <code>sensor.predbat_fox_&lt;sn&gt;_soc</code>). Discovery takes the slot over; it does not add a second inverter. Covered by Task 8.</li>
+<li><strong>Fox PV-only device plus another manufacturer's battery configured by discovery</strong> (a GE Cloud record). The Fox PV lands in <code>pv_today</code>/<code>pv_power</code> as a site extra, and nothing raises. Covered by Task 8.</li>
+</ol>
+<hr />
+<h3 id="task-1-extra_entities-in-the-record-schema">Task 1: <code>extra_entities</code> in the record schema</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/coordinator.py</code>: <code>CONTAINER_SPEC</code>, <code>CONTAINER_KEYS</code>, a new cleaner, <code>inverter_record()</code>
+- Modify: <code>apps/predbat/web.py:219</code>: <code>DISCOVERY_FOLDED_CONTAINERS</code>
+- Modify: <code>docs/discovery-catalogue.md</code>: "For developers: the report schema"
+- Test: <code>apps/predbat/tests/test_coordinator.py</code> (register each new test in <code>test_coordinator_all</code>)</p>
+<p><strong>Interfaces:</strong>
+- Produces:
+  - <code>_clean_extra_descriptors(value) -&gt; list[dict] | None</code>;
+  - <code>inverter_record(..., entities=None, extra_entities=None)</code>;
+  - a validated record's <code>extra_entities</code>, shaped <code>{setting: [{"entity_id": str, "access": "r"|"rw", ...}, ...]}</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong></li>
+<li><code>test_extra_entities_kept_for_summed_settings</code>: <code>validate_report</code> keeps <code>{"pv_today": [{"entity_id": "sensor.a_feedin2", "access": "r"}]}</code> unchanged.</li>
+<li><code>test_extra_entities_unknown_key_dropped</code>: key <code>charge_rate</code> is dropped, and the log holds <code>"extra_entities.charge_rate is not a recognised key - dropped"</code>.</li>
+<li><code>test_extra_entities_bad_entries_drop_the_key</code>. Each of the following drops the key, with a log line containing <code>"extra_entities.pv_today value does not fit the container's type - dropped"</code>:<ul>
+<li>a value stand-in <code>[{"value": 0, "access": "r"}]</code>;</li>
+<li>a mixed list where one entry lacks <code>access</code>;</li>
+<li>a non-list <code>{"entity_id": ..., "access": "r"}</code>;</li>
+<li>an empty list <code>[]</code>.</li>
+</ul>
+</li>
+<li><code>test_inverter_record_passes_extra_entities</code>: <code>inverter_record("fox:X", extra_entities={"pv_power": [d]})["extra_entities"] == {"pv_power": [d]}</code>. It is omitted when <code>None</code> or <code>{}</code>.</li>
+<li>[ ] <strong>Step 2: Run and see them fail.</strong> Run <code>./run_all --test coordinator &gt; $SCRATCH/t1.log</code>. Expected: the new tests fail. <code>inverter_record</code> raises TypeError for an unexpected keyword, and validation drops the unknown container.</li>
+<li>[ ] <strong>Step 3: Implement</strong></li>
+<li><code>_clean_extra_descriptors</code>: <code>None</code> unless the value is a non-empty list in which every entry passes <code>_clean_descriptor</code> and carries <code>entity_id</code>. Otherwise it returns the cleaned list.</li>
+<li>Register it as <code>CONTAINER_SPEC["extra_entities"]</code> and set <code>CONTAINER_KEYS["extra_entities"] = SUMMED_SETTINGS</code>.</li>
+<li>Add the <code>extra_entities</code> keyword to <code>inverter_record()</code> straight after <code>entities</code>, with one docstring line.</li>
+<li>Add <code>"extra_entities"</code> to <code>DISCOVERY_FOLDED_CONTAINERS</code>.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test coordinator</code> and <code>./run_all --test web_discovery</code>. Expected: all pass. <code>test_component_discovery_places_every_container</code> fails before the <code>web.py</code> line is added and passes after it.</li>
+<li>[ ] <strong>Step 5: Document the container.</strong> In <code>docs/discovery-catalogue.md</code>, under the report schema's container model, describe <code>extra_entities</code> in a few lines: what it is for, its keys, entity-id only, and "added to the summed list wherever the inverter has a slot".</li>
+<li>[ ] <strong>Step 6: Commit</strong>: <code>feat(discovery): extra_entities record container for summed settings</code>.</li>
+</ul>
+<h3 id="task-2-the-coordinator-adds-a-slots-extra-entities-to-the-summed-lists">Task 2: The coordinator adds a slot's extra entities to the summed lists</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/bindings.py</code>: <code>_discovered_entry()</code> and <code>desired_args()</code>, plus the <code>build_bindings()</code> docstring
+- Modify: <code>docs/discovery-catalogue.md</code>: "Automatic configuration", where the summed settings are described
+- Test: <code>apps/predbat/tests/test_bindings.py</code>, using the existing <code>_rec</code>, <code>_src</code>, <code>_bind</code>, <code>_apply</code>, <code>_ro</code>. Register each test in <code>test_bindings_all</code>.</p>
+<p><strong>Interfaces:</strong>
+- Consumes: Task 1's record shape.
+- Produces: a discovered bindings entry gains <code>"extra_entities": {setting: [entity_id, ...]}</code>, present only when the record has a valid one.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong></li>
+<li><code>test_build_extra_entities_on_entry</code>. A record with <code>extra_entities={"pv_today": [_ro("sensor.a_feedin2")]}</code> gives its entry <code>extra_entities == {"pv_today": ["sensor.a_feedin2"]}</code>. A record without one has no such key, so the existing exact-shape asserts stay valid.</li>
+<li>
+<p><code>test_replay_extra_entities_order</code>. Set up:</p>
+<ul>
+<li>record <code>a11111</code> with <code>pv_today</code> <code>sensor.a_pv_today</code> and extras <code>["sensor.a_feedin2"]</code>;</li>
+<li>PV-only record <code>pv1111</code>;</li>
+<li><code>include_pv_only=True</code>;</li>
+<li>apps.yaml extra <code>sensor.extra_pv_today</code>, with a manual slot so the apps.yaml extras exist.</li>
+</ul>
+<p>Expected: <code>args["pv_today"] == [&lt;manual entry&gt;, "sensor.a_pv_today", "sensor.a_feedin2", "sensor.extra_pv_today", "sensor.pv1111_pv_today"]</code>.
+  - <code>test_replay_extra_entities_pv_power_after_slots</code>. Two discovered slots. Slot 0 has extras <code>pv_power: ["sensor.a_meterpower2"]</code>. Expected: <code>args["pv_power"] == ["sensor.a_pv_power", "sensor.b_pv_power", "sensor.a_meterpower2"]</code>.
+  - <code>test_replay_extra_entities_deduplicated</code>. apps.yaml already lists <code>sensor.a_feedin2</code> as a <code>pv_today</code> extra. Expected: it appears exactly once in <code>args["pv_today"]</code> (Review Focus 1).
+  - <code>test_replay_extra_entities_skipped</code>. With <code>skip_settings={"pv_today", "pv_power"}</code>, <code>desired_args</code> decides neither key, so args keep the apps.yaml value (Review Focus 2).
+  - <code>test_build_extra_entities_standby_and_retained</code>:
+- When the record loses to a local record for the same serial (it is on standby), its extras are absent from the lists.
+- When its source reports no driven record on the next pass (a retained entry), the extras are still written.
+- [ ] <strong>Step 2: Run</strong> <code>./run_all --test bindings</code>. Expected: the new tests fail, because <code>extra_entities</code> is missing from the entry and from the lists.
+- [ ] <strong>Step 3: Implement</strong>
+  - <code>_discovered_entry()</code> sets <code>entry["extra_entities"]</code> from the record's <code>extra_entities</code>. It keeps only <code>SUMMED_SETTINGS</code> keys and each descriptor's <code>entity_id</code>, and omits the key when nothing is left.
+  - In <code>desired_args()</code>, for each summed setting not in <code>user_owned</code>, build the list in this order:
+1. the slot values;
+2. the discovered entries' extras, in entry order;
+3. the site extras.</p>
+<p>An extra already present in the slot values, the site extras, or the extras added so far is skipped.
+  - Add one docstring sentence to each of the two functions.
+- [ ] <strong>Step 4: Run</strong> <code>./run_all --test bindings</code>, <code>./run_all --test coordinator</code> and <code>./run_all --test discovery_automatic</code>. Expected: all pass.
+- [ ] <strong>Step 5: Document.</strong> In <code>docs/discovery-catalogue.md</code>, extend the summed-settings paragraph under Automatic configuration with the order rule (Global Constraints) and the dedupe.
+- [ ] <strong>Step 6: Commit</strong>: <code>feat(discovery): add a slot's extra_entities to the summed settings</code>.</p>
+</li>
+</ul>
+<h3 id="task-3-contract-check-for-summed-settings">Task 3: Contract check for summed settings</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/tests/discovery_contract.py</code>
+- Test: <code>apps/predbat/tests/test_discovery_contract.py</code>, registered in <code>run_discovery_contract_tests</code></p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>assert_summed_settings_agree(records, captured, settings=SUMMED_SETTINGS)</code>. It fails unless, for each setting <code>captured</code> binds, the multiset of the captured list's entity ids equals the multiset of:
+  - each driven record's <code>entities[setting].entity_id</code>;
+  - plus its <code>extra_entities[setting]</code> ids;
+  - plus each PV-only record's <code>entities[setting].entity_id</code>.</p>
+<p>Non-entity values (<code>0</code>) are ignored on both sides. <code>records</code> are validated records in report order.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong></li>
+<li><code>test_summed_agree_counts_extras</code>: a record with own PV plus an extra, against <code>captured={"pv_today": [own, extra]}</code>, passes. Against <code>[own]</code> it fails, with a message naming <code>pv_today</code> and the extra id.</li>
+<li><code>test_summed_agree_ignores_zero_stand_ins</code>: captured <code>[0]</code> against a record whose <code>pv_today</code> is <code>{"value": 0}</code> passes.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test discovery_contract</code>. Expected: FAIL (ImportError).</li>
+<li>[ ] <strong>Step 3: Implement</strong> <code>assert_summed_settings_agree</code> with a one-paragraph docstring.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test discovery_contract</code>. Expected: PASS.</li>
+<li>[ ] <strong>Step 5: Commit</strong>: <code>test(discovery): contract check for summed settings and extra_entities</code>.</li>
+</ul>
+<h3 id="task-4-fox-reports-the-ct2-generation-as-extra_entities">Task 4: Fox reports the CT2 generation as <code>extra_entities</code></h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/fox.py</code>: <code>build_discovery()</code> and a new <code>_discovery_extra_entities()</code>
+- Test: <code>apps/predbat/tests/test_fox_api.py</code>, registered in <code>run_fox_api_tests</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: Task 1's <code>inverter_record(extra_entities=...)</code> and Task 3's <code>assert_summed_settings_agree</code>.
+- Produces: <code>FoxAPI._discovery_extra_entities(serial, has_pv, third_party) -&gt; dict | None</code>.
+  - When <code>has_pv and third_party</code>, it returns <code>{"pv_today": [self._fox_entity(serial, "sensor", "feedin2")], "pv_power": [self._fox_entity(serial, "sensor", "meterpower2")]}</code>.
+  - Otherwise it returns <code>None</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong></li>
+<li><code>test_fox_build_discovery_reports_ct2_generation_as_extra_entities</code>. A driven device with <code>hasPV</code> and <code>thirdPartyGen</code> has <code>record["extra_entities"]</code> with exactly those two ids, and <code>entities.pv_today</code> is still <code>pvenergytotal_today</code>. A device with only one of the two has no <code>extra_entities</code>, and neither does a PV-only device.</li>
+<li>Extend <code>test_fox_build_discovery_record_agrees_with_automatic_config</code>: for every fixture, also call <code>assert_summed_settings_agree(validated_inverters(report), captured)</code>. Before the fix, the "third-party generator and own pv" fixture must fail it.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test fox_api</code>. Expected: the new test and the "own pv + CT2" fixture fail.</li>
+<li>[ ] <strong>Step 3: Implement</strong> <code>_discovery_extra_entities</code>. Pass its result as <code>extra_entities=</code> for driven devices only. Add a docstring line to <code>build_discovery()</code>.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test fox_api</code>. Expected: PASS.</li>
+<li>[ ] <strong>Step 5: Commit</strong>: <code>feat(fox): report a metered third-party generator as extra_entities</code>.</li>
+</ul>
+<h3 id="task-5-_legacy_bindings-todays-configuration-as-a-pure-function">Task 5: <code>_legacy_bindings()</code>: today's configuration as a pure function</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/fox.py</code>: <code>automatic_config()</code>, and new <code>_legacy_bindings()</code> and <code>_driven_serials()</code>
+- Test: <code>apps/predbat/tests/test_fox_api.py</code></p>
+<p><strong>Interfaces:</strong>
+- Produces:
+  - <code>FoxAPI._legacy_bindings() -&gt; dict</code>. Today's <code>automatic_config()</code> body, returning <code>{setting: value}</code> in place of each <code>set_arg</code> call. Pure. Returns <code>{}</code> where today raises <code>ValueError</code>.
+  - <code>FoxAPI._driven_serials() -&gt; list[str]</code>. The serials, in original case and <code>device_list</code> order, that <code>build_discovery()</code> gives <code>inverter_type: FoxCloud</code>. It is the predicate <code>build_discovery()</code> uses, factored out, and <code>build_discovery()</code> calls it.
+  - Test helper <code>_run_legacy(fox)</code> in <code>test_fox_api.py</code>: <code>fox.args_set.update(fox._legacy_bindings())</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Convert the tests first.</strong></li>
+<li><strong>The ~51 call sites that run <code>automatic_config()</code> and then read <code>fox.args_set</code>:</strong> replace <code>run_async(fox.automatic_config())</code> with <code>_run_legacy(fox)</code>.</li>
+<li><strong>A test that expects <code>ValueError</code>:</strong> assert <code>fox._legacy_bindings() == {}</code> instead.</li>
+<li><strong>Agreement tests that use <code>capture_automatic_config(fox)</code>:</strong> capture <code>dict(fox._legacy_bindings())</code> instead, as <code>test_givtcp_component._capture_legacy</code> does.</li>
+<li><strong>New test <code>test_fox_driven_serials_match_the_legacy_batteries</code>:</strong> over the agreement fixtures, <code>[s.lower() for s in fox._driven_serials()]</code> equals the <code>&lt;sn&gt;</code> order inside <code>_legacy_bindings()["soc_percent"]</code>.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test fox_api</code>. Expected: FAIL (<code>_legacy_bindings</code> not defined).</li>
+<li>[ ] <strong>Step 3: Implement.</strong></li>
+<li>Move the body into <code>_legacy_bindings()</code>, verbatim apart from returning a dict.</li>
+<li>For now, <code>automatic_config()</code> becomes <code>for k, v in self._legacy_bindings().items(): self.set_arg(k, v)</code>, still raising <code>ValueError</code> on <code>{}</code>, so behaviour is unchanged this task.</li>
+<li>Add <code>_driven_serials()</code>.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test fox_api</code>. Expected: PASS, with the same test count as before plus one.</li>
+<li>[ ] <strong>Step 5: Commit</strong>: <code>refactor(fox): previous automatic configuration as pure _legacy_bindings()</code>.</li>
+</ul>
+<h3 id="task-6-fox-opts-in-to-the-coordinator">Task 6: Fox opts in to the coordinator</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/fox.py</code>: <code>automatic_config()</code>, <code>run()</code> (the block at about lines 662-679) and <code>initialize()</code> (new flags)
+- Modify: <code>docs/components.md</code>: the Fox section's "Important notes"
+- Test: <code>apps/predbat/tests/test_fox_api.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: <code>ComponentBase.allow_automatic_config(skip_settings, keep_user_settings, include_pv_only)</code>, <code>refresh_discovery()</code>, Task 5's <code>_driven_serials()</code>.
+- Produces: <code>self.automatic_unavailable_warned: bool</code> and <code>self.automatic_check_logged: set[str]</code>, both set in <code>initialize()</code>. Task 7 uses the second.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests.</strong> Each test replaces <code>allow_automatic_config</code> on the instance with a recorder returning True.</li>
+<li><code>test_fox_automatic_config_opts_in</code>: it records <code>(skip_settings=(), keep_user_settings=(), include_pv_only=True)</code>, <code>refresh_discovery</code> is called once, and <code>set_arg</code> is never called.</li>
+<li><code>test_fox_automatic_config_ignore_pv_skips_pv</code>: with <code>automatic_ignore_pv=True</code>, <code>skip_settings == ("pv_today", "pv_power")</code>.</li>
+<li><code>test_fox_automatic_config_nothing_qualifies_warns</code>:<ul>
+<li>A device with <code>hasBattery</code> and no scheduler raises nothing.</li>
+<li>It logs exactly one line beginning <code>"Warn: Fox API: no device is a battery inverter Predbat can drive"</code>.</li>
+<li>It still opts in.</li>
+</ul>
+</li>
+<li><code>test_fox_automatic_config_without_coordinator</code>: the recorder returns False. One line <code>"Warn: Fox API: automatic configuration needs the discovery coordinator, which is not available - no inverter is configured"</code> is logged, only once across two calls.</li>
+<li><code>test_fox_run_opts_in_before_first_report</code>: in <code>MockFoxAPIWithRunTracking</code>, <code>run(0, first=True)</code> gives a method-call order in which <code>automatic_config</code> comes before the first <code>refresh_discovery</code>. Update <code>test_run_with_automatic_config</code> to match.</li>
+<li><code>test_fox_detail_arrives_after_first_run</code> (Review Focus 3): uses a real <code>CoordinatorHarness</code> (<code>from mock_base import CoordinatorHarness, MockBase</code>).<ol>
+<li>First run: <code>device_detail</code> is empty. The log has the Warn and <code>inverter_type</code> is not set.</li>
+<li>Second run (<code>first=False</code>): detail is filled. <code>base.args["inverter_type"] == ["FoxCloud"]</code>.</li>
+</ol>
+</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test fox_api</code>. Expected: the new tests fail.</li>
+<li>[ ] <strong>Step 3: Implement.</strong></li>
+<li><strong><code>automatic_config()</code>:</strong><ol>
+<li>Return if <code>not self.automatic</code>.</li>
+<li>Log the Warn above, with its reason ("it needs a battery, the scheduler and a capacity"), when <code>_driven_serials()</code> is empty.</li>
+<li>Call <code>allow_automatic_config(...)</code> with the Global Constraints arguments. If it returns True, call <code>self.refresh_discovery()</code>; otherwise log the one-time Warn.</li>
+<li>Log <code>"Fox API: discovery configures the inverters from this component's report"</code>.</li>
+</ol>
+</li>
+<li><strong><code>run()</code>:</strong> move <code>if first and self.automatic: await self.automatic_config()</code> above the unconditional <code>self.refresh_discovery()</code>. Rewrite the comment block, which currently explains the old order, to say why the opt-in comes first: the coordinator configures from the first report.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test fox_api</code> and <code>./run_all --test fox_oauth</code>. Expected: PASS.</li>
+<li>[ ] <strong>Step 5: Document.</strong> In the Fox section of <code>docs/components.md</code>, add these notes:</li>
+<li>Fox configures through discovery, and its <code>apps.yaml</code> inverter entries are replaced (link to the discovery-catalogue "Automatic configuration" section).</li>
+<li>A PV-only Fox device is always counted.</li>
+<li>A metered third-party generator is counted alongside the inverter's own PV.</li>
+<li>No battery inverter found is a warning. Predbat itself stops only when no source configures any inverter.</li>
+<li>Update the <code>automatic_ignore_pv</code> row to say discovery leaves <code>pv_power</code>/<code>pv_today</code> to <code>apps.yaml</code>.</li>
+<li>[ ] <strong>Step 6: Commit</strong>: <code>feat(fox): configure through the discovery coordinator</code>.</li>
+</ul>
+<h3 id="task-7-the-passive-checker">Task 7: The passive checker</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/fox.py</code>: new <code>check_automatic_config()</code>, <code>_check_automatic_config()</code>, <code>_log_check_once()</code>
+- Modify: <code>docs/discovery-catalogue.md</code>: "Checking it against the old configuration" now names Fox too
+- Test: <code>apps/predbat/tests/test_fox_api.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: Task 5's <code>_legacy_bindings()</code> and <code>_driven_serials()</code>; <code>discovery_slot_map()</code>, <code>discovery_standby()</code>, <code>self.base.args</code>; <code>SITE_SETTINGS</code>, <code>SUMMED_SETTINGS</code> and <code>slot_value</code> from <code>bindings</code>.
+- Produces: <code>FoxAPI.check_automatic_config(slots) -&gt; list[str]</code>, the Warn lines. Its contract is GivTCP's (<code>givtcp.py</code> <code>check_automatic_config</code>): synchronous, no I/O, never raises, and each line logged once per process.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests.</strong> Build each with a real <code>CoordinatorHarness</code> and a Fox component configured through it, as in Task 6.</li>
+<li><code>test_fox_checker_quiet_on_a_matching_site</code>. Use a one-battery site with own PV and CT2. The checker returns <code>[]</code> and logs exactly one line starting <code>"Fox API: discovery configuration matches the previous automatic configuration"</code>.</li>
+<li><code>test_fox_checker_warns_on_a_changed_slot_setting</code>. Set <code>base.args["soc_percent"] = ["sensor.other"]</code> after configuring. The returned list holds <code>"Warn: Fox API: discovery set soc_percent[0] to sensor.other, the previous automatic configuration would set sensor.predbat_fox_&lt;sn&gt;_soc"</code>.</li>
+<li><code>test_fox_checker_warns_on_missing_generation</code>. Remove <code>sensor.predbat_fox_&lt;sn&gt;_feedin2</code> from <code>base.args["pv_today"]</code>. There is a Warn naming <code>pv_today</code> and that entity.</li>
+<li><code>test_fox_checker_warns_on_double_counting</code>. Append a second copy of <code>sensor.predbat_fox_&lt;sn&gt;_pvenergytotal_today</code>. There is a Warn containing <code>"counted twice"</code>.</li>
+<li><code>test_fox_checker_ignores_extra_pv_and_zero_stand_ins</code>:<ul>
+<li>A site where every battery has PV, plus a PV-only device: no Warn.</li>
+<li>A site with no PV at all: no Warn (legacy <code>[0]</code> against discovery's per-slot <code>0</code>).</li>
+</ul>
+</li>
+<li><code>test_fox_checker_never_raises</code>: with <code>_legacy_bindings</code> replaced by a function that raises, the result is <code>[]</code> and one Info line is logged.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test fox_api</code>. Expected: FAIL (no <code>check_automatic_config</code>).</li>
+<li>[ ] <strong>Step 3: Implement</strong> to the spec's "Legacy plan and checker" section.</li>
+<li>Legacy index <code>i</code> is device <code>"fox:" + _driven_serials()[i]</code>. Its slot comes from <code>discovery_slot_map()</code>.</li>
+<li>A device that has no slot and is not on standby gives one Warn.</li>
+<li>Per-slot settings: compare <code>slot_value(legacy[setting], i)</code> with <code>slot_value(args[setting], slot)</code>. Scalars and <code>SITE_SETTINGS</code> are compared directly.</li>
+<li><code>SUMMED_SETTINGS</code>: every legacy entity id must be in the live list, ignoring zero values. A live entity id present twice is a Warn.</li>
+<li>Skip <code>num_inverters</code>, and skip <code>pv_today</code>/<code>pv_power</code> when <code>automatic_ignore_pv</code>.</li>
+<li>When there is no Warn, log the "matches" line once.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test fox_api</code>. Expected: PASS.</li>
+<li>[ ] <strong>Step 5: Document.</strong> One line in "Checking it against the old configuration": Fox does the same.</li>
+<li>[ ] <strong>Step 6: Commit</strong>: <code>feat(fox): checker comparing discovery with the previous automatic configuration</code>.</li>
+</ul>
+<h3 id="task-8-acceptance-tests-with-a-real-foxapi-and-a-real-coordinator">Task 8: Acceptance tests with a real FoxAPI and a real Coordinator</h3>
+<p><strong>Files:</strong>
+- Test: <code>apps/predbat/tests/test_discovery_automatic.py</code>. Add a <code>_fox_site()</code> helper and tests, and register them in <code>test_discovery_automatic_all</code>.</p>
+<p><strong>Interfaces:</strong>
+- Consumes: everything above.
+- Produces: <code>_fox_site(devices, settings=None, apps_yaml=None, ignore_pv=False, gecloud_records=None) -&gt; (base, fox, log_lines)</code>. It is modelled on <code>_givtcp_site</code>:
+  - a <code>MockBase</code> with a <code>CoordinatorHarness</code>;
+  - a real <code>FoxAPI(base, key="k", automatic=True, automatic_ignore_pv=ignore_pv)</code>, with <code>component_name="fox"</code>, registered with the harness;
+  - <code>device_list</code>, <code>device_detail</code> and <code>device_settings</code> filled from <code>devices</code>/<code>settings</code>;
+  - the network replaced so <code>run()</code> reads only those (stub the fetch methods with <code>AsyncMock</code>);
+  - then <code>run_async(fox.run(0, first=True))</code>.</p>
+<p><code>gecloud_records</code>, when given, are filed first as an opted-in <code>gecloud</code> report.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the tests.</strong> In each one, the summed <code>pv_today</code>/<code>pv_power</code> entity ids in <code>base.args</code> equal, as multisets, those in <code>_legacy_bindings()</code>, ignoring zeros, except where a test says otherwise. Each also asserts that <code>_checker_warnings(lines, "Fox API")</code> is empty.</li>
+<li><code>test_accept_fox_one_battery_with_pv</code>: <code>inverter_type == ["FoxCloud"]</code> and <code>num_inverters == 1</code>.</li>
+<li><code>test_accept_fox_two_batteries</code>: slots follow <code>device_list</code> order.</li>
+<li><code>test_accept_fox_battery_plus_pv_only</code>: the PV-only device's ids are in the lists.</li>
+<li><code>test_accept_fox_battery_with_pv_and_ct2</code>: both own PV and <code>feedin2</code>/<code>meterpower2</code> are present.</li>
+<li><code>test_accept_fox_ct2_only</code>: <code>feedin2</code> is the slot's own <code>pv_today</code>.</li>
+<li><code>test_accept_fox_ignore_pv</code>: <code>pv_today</code>/<code>pv_power</code> equal the apps.yaml values exactly.</li>
+<li><code>test_accept_fox_nothing_qualifies</code>: no <code>inverter_type</code> is written, the Warn is logged, and nothing raises.</li>
+<li><code>test_accept_fox_manual_slot_taken_over</code> (Review Focus 4): apps.yaml has <code>num_inverters: 1</code>, <code>inverter_type: ["FoxCloud"]</code> and <code>soc_percent: ["sensor.predbat_fox_&lt;sn&gt;_soc"]</code>. Expected: one slot, taken over, <code>num_inverters == 1</code>.</li>
+<li><code>test_accept_fox_pv_only_with_gecloud_battery</code> (Review Focus 5): the GE Cloud record has slot 0, and the Fox PV-only ids are site extras in <code>pv_today</code>/<code>pv_power</code>.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test discovery_automatic</code>. Expected: PASS. Any failure here is a finding against Tasks 2, 6 and 7: fix it at its source, under TDD.</li>
+<li>[ ] <strong>Step 3: Run the whole suite:</strong> <code>./run_all &gt; $SCRATCH/all.log</code>, then read the tail. Expected: no failures.</li>
+<li>[ ] <strong>Step 4: Run the quality gate:</strong> <code>./run_pre_commit</code> from <code>coverage/</code>. Expected: all hooks pass, then re-stage anything the hooks rewrote.</li>
+<li>[ ] <strong>Step 5: Commit</strong>: <code>test(discovery): Fox Cloud acceptance through the real coordinator</code>.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

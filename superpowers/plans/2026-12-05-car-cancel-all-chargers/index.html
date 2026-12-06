@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Cancel Car Slots for Every Charger Implementation Plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Cancel Car Slots for Every Charger Implementation Plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-05-car-cancel-all-chargers.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Cancel Car Slots for Every Charger Implementation Plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="cancel-car-slots-for-every-charger-implementation-plan">Cancel Car Slots for Every Charger Implementation Plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> With <code>car_charging_cancel_for_export</code> on, every car's slots can be cancelled. Ohme, Hypervolt and Zappi chargers hold an Octopus-led car off. GivEnergy chargers are not used with Intelligent Octopus, so they need no hold. A per-car <code>binary_sensor.predbat_car_charging_cancelled</code> lets users automate any other charger.</p>
+<p><strong>Architecture:</strong>
+- <code>Plan.car_cancellable_cars()</code> returns all cars, less guest cars published by the charger components.
+- <code>Output.publish_car_plan()</code> publishes the new sensor.
+- Each charger component implements the existing force-hold hooks in <code>car_charger_control.py</code>: <code>charger_control_can_force_hold</code>, <code>_force_pause</code>, <code>_force_stopped</code>, <code>_force_resume</code> and <code>_force_handed_back</code>.</p>
+<p><strong>Tech Stack:</strong> Python 3, the Predbat test harness (<code>coverage/</code>), MkDocs.</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-05-car-cancel-all-chargers-design.md</code></p>
+<h2 id="global-constraints">Global Constraints</h2>
+<ul>
+<li>The branch <code>feat/car-cancel-all-chargers</code> is stacked on <code>feat/car-cancel-export-rate</code> (PR #6538). The PR targets that branch until #6538 merges.</li>
+<li>Run GitNexus <code>impact</code> before editing each symbol. Warn on HIGH or CRITICAL. Run <code>detect_changes</code> before each commit.</li>
+<li>Docstrings on every new function, British English, line length 250.</li>
+<li>Run tests from <code>coverage/</code> with the main checkout's venv, <code>source ../../../coverage/venv/bin/activate</code>, saving output to a file and grepping it.</li>
+<li>Every hook keeps the contract in <code>car_charger_control.py:910-935</code>:</li>
+<li><code>force_pause(handle, saved)</code> takes one step and returns a JSON-serialisable dict with no secrets; <code>saved</code> is None on the first call.</li>
+<li>A step on a charger whose state is unknown this cycle raises <code>ChargerControlDeferred</code>.</li>
+<li>A hand-back undoes only what the hold did.</li>
+<li>No change to Wallbox, the threshold, or the buy-back price.</li>
+</ul>
+<h2 id="review-focus">Review Focus</h2>
+<ul>
+<li><strong>A charger the user had paused or stopped before the hold</strong> stays paused or stopped after the hand-back. Tests: <code>*_force_hold_leaves_a_user_stop_alone</code> in Tasks 3–5.</li>
+<li><strong>A hold saved across a restart:</strong> every <code>saved</code> dict survives <code>json.dumps</code>/<code>json.loads</code> and still drives the resume. Tests: <code>*_force_saved_is_json</code> in Tasks 3–5.</li>
+<li><strong>Guest charging switched on mid-hold:</strong> the existing hold hands back, which is existing behaviour, and the car stops being cancellable. Test: <code>test_guest_car_not_cancellable</code> (Task 1).</li>
+<li><strong>An Octopus-led car on a charger Predbat cannot hold,</strong> with the switch on: its slots are cancellable and the sensor turns on. This is the release-note behaviour change. Tests: <code>test_every_car_cancellable</code> (Task 1) and <code>test_cancelled_sensor_state</code> (Task 2).</li>
+<li><strong>A second car:</strong> the sensor publishes <code>_1</code> with that car's own windows only. Test: <code>test_cancelled_sensor_per_car</code> (Task 2).</li>
+</ul>
+<hr />
+<h3 id="task-1-every-car-cancellable-guest-cars-excluded">Task 1: Every car cancellable; guest cars excluded</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/plan.py</code>, <code>car_cancellable_cars()</code> (about line 763)
+- Modify: <code>apps/predbat/car_charger_control.py</code>, <code>charger_control_publish_holdable()</code> (line 1009) and the line after it that clears it (about 1034)
+- Modify: <code>apps/predbat/predbat.py</code>: initialise <code>self.car_charging_guest = {}</code> next to <code>car_force_holdable</code>
+- Test: <code>apps/predbat/tests/test_car_cancel.py</code>, <code>apps/predbat/tests/test_car_charger_control.py</code></p>
+<p><strong>Interfaces:</strong>
+- Produces:
+  - <code>base.car_charging_guest: dict[int, str]</code>, mapping a car to the component name while its guest charging is on.
+  - <code>Plan.car_cancellable_cars() -&gt; set[int]</code>: <code>{0..num_cars-1} - set(car_charging_guest)</code> with the switch on, else <code>set()</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Impact analysis.</strong> <code>impact</code> on <code>car_cancellable_cars</code> and <code>charger_control_publish_holdable</code> (upstream). Report both.</li>
+<li>[ ] <strong>Step 2: Write the failing tests.</strong></li>
+</ul>
+<pre><code class="language-python">def test_every_car_cancellable(my_predbat):
+    # num_cars 3, car_planned_by_predbat {0}, car_force_holdable {}, car_charging_guest {}, switch on
+    assert my_predbat.car_cancellable_cars() == {0, 1, 2}
+    # switch off
+    assert my_predbat.car_cancellable_cars() == set()
+
+def test_guest_car_not_cancellable(my_predbat):
+    # num_cars 2, car_charging_guest {1: &quot;Fake&quot;}, switch on
+    assert my_predbat.car_cancellable_cars() == {0}
+</code></pre>
+<ul>
+<li>Update <code>test_car_cancellable_cars</code>: it expects <code>{0, 1}</code> from planned plus holdable. With <code>num_cars</code> 2 it still gives <code>{0, 1}</code>, so set <code>num_cars</code> 3 and expect <code>{0, 1, 2}</code>.</li>
+<li>Update <code>test_neither_car_never_cancelled</code> to the new behaviour: rename it <code>test_neither_car_now_cancelled</code> and assert the slot is cancellable and cancelled. Keep its plan scenario.</li>
+<li>In <code>test_car_charger_control.py</code>, add <code>test_guest_published_and_cleared</code>. With <code>FakeComponent</code>, <code>component.charger_control_guest = True</code>, run <code>charger_control_force_hold_tick(now)</code>, then:</li>
+<li><code>component.base.car_charging_guest == {0: component.charger_control_log_name}</code>;</li>
+<li>after setting guest False and ticking again, it is <code>{}</code>;</li>
+<li>after <code>charger_control_stopped()</code> it is <code>{}</code>.</li>
+<li>
+<p>Register every new test in its module's runner.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 3: Run the tests and see them fail.</strong> <code>python3 ../apps/predbat/unit_test.py --test car_cancel --test car_charger_control</code>. Expected: an assertion fails in <code>test_every_car_cancellable</code> (<code>{0}</code> returned).</p>
+</li>
+<li>[ ] <strong>Step 4: Implement.</strong></li>
+<li>In <code>charger_control_publish_holdable(wanted, chargers, car_count)</code>, maintain <code>base.car_charging_guest</code> alongside <code>car_force_holdable</code> under the same lock. For each served car, set it to this component's name when <code>self.charger_control_guest</code> is true, otherwise delete it if this component owns it. Drop this component's cars that are no longer served. Tolerate a base without the attribute, as the existing code does for <code>car_force_holdable</code>.</li>
+<li>Update the <code>car_cancellable_cars</code> docstring.</li>
+<li>[ ] <strong>Step 5: Run the tests and see them pass.</strong> Same command. Expected: both pass. Also run <code>--test wallbox</code>, which publishes holdable.</li>
+<li>[ ] <strong>Step 6: Commit.</strong> Run <code>detect_changes</code>, then commit <code>feat(car): every car's slots may be cancelled for an export, except a guest's</code>.</li>
+</ul>
+<hr />
+<h3 id="task-2-the-cancelled-sensor">Task 2: The cancelled sensor</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/output.py</code>, <code>publish_car_plan()</code> (lines 284–389)
+- Test: <code>apps/predbat/tests/test_car_cancel.py</code>, next to the <code>_publish_scenario</code> tests</p>
+<p><strong>Interfaces:</strong>
+- Produces the entity <code>binary_sensor.&lt;prefix&gt;_car_charging_cancelled&lt;postfix&gt;</code>, where postfix is <code>""</code> for car 0 and <code>"_&lt;n&gt;"</code> after that.
+  - State: <code>on</code> iff some <code>(start, end)</code> in <code>self.car_cancelled_for_export.get(car_n, [])</code> has <code>start &lt;= minutes_now &lt; end</code>.
+  - Attributes:
+    - <code>cancelled_for_export</code>: the same list as the slot sensor;
+    - <code>next_start</code> and <code>next_end</code>: <code>time_abs_str</code> of the first window with <code>end &gt; minutes_now</code> (using <code>start_orig</code> where the slot has one, as the slot sensor does), else None;
+    - <code>friendly_name</code>: <code>"Predbat car charging cancelled" + postfix</code>;
+    - <code>icon</code>: <code>"mdi:car-off"</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Impact analysis.</strong> <code>impact</code> on <code>publish_car_plan</code> (upstream). Report it.</li>
+<li>[ ] <strong>Step 2: Write the failing tests.</strong></li>
+</ul>
+<pre><code class="language-python">def test_cancelled_sensor_state(my_predbat):
+    # _publish_scenario(export_over=(30, 60)): before slot A (now) -&gt; off, next_start == time_abs_str(base+30)
+    # set minutes_now = base + 40, publish again -&gt; on, next_end == time_abs_str(base+60)
+    # cancelled_for_export attribute equals the slot sensor's
+
+def test_cancelled_sensor_switch_off(my_predbat):
+    # _publish_scenario(export_over=(30, 60), switch=False): state off, cancelled_for_export == [], next_start None
+
+def test_cancelled_sensor_per_car(my_predbat):
+    # two cars, only car 1's slot under an export: car 0's sensor off with [] ; car 1's &quot;_1&quot; sensor lists the window
+</code></pre>
+<ul>
+<li>Add a <code>_cancelled_sensor(my_predbat, postfix="")</code> helper, like <code>_sensor</code>.</li>
+<li>For the 2-car test, extend <code>PUBLISH_NAMES</code> handling or save and restore <code>num_cars</code> and <code>car_charging_slots</code> locally. A slot sensor for car 1 needs <code>car_charging_slots[1]</code>.</li>
+<li>
+<p>Register the new tests in the runner.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 3: Run the tests and see them fail.</strong> <code>--test car_cancel</code>. Expected: a <code>KeyError</code> on the new entity.</p>
+</li>
+<li>[ ] <strong>Step 4: Implement.</strong> In the per-car loop, after the slot sensor is published, publish the new sensor in both branches (with live slots and without). Build the windows from <code>self.car_cancelled_for_export.get(car_n, [])</code>, using the matching slot's <code>start_orig</code> for display as <code>cancelled_for_export</code> does.</li>
+<li>[ ] <strong>Step 5: Run the tests and see them pass.</strong> <code>--test car_cancel --test output</code> (check <code>--list</code> for any output/publish test names). Expected: pass.</li>
+<li>[ ] <strong>Step 6: Commit.</strong> Run <code>detect_changes</code>, then commit <code>feat(car): binary_sensor.predbat_car_charging_cancelled for automations</code>.</li>
+</ul>
+<hr />
+<h3 id="task-3-ohme-force-hold">Task 3: Ohme force hold</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/ohme.py</code>: add the five hooks after <code>charger_control_hand_to_octopus</code> (about line 485)
+- Test: <code>apps/predbat/tests/test_ohme.py</code>, following its existing component construction, with a fake client recording <code>async_pause_charge</code> and <code>async_resume_charge</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes <code>charger_mode()</code>, which returns a <code>ChargerMode</code> or None, and <code>client.status</code>, a <code>ChargerStatus</code>.
+- <code>saved = {"was_paused": bool}</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>can_force_hold(client)</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>force_pause(client, saved)</code></td>
+<td>First call (<code>saved</code> not a dict holding <code>"was_paused"</code>): return <code>{"was_paused": charger_mode() is ChargerMode.PAUSED}</code> and send nothing. Later calls: if not already stopped, <code>await client.async_pause_charge()</code>; return <code>saved</code>. If <code>charger_mode()</code> is None (no session read), raise <code>ChargerControlDeferred</code>.</td>
+</tr>
+<tr>
+<td><code>force_stopped(client, saved)</code></td>
+<td><code>charger_mode() is ChargerMode.PAUSED</code> or <code>client.status in (UNPLUGGED, FINISHED)</code></td>
+</tr>
+<tr>
+<td><code>force_resume(client, saved)</code></td>
+<td>If <code>saved.get("was_paused") is False</code> and the mode is PAUSED: <code>async_resume_charge()</code></td>
+</tr>
+<tr>
+<td><code>force_handed_back(client, saved)</code></td>
+<td><code>saved.get("was_paused") is not False or charger_mode() is not ChargerMode.PAUSED</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>[ ] <strong>Step 1: Impact analysis.</strong> <code>impact</code> on the <code>OhmeAPI</code> class, or whichever class holds <code>charger_control_send</code>.</li>
+<li>[ ] <strong>Step 2: Write the failing tests.</strong></li>
+<li><code>test_ohme_force_hold_pauses_then_resumes</code>: the first call sends nothing; the second sends <code>pause_charge</code>; stopped once the mode is PAUSED; resume sends <code>resume_charge</code>; handed back once it is not paused.</li>
+<li><code>test_ohme_force_hold_leaves_a_user_stop_alone</code>: <code>was_paused</code> True, so resume sends nothing and it is handed back at once.</li>
+<li><code>test_ohme_force_saved_is_json</code>: <code>json.loads(json.dumps(saved)) == saved</code>.</li>
+<li><code>test_ohme_force_unknown_mode_defers</code>: raises <code>ChargerControlDeferred</code>.</li>
+<li>[ ] <strong>Step 3: Run the tests and see them fail.</strong> <code>--test ohme</code>. Expected: the base hook's default of no pause fails the assertions.</li>
+<li>[ ] <strong>Step 4: Implement the hooks per the table.</strong></li>
+<li>[ ] <strong>Step 5: Run the tests and see them pass.</strong> <code>--test ohme --test car_charger_control</code>.</li>
+<li>[ ] <strong>Step 6: Commit.</strong> Run <code>detect_changes</code>, then commit <code>feat(ohme): hold the charger off for a slot cancelled for an export</code>.</li>
+</ul>
+<hr />
+<h3 id="task-4-hypervolt-force-hold">Task 4: Hypervolt force hold</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/hypervolt.py</code>: add the hooks after <code>charger_control_hand_to_octopus</code> (about line 1390)
+- Test: <code>apps/predbat/tests/test_hypervolt.py</code>, using <code>_make_component</code> and the queued-command pattern of <code>test_control_stops_outside_window</code></p>
+<p><strong>Interfaces:</strong>
+- <code>saved = {"release_state": &lt;str or None&gt;}</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>can_force_hold(charger)</code></td>
+<td><code>bool(self.automatic) and bool(self.car_order)</code></td>
+</tr>
+<tr>
+<td><code>force_pause(charger, saved)</code></td>
+<td>If stale (<code>is_stale(charger, time.time())</code>), raise <code>ChargerControlDeferred</code>. First call: return <code>{"release_state": charger.release_state}</code> and send nothing. Later calls: if <code>charger.release_state != "released"</code>, <code>await self.send_command(charger, release_command(False))</code>. Do not add to <code>released_by_predbat</code>, which is Predbat-led control's own record.</td>
+</tr>
+<tr>
+<td><code>force_stopped(charger, saved)</code></td>
+<td>Not stale and <code>release_state == "released"</code></td>
+</tr>
+<tr>
+<td><code>force_resume(charger, saved)</code></td>
+<td>If <code>saved.get("release_state") == "default"</code> and the charger is now <code>"released"</code>: <code>send_command(charger, release_command(True))</code>. Stale raises <code>ChargerControlDeferred</code>.</td>
+</tr>
+<tr>
+<td><code>force_handed_back(charger, saved)</code></td>
+<td><code>saved.get("release_state") != "default" or charger.release_state == "default"</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>[ ] <strong>Step 1: Impact analysis.</strong> <code>impact</code> on <code>charger_control_send</code> in hypervolt.py, for context.</li>
+<li>[ ] <strong>Step 2: Write the failing tests.</strong></li>
+<li><code>test_hypervolt_force_hold_stops_then_releases</code></li>
+<li><code>test_hypervolt_force_hold_leaves_a_user_stop_alone</code>: <code>release_state</code> was <code>"released"</code> before, so no release goes out after.</li>
+<li><code>test_hypervolt_force_hold_needs_automatic</code></li>
+<li><code>test_hypervolt_force_saved_is_json</code></li>
+<li><code>test_hypervolt_force_stale_defers</code></li>
+<li>[ ] <strong>Steps 3–5: Red, implement, green.</strong> <code>--test hypervolt</code>.</li>
+<li>[ ] <strong>Step 6: Commit.</strong> <code>feat(hypervolt): hold the charger off for a slot cancelled for an export</code>.</li>
+</ul>
+<hr />
+<h3 id="task-5-myenergi-zappi-force-hold">Task 5: myenergi Zappi force hold</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/myenergi.py</code>: add the hooks after <code>charger_control_release</code> (about line 1297)
+- Test: <code>apps/predbat/tests/test_myenergi.py</code>, using <code>_make_component</code> and the fake transport's <code>set_mode</code> records (around line 241)</p>
+<p><strong>Interfaces:</strong>
+- <code>saved = {"mode": &lt;zappi mode str&gt;}</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>can_force_hold(device)</code></td>
+<td><code>bool(self.automatic and self.automatic_zappi)</code></td>
+</tr>
+<tr>
+<td><code>force_pause(device, saved)</code></td>
+<td>If not <code>charger_control_connected(device)</code> (not read this poll), raise <code>ChargerControlDeferred</code>. First call: return <code>{"mode": device.mode}</code> and send nothing. Later calls: if <code>device.mode != ZAPPI_MODE_STOPPED</code>, <code>await self.transport.set_mode(device, ZAPPI_MODE_STOPPED)</code>.</td>
+</tr>
+<tr>
+<td><code>force_stopped(device, saved)</code></td>
+<td>Read this poll and <code>device.mode == ZAPPI_MODE_STOPPED</code></td>
+</tr>
+<tr>
+<td><code>force_resume(device, saved)</code></td>
+<td>The target is <code>saved["mode"]</code>. If it is not in <code>ZAPPI_MODE_TO_CLOUD</code>, or is <code>ZAPPI_MODE_CHARGING</code> (Fast), use <code>ZAPPI_MODE_RELEASE</code>. If <code>saved.get("mode") == ZAPPI_MODE_STOPPED</code>, do nothing. If the device's mode differs from the target: <code>set_mode(device, target)</code>. Not read this poll raises <code>ChargerControlDeferred</code>.</td>
+</tr>
+<tr>
+<td><code>force_handed_back(device, saved)</code></td>
+<td><code>saved.get("mode") in (None, ZAPPI_MODE_STOPPED) or device.mode != ZAPPI_MODE_STOPPED</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>[ ] <strong>Step 1: Impact analysis.</strong> <code>impact</code> on <code>charger_control_send</code> in myenergi.py.</li>
+<li>[ ] <strong>Step 2: Write the failing tests.</strong></li>
+<li><code>test_zappi_force_hold_stops_then_restores_mode</code> (Eco+ before, Eco+ after)</li>
+<li><code>test_zappi_force_hold_never_restores_fast</code> (Fast before, Eco+ after)</li>
+<li><code>test_zappi_force_hold_leaves_a_user_stop_alone</code></li>
+<li><code>test_zappi_force_hold_needs_automatic</code></li>
+<li><code>test_zappi_force_saved_is_json</code></li>
+<li><code>test_zappi_force_unpolled_defers</code></li>
+<li>[ ] <strong>Steps 3–5: Red, implement, green.</strong> <code>--test myenergi</code>.</li>
+<li>[ ] <strong>Step 6: Commit.</strong> <code>feat(myenergi): hold a Zappi off for a slot cancelled for an export</code>.</li>
+</ul>
+<hr />
+<h3 id="task-6-documentation-and-full-verification">Task 6: Documentation and full verification</h3>
+<p><strong>Files:</strong>
+- Modify: <code>docs/car-charging.md</code>, "Cancelling a car slot for an export" (about lines 1105–1165)
+- Modify: <code>docs/components.md</code>: the Ohme, Hypervolt and myenergi sections, plus the Wallbox note at about line 1353
+- Modify: <code>docs/customisation.md</code> (the switch's line, about 369)</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the docs.</strong></li>
+<li>"Which slots can be cancelled" becomes every car. The two exclusions are a car at its charge limit and a guest car.</li>
+<li>
+<p>Add a subsection, "Holding the charger off", with a table of charger against driver:</p>
+<table>
+<thead>
+<tr>
+<th>Charger</th>
+<th>Predbat-led</th>
+<th>Octopus-led</th>
+<th>Tested on real hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wallbox</td>
+<td>Predbat leaves the slot out</td>
+<td>OCPP off + pause</td>
+<td>Octopus-led: yes</td>
+</tr>
+<tr>
+<td>Ohme</td>
+<td>slot left out</td>
+<td>pause / resume</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Hypervolt</td>
+<td>slot left out</td>
+<td>stop / release</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Zappi</td>
+<td>slot left out</td>
+<td>Stopped / previous mode</td>
+<td>no</td>
+</tr>
+<tr>
+<td>GivEnergy charger</td>
+<td>slot left out</td>
+<td>not supported by Intelligent Octopus</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Any other charger</td>
+<td>your automation on the slot sensor</td>
+<td>your automation on the cancelled sensor</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Say each "no" plainly: Octopus may override the stop, or may not restart the charge after the hand-back.</li>
+<li>Ask users to report results.</li>
+<li>Document <code>binary_sensor.predbat_car_charging_cancelled</code>, its attributes, and a YAML automation example (on → pause the charger, off → resume).</li>
+<li>State what happens with the switch on and no automation: the car charges anyway while the battery exports. Say that this is a change for existing users, who must add the automation or turn the switch off.</li>
+<li><code>components.md</code>: one short "Holding the charger off for an export" note per charger, linking to the car-charging section.</li>
+<li>[ ] <strong>Step 2: Run the checks.</strong> <code>source ../../coverage/venv/bin/activate &amp;&amp; python3 -m pre_commit run --all-files</code>, run from the worktree root. Expected: every hook Passed. Then run <code>python3 ../apps/predbat/unit_test.py --jobs auto --quick</code> from <code>coverage/</code>. Expected: all pass.</li>
+<li>[ ] <strong>Step 3: Commit.</strong> Run <code>detect_changes</code> against <code>feat/car-cancel-export-rate</code>, then commit <code>docs(car): cancel for every charger, the cancelled sensor, and what is untested</code>.</li>
+</ul>
+</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

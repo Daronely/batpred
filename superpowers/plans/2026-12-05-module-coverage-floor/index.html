@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Module Coverage Floor Implementation Plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Module Coverage Floor Implementation Plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-05-module-coverage-floor.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Module Coverage Floor Implementation Plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="module-coverage-floor-implementation-plan">Module Coverage Floor Implementation Plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> Every measured module of <code>apps/predbat/*.py</code> reaches ≥90% statement coverage, measured exactly, enforced nightly from the campaign's final PR.</p>
+<p><strong>Architecture:</strong> A campaign worktree (<code>.worktrees/coverage-90-floor</code>) produces one PR per area group, each branch cut from fresh <code>origin/main</code> (or stacked on the previous campaign branch if unmerged). Each module goes through the same rhythm: triage its uncovered lines from the last full coverage run, write or delete tests, register them, verify against a full-run measurement. A new check tool (<code>tools/check_module_coverage.py</code>) is the campaign's progress tracker and, once wired to the nightly workflow, the floor's enforcement.</p>
+<p><strong>Tech Stack:</strong> Python 3.11+ (CI pins 3.14), coverage.py, the repo's own <code>unit_test.py</code> registry runner, GitHub Actions, pre-commit.</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-05-module-coverage-floor-design.md</code></p>
+<h2 id="global-constraints">Global Constraints</h2>
+<ul>
+<li>Tests run with <code>coverage/</code> as the working directory; new tests register in <code>TEST_REGISTRY</code> (<code>apps/predbat/unit_test.py</code> ~line 643) as <code>(name, function, description, slow)</code>, with the import added alongside the other <code>from tests.test_x import ...</code> lines at the top.</li>
+<li>Floor definition: covered/total ≥ 0.90 on exact statement counts (htmlcov <code>data-ratio="covered total"</code> cells or the <code>.coverage</code> data file), never the rounded display percentage. Measured by a <strong>full</strong> <code>./run_cov</code> run (no <code>--quick</code>), because quick skips slow tests and under-reports.</li>
+<li>Excluded from measurement (added to <code>coverage/run_cov</code>'s omit list in Task 1): <code>gateway_status_pb2.py</code>, <code>enphase_livestream_pb2.py</code>. No other exclusions without individual maintainer sign-off; each sign-off is recorded in the spec and marked in code with <code># pragma: no cover</code>.</li>
+<li>Docstrings on every function and class (interrogate convention).</li>
+<li>Test-order independence: each test gets its own <code>PredBat</code> via <code>create_predbat()</code>; no new module-level state without a restore (issue #5079 is the standing hazard).</li>
+<li>pre-commit: black (line-length 256), ruff (<code>F401,E713,F811,E722,F821,F841,E712,B007,B006</code>), cspell (en-GB).</li>
+<li>CI quick suite budget: ≤ ~10% wall-time growth over the <code>test_timings.json</code> baseline at <code>origin/main</code> 2a07a22f (tracked file; its current contents are the baseline). New tests default to quick unless they need the kernel or are heavy.</li>
+<li>Tests that need the kernel run with <code>PREDBAT_KERNEL_REQUIRED=1</code>; the kernel must be built in the worktree (<code>bash apps/predbat/build_kernel.sh</code>) — stale kernel binaries are a documented trap (<code>tools/debug-journal.md</code>).</li>
+<li>PR shape (maintainer, 2026-12-05): area-grouped, each PR independently green. Branches: <code>coverage/small-modules</code>, <code>coverage/integrations</code>, <code>coverage/annual-ml</code>, <code>coverage/chat-agent</code>, <code>coverage/web-layer</code>, <code>coverage/enforcement</code>. Commit messages follow the repo's conventional style (<code>test(...)</code>, <code>fix(...)</code>, <code>feat(...)</code>); PR bodies end with the 🤖 Generated with <a href="https://claude.com/claude-code">Claude Code</a> line.</li>
+<li>The spec's "branch coverage/90-percent-floor" single-branch note is refined here: one worktree, per-batch branches.</li>
+</ul>
+<h2 id="review-focus">Review Focus</h2>
+<p>Failure modes the spec implies but no single module's tests exercise; each is pinned by the named verification step in the task that owns it:</p>
+<ol>
+<li><strong>Test-order pollution</strong> — a new test mutating module-level state (a <code>PLOT_ENABLED</code>-style global) breaks an unrelated <em>later</em> test depending on run order (#5079). Pinned by: every batch's full-run verification (parallel <code>--jobs 4</code> shuffles order) plus <code>./run_shuffle --hunt --quick</code> on any suspicious failure.</li>
+<li><strong>Date/time dependence</strong> — a test asserting against wall-clock "today" goes wrong at midnight or in another timezone (the nightly workflow comment says exactly this). Pinned by: new tests use fixed fixtures (<code>FIXTURE_MINUTES_NOW</code>, <code>make_history</code> synthetic time), never <code>datetime.now()</code> in an assertion; batch verification includes one run with <code>TZ</code> shifted (step in every batch task).</li>
+<li><strong>Quick-suite bloat</strong> — new quick tests silently inflate the per-PR CI runtime the repo just won back (#6415/#6417/#6436). Pinned by: the per-batch timing-delta step against the tracked <code>test_timings.json</code> baseline, budget ≤ ~10%.</li>
+<li><strong>Coverage theatre</strong> — a test that executes lines but asserts nothing exists only to move a number. Pinned by: every PR's review gate — each new test must assert real behaviour; a test that can only exist to cover a line is a signal the code is dead or needs reshaping, and that goes to the maintainer, not into the suite.</li>
+<li><strong>Stale kernel</strong> — kernel-touching tests pass locally against an old <code>.so</code> and fail in CI (or vice versa). Pinned by: Task 1 builds the kernel in the worktree; batch verification runs kernel-dependent tests with <code>PREDBAT_KERNEL_REQUIRED=1</code>.</li>
+<li><strong>Live network in tests</strong> — an integration test that reaches a real API is flaky and leaks customer-visible calls. Pinned by: new integration tests use the fake-cloud/stub pattern (<code>teslemetry_fake_cloud.py</code>, <code>gecloud_fake_cloud.py</code>, giv-cloud-server, <code>MockAxleAPI</code> subclassing); <code>tests/network_guard.py</code> stays in force.</li>
+</ol>
+<h2 id="file-structure">File Structure</h2>
+<ul>
+<li><code>tools/check_module_coverage.py</code> (create, Task 2) — reads a coverage data file, applies the floor + exemption list, exits nonzero listing violating modules. The campaign's tracker and, from Task 6, main's nightly gate.</li>
+<li><code>tools/test_check_module_coverage.py</code> (create, Task 2) — its unit tests, run directly like the other <code>tools/test_*.py</code>.</li>
+<li><code>.pre-commit-config.yaml</code> (modify, Task 2) — hook entry running the tool's tests, mirroring <code>owner-gate-tests</code>.</li>
+<li><code>coverage/run_cov</code> (modify, Task 1) — omit list gains the two generated pb2 files.</li>
+<li><code>apps/predbat/unit_test.py</code> (modify, Tasks 3–5) — imports + <code>TEST_REGISTRY</code> entries for every new test.</li>
+<li><code>apps/predbat/tests/test_*.py</code> (create/modify, Tasks 3–5) — new tests, one file per module area following the existing naming (<code>test_&lt;module&gt;.py</code> or area-prefixed).</li>
+<li><code>.github/workflows/code-quality.yml</code> (modify, Task 6) — nightly <code>coverage-floor</code> job.</li>
+<li><code>docs/superpowers/specs/2026-12-05-module-coverage-floor-design.md</code>, this plan (create/commit, Task 1) — copied from the main checkout into the worktree and committed on <code>coverage/small-modules</code>.</li>
+</ul>
+<hr />
+<h3 id="task-1-campaign-setup-and-baseline">Task 1: Campaign setup and baseline</h3>
+<p><strong>Files:</strong>
+- Create: <code>.worktrees/coverage-90-floor/</code> (git worktree, branch <code>coverage/small-modules</code> from <code>origin/main</code>)
+- Modify: <code>coverage/run_cov</code> (in the worktree) — omit list
+- Create (committed): <code>docs/superpowers/specs/2026-12-05-module-coverage-floor-design.md</code>, <code>docs/superpowers/plans/2026-12-05-module-coverage-floor.md</code> (copied from the main checkout)</p>
+<p><strong>Interfaces:</strong>
+- Produces: the worktree every later task works in; the <code>coverage/small-modules</code> branch carrying the run_cov omit change and the docs; the baseline full-run measurement (<code>coverage/htmlcov/</code>, <code>coverage/.coverage</code>) and the timing baseline (<code>test_timings.json</code> at origin/main 2a07a22f).</p>
+<ul>
+<li>[ ] <strong>Step 1: Create the worktree and branch</strong></li>
+</ul>
+<pre><code class="language-bash">cd /Users/treforsouthwell/predbat/batpred
+git fetch origin
+git worktree add .worktrees/coverage-90-floor -b coverage/small-modules origin/main
+</code></pre>
+<p>The main checkout stays on <code>fix/givtcp-battery-scaling-user-wins</code> untouched. All campaign work happens in the worktree; later batch tasks switch branches inside it.</p>
+<ul>
+<li>[ ] <strong>Step 2: Set up the worktree environment and build the kernel</strong></li>
+</ul>
+<pre><code class="language-bash">cd /Users/treforsouthwell/predbat/batpred/.worktrees/coverage-90-floor/coverage
+source setup.csh        # creates venv, installs requirements.txt (minutes)
+cd .. &amp;&amp; bash apps/predbat/build_kernel.sh
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 3: Add the generated files to the omit list</strong></li>
+</ul>
+<p>In <code>coverage/run_cov</code>, the html line becomes:</p>
+<pre><code>python3 -m coverage html --omit='../apps/predbat/tests/*,../apps/predbat/unit_test.py,../apps/predbat/gateway_status_pb2.py,../apps/predbat/enphase_livestream_pb2.py'
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 4: Baseline measurement</strong></li>
+</ul>
+<p>From the worktree's <code>coverage/</code>: run <code>./run_cov</code> in the background (full suite, ≈23 min). While it runs, copy the spec and this plan from the main checkout into the worktree's <code>docs/superpowers/{specs,plans}/</code>. When it finishes, record in the worktree (scratch, not committed): the per-module <code>&lt;90%</code> list — it must match the spec's 25-module table exactly, with the two pb2 files absent from <code>htmlcov/</code>.</p>
+<ul>
+<li>[ ] <strong>Step 5: Commit and open the first PR later</strong></li>
+</ul>
+<pre><code class="language-bash">git add coverage/run_cov docs/superpowers
+git commit -m &quot;test(coverage): campaign setup - exclude generated protobuf files from measurement
+
+Co-Authored-By: Claude Code &lt;noreply@anthropic.com&gt;&quot;
+</code></pre>
+<p>(The PR for this branch opens after Task 3's module work lands on it — see Task 3's final step.)</p>
+<hr />
+<h3 id="task-2-floor-check-tool">Task 2: Floor-check tool</h3>
+<p><strong>Files:</strong>
+- Create: <code>tools/check_module_coverage.py</code>
+- Create: <code>tools/test_check_module_coverage.py</code>
+- Modify: <code>.pre-commit-config.yaml</code> — new local hook entry</p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>evaluate(stats: dict[str, tuple[int, int]], floor: float) -&gt; list[str]</code> — pure function, <code>stats</code> maps module filename to <code>(covered, total)</code>; returns sorted module names whose <code>covered/total &lt; floor</code>, exemptions already removed by the caller. <code>EXEMPT_FILES: set[str]</code> = the two pb2 filenames. CLI: <code>python3 tools/check_module_coverage.py [--data-file PATH] [--floor 90] [--json]</code> — default data file <code>.coverage</code> in the cwd; prints one violating module per line (<code>name covered/total pct</code>) and exits 1 if any, 0 otherwise; <code>--json</code> prints <code>{"violations": [...], "floor": 90}</code>.
+- Consumes: Task 1's baseline <code>.coverage</code> for the end-to-end check.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong></li>
+</ul>
+<p><code>tools/test_check_module_coverage.py</code> (unittest style, like <code>tools/test_owner_gate.py</code>): <code>test_evaluate_flags_under_floor</code> (a module at 89.9% violates, 90.0% does not — exact boundary), <code>test_evaluate_ignores_exempt</code> (exempt file under floor produces no violation), <code>test_cli_on_synthetic_coverage</code> (build a tiny real <code>.coverage</code> by running <code>coverage run</code> on a temp script, point the CLI at it with <code>--data-file</code>, assert exit code and output).</p>
+<ul>
+<li>[ ] <strong>Step 2: Run tests to verify they fail</strong></li>
+</ul>
+<p>Run: <code>python3 tools/test_check_module_coverage.py</code> — Expected: FAIL, <code>ModuleNotFoundError: check_module_coverage</code>.</p>
+<ul>
+<li>[ ] <strong>Step 3: Implement the tool</strong></li>
+</ul>
+<p><code>tools/check_module_coverage.py</code>: read the coverage data file via the coverage API (or <code>coverage json</code> subprocess — implementer's choice), produce per-file <code>(covered, total)</code> statement stats, apply <code>evaluate</code> with <code>EXEMPT_FILES</code> removed, print and exit per the interface above. Module docstring required (interrogate convention).</p>
+<ul>
+<li>[ ] <strong>Step 4: Run tests to verify they pass</strong></li>
+</ul>
+<p>Run: <code>python3 tools/test_check_module_coverage.py</code> — Expected: all PASS.</p>
+<ul>
+<li>[ ] <strong>Step 5: End-to-end check against the real baseline</strong></li>
+</ul>
+<p>Run: <code>cd coverage &amp;&amp; python3 ../tools/check_module_coverage.py</code> — Expected: exit 1 listing exactly the 30 modules of the exact-count under-90 set (the spec table's 25 plus sigenergy, growatt, components, carbon, live_display — the five hidden by display rounding; spec decision 7), percentages matching the htmlcov baseline.</p>
+<ul>
+<li>[ ] <strong>Step 6: Add the pre-commit hook and commit</strong></li>
+</ul>
+<p>In <code>.pre-commit-config.yaml</code>, mirror the <code>owner-gate-tests</code> entry: id <code>coverage-floor-check-tests</code>, entry <code>python tools/test_check_module_coverage.py</code>, files <code>^tools/(check_module_coverage\.py|test_check_module_coverage\.py)$</code>, <code>pass_filenames: false</code>. Then:</p>
+<pre><code class="language-bash">git add tools/check_module_coverage.py tools/test_check_module_coverage.py .pre-commit-config.yaml
+git commit -m &quot;test(coverage): per-module coverage floor checker
+
+Co-Authored-By: Claude Code &lt;noreply@anthropic.com&gt;&quot;
+</code></pre>
+<hr />
+<h3 id="task-3-pr-1-small-modules-batch-campaign-foundation-pr">Task 3: PR 1 — small-modules batch (campaign foundation PR)</h3>
+<p><strong>Files:</strong>
+- Create/modify: <code>apps/predbat/tests/test_*.py</code> for the thirteen modules below
+- Modify: <code>apps/predbat/unit_test.py</code> — imports + <code>TEST_REGISTRY</code> entries</p>
+<p><strong>Interfaces:</strong>
+- Consumes: Task 1's baseline htmlcov (uncovered lines per module), Task 2's check tool.
+- Produces: thirteen modules at ≥90%; the branch <code>coverage/small-modules</code> carries the campaign's foundation (setup, tool, first batch) and opens as the campaign's first PR.</p>
+<p><strong>Standing rhythm (every module step below):</strong> triage the module's uncovered lines from the last full-run htmlcov page into testable logic / dead code / untestable glue → write tests (fake-cloud or stub pattern per the module's hint; each asserts real behaviour — Review Focus 4) → register each test in <code>TEST_REGISTRY</code> (quick unless kernel-dependent or heavy) → confirm the module's own tests pass. Dead-code deletion and any exclusion go to the maintainer first (Global Constraints).</p>
+<p>Modules (current missing / existing test files; missing counts are exact from the worktree baseline):</p>
+<ul>
+<li>[ ] <strong>Step 1: live_display.py</strong> — 10 missing / 89.90% exact (displays as 90% — the rounding trap, spec decision 7), 1 test file (<code>test_live_display.py</code>; extend).</li>
+<li>[ ] <strong>Step 2: carbon.py</strong> — 11 missing / 89.52% exact (same trap), 1 test file (<code>test_carbon.py</code>, registry name <code>carbon</code>; extend).</li>
+<li>[ ] <strong>Step 3: energydataservice.py</strong> — 17 missing / 80%, 1 test file. Triage then rhythm.</li>
+<li>[ ] <strong>Step 4: predbat_metrics.py</strong> — 19 missing / 87%, 1 test file.</li>
+<li>[ ] <strong>Step 5: temperature.py</strong> — 23 missing / 87%, 2 test files.</li>
+<li>[ ] <strong>Step 6: components.py</strong> — 26 missing / 89.56% exact (same trap), existing coverage: <code>test_components.py</code> (registry name <code>components</code>, imports all components) plus <code>test_component_health_status.py</code>; extend rather than duplicate.</li>
+<li>[ ] <strong>Step 7: alertfeed.py</strong> — 30 missing / 86%, 0 test files. Create <code>test_alertfeed.py</code>; there is <code>test_alert_feed.py</code> — check whether it covers the module under a different name before writing a second file.</li>
+<li>[ ] <strong>Step 8: chat_tools.py</strong> — 40 missing / 89%, 1 test file.</li>
+<li>[ ] <strong>Step 9: hass.py</strong> — 47 missing / 71%, 2 test files (<code>TestHAInterface</code> in <code>tests/test_infra.py</code> is the existing harness).</li>
+<li>[ ] <strong>Step 10: futurerate.py</strong> — 54 missing / 88%, 2 test files.</li>
+<li>[ ] <strong>Step 11: storage.py</strong> — 67 missing / 75%, 1 test file.</li>
+<li>[ ] <strong>Step 12: compare.py</strong> — 67 missing / 86%, 1 test file.</li>
+<li>[ ] <strong>Step 13: plugin_system.py</strong> — 85 missing / 18%, 0 test files. Live extension point (predbat.py/web.py call its hooks; <code>test_plugin_startup.py</code> mocks it). Create <code>test_plugin_system.py</code> exercising discovery, register_hook, call_hooks with a fake plugin module.</li>
+<li>[ ] <strong>Step 14: Batch verification</strong></li>
+</ul>
+<p>From the worktree's <code>coverage/</code>:
+1. <code>PREDBAT_KERNEL_REQUIRED=1 ./run_cov</code> (full, background ≈23 min; the env var makes a missing/stale kernel fail loudly rather than skip kernel behaviour — Review Focus 5). Then: all thirteen modules ≥90% exactly (htmlcov <code>data-ratio</code>), and <code>python3 ../tools/check_module_coverage.py</code> lists only the 17 remaining campaign modules (integrations 6, annual-ml 5, chat-agent 2, web-layer 4 — recompute from the run, do not trust this list).
+2. Timing delta: <code>./run_all --quick --jobs 4 --timings-out /tmp/timings_batch1.json</code>; compare the quick-suite total against the origin/main <code>test_timings.json</code> baseline; &gt;10% growth → move the offending tests to slow (registry flag) and re-measure.
+3. TZ check: run the batch's new tests once with <code>TZ=Europe/London</code> and once with <code>TZ=Pacific/Kiritimati</code> — no failures (Review Focus 2).
+4. Order sanity: only if a failure looks order-dependent, <code>./run_shuffle --hunt --quick</code>.</p>
+<ul>
+<li>[ ] <strong>Step 12: Commit and open the PR</strong></li>
+</ul>
+<pre><code class="language-bash">git add apps/predbat tests docs  # stage what changed
+git commit -m &quot;test(coverage): bring thirteen small modules to &gt;=90% statement coverage
+
+&lt;one line per module: what the new tests pin&gt;
+
+Co-Authored-By: Claude Code &lt;noreply@anthropic.com&gt;&quot;
+git push -u origin coverage/small-modules
+gh pr create   # body ends with the 🤖 line; note the campaign and the remaining batches
+</code></pre>
+<hr />
+<h3 id="task-4-pr-2-integrations-batch">Task 4: PR 2 — integrations batch</h3>
+<p><strong>Files:</strong>
+- Create/modify: <code>apps/predbat/tests/test_*.py</code> for stromligning, axle, deye, growatt, kraken, sigenergy
+- Modify: <code>apps/predbat/unit_test.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: Task 3's merged-or-stacked branch point (cut from fresh <code>origin/main</code>, or stacked on <code>coverage/small-modules</code> if unmerged); the fake-cloud/stub pattern (Review Focus 6).
+- Produces: six integration modules at ≥90%; branch <code>coverage/integrations</code>.</p>
+<p><strong>Standing rhythm:</strong> as Task 3. Integration tests use stubbed HTTP (the <code>MockAxleAPI</code> subclassing pattern in <code>test_axle.py</code>, <code>create_aiohttp_mock_session</code> from <code>tests/test_infra.py</code>, or a fake-cloud harness where one exists); no live network.</p>
+<ul>
+<li>[ ] <strong>Step 1: stromligning.py</strong> — 61 missing / 9%, 0 test files. Create <code>test_stromligning.py</code>; stub the API like <code>test_axle.py</code> does.</li>
+<li>[ ] <strong>Step 2: axle.py</strong> — 77 missing / 82%, 1 test file (<code>test_axle.py</code>, MockAxleAPI pattern already exists — extend it).</li>
+<li>[ ] <strong>Step 3: deye.py</strong> — 98 missing / 89%, 7 test files. Triage which lines the existing seven miss; extend rather than duplicate.</li>
+<li>[ ] <strong>Step 4: growatt.py</strong> — 127 missing / 89.80% exact (displays as 90% — the rounding trap, spec decision 7), 1 test file (<code>test_growatt.py</code>, registry name <code>growatt</code>; extend).</li>
+<li>[ ] <strong>Step 5: kraken.py</strong> — 148 missing / 86%, 3 test files. Extend the existing pattern.</li>
+<li>[ ] <strong>Step 6: sigenergy.py</strong> — 198 missing / 89.77% exact (same trap; borderline across tree states — the spec's older run measured 90.44%). The batch's largest gap. 1 test file (<code>test_sigenergy.py</code>, registry name <code>sigenergy</code>; extend). Aim for margin, not a 90.01% pass.</li>
+<li>[ ] <strong>Step 7: Batch verification</strong> — as Task 3 Step 14 (full run; check tool now lists 11 remaining — annual-ml 5, chat-agent 2, web-layer 4; timing delta; TZ check; shuffle only if needed).</li>
+<li>[ ] <strong>Step 8: Commit and open the PR</strong> — branch <code>coverage/integrations</code>, same commit/PR shape as Task 3 Step 15.</li>
+</ul>
+<hr />
+<h3 id="task-5-pr-3-annual-ml-batch-and-pr-4-chatagent-batch">Task 5: PR 3 — annual + ML batch, and PR 4 — chat/agent batch</h3>
+<p>Two branches, one rhythm each. Both cut from fresh <code>origin/main</code> (or stacked on the previous unmerged campaign branch).</p>
+<p><strong>PR 3 (branch <code>coverage/annual-ml</code>):</strong> annual.py (134 missing / 86%, 18 test files — extend the existing <code>test_annual_*</code> set, harness <code>annual_stub.py</code>), annual_load.py (30 / 84%, 1 file), annual_http.py (14 / 12%, 0 files), annual_job.py (20 / 86%, 1 file), load_ml_component.py (94 / 85%, 0 files — create <code>test_load_ml_component.py</code>; the existing ML tests are the pattern; kernel-dependent parts go slow).</p>
+<p><strong>PR 4 (branch <code>coverage/chat-agent</code>):</strong> chat.py (147 / 86%, 3 files), agent_tools.py (143 / 83%, 1 file). chat_tools.py is already in Task 3's batch — not repeated here.</p>
+<ul>
+<li>[ ] <strong>Step 1: PR 3 modules</strong> — rhythm per module (5 steps), then batch verification (full run; check tool; timing delta; TZ; shuffle if needed), then commit + PR on <code>coverage/annual-ml</code>.</li>
+<li>[ ] <strong>Step 2: PR 4 modules</strong> — rhythm per module (2–3 steps), then batch verification, then commit + PR on <code>coverage/chat-agent</code>.</li>
+</ul>
+<hr />
+<h3 id="task-6-pr-5-web-layer-and-pr-6-enforcement">Task 6: PR 5 — web layer, and PR 6 — enforcement</h3>
+<p><strong>PR 5 (branch <code>coverage/web-layer</code>):</strong> web_chat.py (68 / 85%, 1 file), web_mcp.py (145 / 76%, 2 files), userinterface.py (173 / 88%, 0 files — create <code>test_userinterface.py</code>), web.py (979 / 77%, 21 test files). web.py is the campaign's judgment call: triage its 979 into clusters (handlers, HA glue, websocket, error paths); each cluster gets tests, a reshaping, or — only with individual maintainer sign-off — <code># pragma: no cover</code> recorded in the spec. If triage shows web.py needs its own PR, split the branch here (the spec allows ~5–6 PRs; this makes 7 — say so in the PR body).</p>
+<p><strong>PR 6 (branch <code>coverage/enforcement</code>):</strong> wire the floor.</p>
+<ul>
+<li>[ ] <strong>Step 1: PR 5 modules</strong> — rhythm per module; web.py clusters triaged and decided; batch verification; commit + PR.</li>
+<li>[ ] <strong>Step 2: Nightly job</strong> — add a <code>coverage-floor</code> job to <code>.github/workflows/code-quality.yml</code>: runs on the existing nightly schedule only (<code>if: github.event_name == 'schedule'</code>), ubuntu-latest, python 3.14 pinned like the other jobs, <code>pip install -r requirements.txt</code>, build kernel, then <code>cd coverage &amp;&amp; PREDBAT_KERNEL_REQUIRED=1 python3 -m coverage run ../apps/predbat/unit_test.py &amp;&amp; python3 ../tools/check_module_coverage.py</code>. The env var makes a stale or missing kernel fail the job loudly instead of silently skipping kernel behaviour (Review Focus 5). A red nightly here is the campaign working as designed.</li>
+<li>[ ] <strong>Step 3: Final verification</strong> — full <code>./run_cov</code> on the enforcement branch: every measured module ≥90% exactly; <code>python3 tools/check_module_coverage.py</code> exits 0.</li>
+<li>[ ] <strong>Step 4: Close out</strong> — update the spec's status line to approved-and-delivered; commit + PR on <code>coverage/enforcement</code>; update the shared-memory status entry (<code>repo:batpred, status:open, topic:coverage</code>) to done; add a debug-journal entry if the campaign surfaced a trap worth recording.</li>
+</ul>
+<hr />
+<h2 id="out-of-scope-per-spec">Out of scope (per spec)</h2>
+<p>Modules already ≥90% keep their existing uncovered statements (3,515 of them); 100% anywhere; branch coverage; reworking <code>TEST_REGISTRY</code>/<code>select_tests.py</code>/<code>run_shuffle</code>/the fake-cloud harnesses beyond registering new tests.</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

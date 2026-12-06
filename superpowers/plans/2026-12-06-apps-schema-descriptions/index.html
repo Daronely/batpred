@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>apps.yaml setting descriptions in APPS_SCHEMA: implementation plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "apps.yaml setting descriptions in APPS_SCHEMA: implementation plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-06-apps-schema-descriptions.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">apps.yaml setting descriptions in APPS_SCHEMA: implementation plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="appsyaml-setting-descriptions-in-apps_schema-implementation-plan">apps.yaml setting descriptions in APPS_SCHEMA: implementation plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> Every <code>apps.yaml</code> setting's editor description lives on its <code>APPS_SCHEMA</code> entry in <code>config.py</code>, and a test catches a key added without one.</p>
+<p><strong>Architecture:</strong>
+- <code>build_apps_json_schema()</code> in <code>web.py</code> stops inventing text. It reads <code>spec["description"]</code> from <code>APPS_SCHEMA</code>.
+- The 15 keys <code>web.py</code> hand-writes today join <code>APPS_SCHEMA</code>, so startup validation now covers them.
+- Descriptions are moved into <code>config.py</code> by a one-off script. The script is not committed, and it preserves the current wording exactly.</p>
+<p><strong>Tech stack:</strong> Python 3, Predbat's own test runner (<code>unit_test.py</code> <code>TEST_REGISTRY</code>), black (line length 256), cspell (en-GB).</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-06-apps-schema-descriptions-design.md</code></p>
+<p><strong>Branch:</strong> <code>feat/apps-schema-descriptions</code>, in the worktree <code>/Users/treforsouthwell/batpred2-apps-schema-desc</code>. It is cut from <code>main</code> at <code>67ef6180</code>, the #5393 merge. Tests run from <code>coverage/</code>, with the venv at <code>/Users/treforsouthwell/batpred2/coverage/venv</code> (symlink it as <code>coverage/venv</code> and remove the link before committing). Save test output to a file, then grep the file.</p>
+<h2 id="global-constraints">Global constraints</h2>
+<ul>
+<li><strong>Wording:</strong> keep the existing description text word for word. New text is only for the 76 keys that get filler today.</li>
+<li><strong>Spelling and style:</strong> British English, one or two sentences, in the style of the existing entries.</li>
+<li><strong>Docstrings:</strong> 100% coverage. Every new function and test gets one.</li>
+<li><strong>Line length:</strong> black 256 and flake8 250. A long description stays on one line.</li>
+<li><strong>Out of scope:</strong> <code>CONFIG_ITEMS</code> descriptions, the six AppDaemon and file-level keys in <code>web.py</code> (<code>module</code>, <code>class</code>, <code>dependencies</code>, <code>prefix</code>, <code>timezone</code>, <code>template</code>), and the stored <code>/ui/</code> preference.</li>
+<li><strong>Before editing a symbol:</strong> run GitNexus <code>impact</code> on it. Before committing, run <code>detect_changes</code>. The index predates #5393, so <code>build_apps_json_schema</code> may be missing from it. If so, say so and use <code>grep</code> for callers.</li>
+</ul>
+<h2 id="review-focus">Review focus</h2>
+<ol>
+<li><strong>An install whose <code>re:</code> lookup for <code>octopus_saving_session</code>, <code>octopus_free_session</code> or <code>metric_standing_charge</code> matches nothing.</strong> Most users have no Octopus integration. <code>resolve_arg_re</code> deletes unmatched args before validation (<code>userinterface.py:1934</code>), so no warning is expected. Task 1 pins this.</li>
+<li><strong>A user who sets <code>metric_standing_charge</code> to a plain number, such as <code>0.45</code>, instead of an entity.</strong> The code reads it with <code>get_arg</code>, so a number must stay valid. Task 1 pins this.</li>
+<li><strong>An offline Octopus event entity whose state is <code>unknown</code>.</strong> It must not warn, so the Octopus and standing-charge keys use <code>transient_ok</code>. Task 1 pins this.</li>
+<li><strong>A single-inverter GivTCP user with one entry for <code>charge_limit_enable</code> and <code>discharge_target_soc</code>, and a two-inverter user with only one.</strong> The second case must not warn, so both keys use <code>optional_entries</code>. Task 1's template test covers the first case. Step 1 below adds the second.</li>
+<li><strong><code>inverter_limit_override</code>, the one key in both <code>APPS_SCHEMA</code> and <code>CONFIG_ITEMS</code>.</strong> The <code>CONFIG_ITEMS</code> description wins in the editor, as it does today. Task 3 pins this.</li>
+</ol>
+<hr />
+<h3 id="task-1-add-the-15-hand-written-keys-to-apps_schema">Task 1: Add the 15 hand-written keys to APPS_SCHEMA</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/config.py</code>, the <code>APPS_SCHEMA</code> dict, which starts at about line 2967. Put each key next to its relatives: <code>grid_power</code> near <code>load_power</code>, the clock skews together, the Octopus keys near <code>octopus_intelligent_slot</code>.
+- Create: <code>apps/predbat/tests/test_apps_schema_descriptions.py</code>
+- Modify: <code>apps/predbat/unit_test.py</code>. Add the import and a <code>TEST_REGISTRY</code> row next to <code>("validate_config", ...)</code>.</p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>ADDED_KEYS</code>, a tuple of the 15 names, at module level in the test file, and <code>run_apps_schema_descriptions_tests(my_predbat) -&gt; int</code>, which returns the number of failures. Tasks 2 and 3 add sub-tests to this file and call them from the same <code>run_</code> function.
+- Registry row: <code>("apps_schema_descriptions", run_apps_schema_descriptions_tests, "APPS_SCHEMA descriptions and added-key validation", False)</code></p>
+<p>Each key's spec is below. Check every one against the code that reads the key before you commit (<code>grep -n '"&lt;key&gt;"' apps/predbat/*.py</code>). If the code contradicts a type, follow the code and say so in the commit message. Each description is the hand-written text currently in <code>build_apps_json_schema()</code> in <code>web.py</code>, copied verbatim.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Spec (plus <code>"description"</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid_power</code></td>
+<td><code>{"type": "sensor\|sensor_list", "sensor_type": "float", "transient_ok": True}</code></td>
+</tr>
+<tr>
+<td><code>auto_restart</code></td>
+<td><code>{"type": "dict_list"}</code>. Check that <code>docs/apps-yaml.md:3147</code>'s example passes. If a single dict is also accepted at runtime, use <code>"dict\|dict_list"</code>.</td>
+</tr>
+<tr>
+<td><code>charge_limit_enable</code></td>
+<td><code>{"type": "sensor_list", "sensor_type": "boolean", "modify": True, "entries": "num_inverters", "optional_entries": True}</code></td>
+</tr>
+<tr>
+<td><code>discharge_target_soc</code></td>
+<td><code>{"type": "sensor_list", "sensor_type": "float", "modify": True, "entries": "num_inverters", "optional_entries": True}</code></td>
+</tr>
+<tr>
+<td><code>battery_temperature_history</code></td>
+<td><code>{"type": "sensor\|sensor_list", "sensor_type": "float", "transient_ok": True}</code></td>
+</tr>
+<tr>
+<td><code>battery_temperature_charge_curve</code></td>
+<td><code>{"type": "int_float_dict"}</code></td>
+</tr>
+<tr>
+<td><code>inverter_clock_skew_start</code>, <code>_end</code>, <code>_discharge_start</code>, <code>_discharge_end</code></td>
+<td><code>{"type": "integer"}</code></td>
+</tr>
+<tr>
+<td><code>octopus_saving_session</code>, <code>octopus_free_session</code></td>
+<td><code>{"type": "sensor", "sensor_type": "string", "transient_ok": True}</code></td>
+</tr>
+<tr>
+<td><code>metric_standing_charge</code></td>
+<td><code>{"type": "sensor", "sensor_type": "float", "transient_ok": True}</code></td>
+</tr>
+<tr>
+<td><code>geserial</code>, <code>geserial2</code></td>
+<td><code>{"type": "string"}</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests in <code>test_apps_schema_descriptions.py</code></strong></li>
+<li><code>test_added_keys_in_schema()</code>: every name in <code>ADDED_KEYS</code> is in <code>APPS_SCHEMA</code>.</li>
+<li><code>test_templates_validate_added_keys(my_predbat)</code>, which covers every shipped template:<ul>
+<li>Load each <code>templates/*.yaml</code> with a <code>yaml.SafeLoader</code> subclass that maps any <code>!tag</code> to <code>None</code>.</li>
+<li>For each app dict and each <code>ADDED_KEYS</code> key it sets, seed <code>ha_interface.dummy_items</code> for every string element containing a <code>.</code>. Use a state that is valid for the first token of the key's <code>sensor_type</code>: <code>float</code> → <code>"1.5"</code>, <code>integer</code> → <code>"1"</code>, <code>boolean</code> → <code>"on"</code>, <code>string</code> → <code>"on"</code>.</li>
+<li>Then run <code>validate_config()</code> with that key, plus the template's <code>num_inverters</code> and <code>num_cars</code> (default 1), and expect the key to be absent from <code>arg_errors</code>.</li>
+<li>Restore args and states the way <code>_run()</code> in <code>tests/test_validate_config.py</code> does: in place, never by reassigning <code>args</code>.</li>
+</ul>
+</li>
+<li>
+<p><code>test_added_keys_edge_cases(my_predbat)</code>, one case for each review-focus item:</p>
+<ul>
+<li>an unmatched <code>re:</code> value for <code>octopus_saving_session</code>, resolved through <code>resolve_arg_re</code>, leaves the key out of <code>args</code> and out of <code>arg_errors</code>;</li>
+<li><code>metric_standing_charge: 0.45</code> is clean;</li>
+<li><code>octopus_saving_session</code> pointing at an entity whose state is <code>"unknown"</code> is clean;</li>
+<li><code>num_inverters: 2</code> with a one-entry <code>charge_limit_enable</code> is clean;</li>
+<li><code>inverter_clock_skew_start: "abc"</code> is in <code>arg_errors</code>, which proves validation now runs for these keys.</li>
+</ul>
+</li>
+<li>
+<p>[ ] <strong>Step 2: Run the tests and see them fail</strong>
+  Run: <code>cd coverage &amp;&amp; ./run_all --test apps_schema_descriptions &gt; /tmp/t1.log 2&gt;&amp;1; grep -n "ERROR\|PASSED\|FAILED" /tmp/t1.log</code>
+  Expected: FAILED, with <code>test_added_keys_in_schema</code> reporting the 15 missing keys.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 3: Add the 15 entries to <code>APPS_SCHEMA</code></strong>, with the specs and descriptions from the table above.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 4: Run the tests and the existing validator tests</strong>
+  Run: <code>./run_all --test apps_schema_descriptions --test validate_config --test validate_config_retry --test web_power_flow &gt; /tmp/t1.log 2&gt;&amp;1; grep -n "ERROR\|PASSED\|FAILED" /tmp/t1.log</code>
+  Expected: all PASSED. If a template fails, fix the spec, not the test, unless the template itself is wrong. Report any template you change.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 5: Commit</strong>
+  Message: <code>feat(config): add 15 apps.yaml keys the editor described but APPS_SCHEMA lacked</code>. The body should say that startup validation now covers these keys.</p>
+</li>
+</ul>
+<h3 id="task-2-move-every-description-into-apps_schema">Task 2: Move every description into APPS_SCHEMA</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/config.py</code> (<code>APPS_SCHEMA</code> entries)
+- Modify: <code>apps/predbat/tests/test_apps_schema_descriptions.py</code>
+- Scratch, not committed: <code>/private/tmp/claude-501/s/938569851470/scratchpad/apps_desc_snapshot.json</code> and the codemod script</p>
+<p><strong>Interfaces:</strong>
+- Consumes: <code>ADDED_KEYS</code> and the registry row from Task 1.
+- Produces: <code>APPS_SCHEMA[name]["description"]</code>, a non-empty <code>str</code>, for every key. Task 3 reads only this field.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong></li>
+<li><code>test_every_key_described()</code>: every <code>APPS_SCHEMA</code> spec has a <code>description</code> that is a <code>str</code> of at least 24 characters after stripping.</li>
+<li>
+<p><code>test_no_filler_descriptions()</code>: no description starts with any of the five filler openings <code>_apps_schema_description</code> produces today:</p>
+<ul>
+<li><code>"Home Assistant entity or list of entities supplying "</code></li>
+<li><code>"Controls whether Predbat uses the "</code></li>
+<li><code>"Structured apps.yaml configuration for "</code></li>
+<li><code>"Ordered apps.yaml values for "</code></li>
+<li><code>"Configuration value used by Predbat for "</code></li>
+</ul>
+</li>
+<li>
+<p>[ ] <strong>Step 2: Run them and see them fail</strong>
+  Same command as Task 1, Step 2. Expected: FAILED, listing about 330 undescribed keys.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 3: Snapshot today's text</strong>
+  With the Task 1 tree, import <code>web</code> and write <code>{name: web._apps_schema_description(name, spec) for name, spec in APPS_SCHEMA.items() if not spec.get("description")}</code> to the snapshot JSON. Record which names came back starting with a filler opening. There should be about 76.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 4: Codemod the snapshot into <code>config.py</code></strong></p>
+</li>
+<li>Use <code>ast</code> to find each key's value <code>Dict</code> node inside the <code>APPS_SCHEMA</code> assignment.</li>
+<li>Working from the last node to the first, insert <code>"description": &lt;json.dumps(text, ensure_ascii=False)&gt;</code> before the dict's closing brace. Add a separating <code>,</code> when the dict is non-empty.</li>
+<li>Then run black on <code>config.py</code>.</li>
+<li>
+<p>Check: <code>git diff --stat</code> shows only <code>config.py</code>, and re-importing <code>config</code> gives the same keys and the same non-description fields as before. Compare the dicts with <code>description</code> removed.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 5: Replace the filler</strong>
+  For each filler name, write a real description from <code>docs/apps-yaml.md</code> and the code that reads the key.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 6: Run the tests</strong>
+  Run: <code>./run_all --test apps_schema_descriptions --test web_power_flow --test web_functions &gt; /tmp/t2.log 2&gt;&amp;1; grep -n "ERROR\|PASSED\|FAILED" /tmp/t2.log</code>
+  Expected: all PASSED.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 7: Check spelling, then commit</strong>
+  Run <code>pre-commit run cspell --files apps/predbat/config.py</code>. Add genuine product or vendor words to <code>.cspell/custom-dictionary-workspace.txt</code>. Commit with the message <code>refactor(config): every APPS_SCHEMA entry carries its own description</code>.</p>
+</li>
+</ul>
+<h3 id="task-3-make-build_apps_json_schema-read-only-the-schema">Task 3: Make <code>build_apps_json_schema</code> read only the schema</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/web.py</code>:
+  - delete <code>APPS_SCHEMA_DESCRIPTIONS</code> (about line 267), <code>INTEGRATION_SETTING_DESCRIPTIONS</code> (about line 448) and <code>_apps_schema_description</code> (about line 493);
+  - delete <code>INTEGRATION_NAMES</code> (about line 434) if <code>grep -n INTEGRATION_NAMES apps/predbat/*.py</code> shows no other user;
+  - rework <code>build_apps_json_schema</code> (about line 521).
+- Modify: <code>apps/predbat/tests/test_apps_schema_descriptions.py</code>
+- Modify: <code>docs/developing.md:643</code>. Add to the <code>config.py</code> row that each <code>APPS_SCHEMA</code> entry carries the <code>description</code> shown in the <code>apps.yaml</code> editor, and that a test requires one.</p>
+<p><strong>Interfaces:</strong>
+- Consumes: <code>APPS_SCHEMA[name]["description"]</code> from Task 2.
+- Produces: <code>build_apps_json_schema() -&gt; dict</code>, with an unchanged return shape.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong></li>
+<li><code>test_editor_schema_uses_config_descriptions()</code>: for every <code>APPS_SCHEMA</code> name, <code>build_apps_json_schema()["$defs"]["predbatApp"]["properties"][name]["description"]</code> equals <code>APPS_SCHEMA[name]["description"]</code>. The exception is a name that is also a <code>CONFIG_ITEMS</code> item with its own <code>description</code>, today only <code>inverter_limit_override</code>, where it equals the <code>CONFIG_ITEMS</code> text.</li>
+<li>
+<p><code>test_web_holds_no_apps_descriptions()</code>: <code>web</code> has none of the attributes <code>APPS_SCHEMA_DESCRIPTIONS</code>, <code>INTEGRATION_SETTING_DESCRIPTIONS</code> or <code>_apps_schema_description</code>.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 2: Run them and see them fail</strong>
+  Expected: FAILED on <code>test_web_holds_no_apps_descriptions</code>. The first test may already pass.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 3: Rework <code>build_apps_json_schema</code></strong></p>
+</li>
+<li>The hand-written <code>properties</code> dict keeps only <code>module</code>, <code>class</code>, <code>dependencies</code>, <code>prefix</code>, <code>timezone</code> and <code>template</code>.</li>
+<li>The <code>APPS_SCHEMA</code> loop sets <code>value_schema["description"] = spec["description"]</code>.</li>
+<li>Move the <code>for name, item in config_by_name.items():</code> loop out to function level, after the <code>APPS_SCHEMA</code> loop finishes. It is mis-indented inside that loop today, and the CONFIG_ITEMS values it writes stay the same.</li>
+<li>
+<p>Delete the three description helpers, and <code>INTEGRATION_NAMES</code> if unused.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 4: Check the editor schema is otherwise unchanged</strong></p>
+</li>
+<li>Before Step 3, dump <code>json.dumps(build_apps_json_schema(), sort_keys=True)</code> to scratch from the Task 2 tree. Dump it again after.</li>
+<li>Diff the two after removing every <code>description</code> field.</li>
+<li>
+<p>Expected: no differences. The descriptions themselves should differ only for the 15 added keys, which now come from <code>config.py</code> with the same text, so no differences there either.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 5: Run the tests</strong>
+  Run: <code>./run_all --test apps_schema_descriptions --test web_power_flow --test web_functions --test web_apps_edit &gt; /tmp/t3.log 2&gt;&amp;1; grep -n "ERROR\|PASSED\|FAILED" /tmp/t3.log</code>
+  Expected: all PASSED.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 6: Commit</strong>
+  Message: <code>refactor(web): build the apps.yaml editor schema from APPS_SCHEMA descriptions only</code>. Include the <code>docs/developing.md</code> change.</p>
+</li>
+</ul>
+<h3 id="task-4-verify-push-and-open-the-pr">Task 4: Verify, push and open the PR</h3>
+<ul>
+<li>
+<p>[ ] <strong>Step 1: Run the quick suite</strong>
+  Run: <code>cd coverage &amp;&amp; ./run_all --quick &gt; /tmp/quick.log 2&gt;&amp;1; tail -3 /tmp/quick.log</code>
+  Expected: <code>All tests passed</code>.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 2: Run pre-commit over the changed files</strong>
+  Run: <code>pre-commit run --files $(git diff --name-only 67ef6180...HEAD)</code>
+  Expected: every hook passes. Re-stage anything the dictionary sorter reorders.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 3: Check the scope</strong>
+  Run <code>detect_changes</code>, comparing against <code>main</code>. The affected symbols should be only <code>APPS_SCHEMA</code>, <code>build_apps_json_schema</code> and the removed helpers.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 4: Push and open the PR</strong></p>
+</li>
+<li>Push with <code>git push -u origin feat/apps-schema-descriptions</code>.</li>
+<li>Open a PR against <code>main</code> titled <code>config: apps.yaml descriptions live in APPS_SCHEMA</code>.</li>
+<li>The body says:<ul>
+<li>it follows up #5393;</li>
+<li>the 15 keys newly validated, and the evidence used for each type;</li>
+<li>the 76 newly written descriptions.</li>
+</ul>
+</li>
+<li>
+<p>End the body with the Claude Code attribution line.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 5: Record the work in shared memory</strong></p>
+</li>
+<li>Store a <code>predbat-devs</code> memory tagged <code>repo:batpred</code>, <code>status:in-review</code> and <code>pr:&lt;n&gt;</code>.</li>
+<li>Link it <code>relates-to</code> #5393's memory (<code>42cbf774-06bd-43ff-8039-0df3f61989c8</code>).</li>
+<li>The next action: owner review.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

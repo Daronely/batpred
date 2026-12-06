@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Car Cancel Export Rate Threshold Implementation Plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Car Cancel Export Rate Threshold Implementation Plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-05-car-cancel-export-rate.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Car Cancel Export Rate Threshold Implementation Plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="car-cancel-export-rate-threshold-implementation-plan">Car Cancel Export Rate Threshold Implementation Plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> A <code>car_charging_cancel_export_rate</code> setting (p/kWh, default 0). Above 0, it only lets a car slot be cancelled when the export rate during it reaches the threshold, and it values the car's energy at the cheapest import rate, <code>max(rate_min_base, 0)</code>, rather than at 1.1 x peak.</p>
+<p><strong>Architecture:</strong>
+- A new <code>PredBat.car_cancel_export_rate()</code> reads and clamps the setting.
+- <code>car_cancel_slots()</code> (plan.py) drops slots whose export rate is below the threshold. The plan, the export gate (<code>car_cancel_keys</code>) and the published <code>cancelled_for_export</code> attribute already derive from this, so they stay in agreement.
+- <code>build_car_cancel_table()</code> (car_cancel.py) uses <code>max(rate_min_base, 0)</code> as <code>penalty_rate</code> when the threshold is set. It is still one scalar, so the C++ kernel is unchanged.</p>
+<p><strong>Tech Stack:</strong> Python 3, the Predbat test harness (<code>coverage/run_all</code>), MkDocs docs.</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-05-car-cancel-export-rate-design.md</code></p>
+<h2 id="global-constraints">Global Constraints</h2>
+<ul>
+<li>The setting is <code>car_charging_cancel_export_rate</code>: <code>input_number</code>, min 0, max 100, step 0.5, unit <code>p/kWh</code>, default 0. It sits in <code>config.py</code> directly after <code>car_charging_cancel_for_export</code>, with <code>"enable": "num_cars"</code> and <code>"enable_condition": "num_cars &gt; 0"</code>.</li>
+<li>A threshold of 0 (or anything at or below 0, for example set in apps.yaml) must behave exactly as main does today: no gate, <code>penalty_rate = rate_max_base * CAR_CANCEL_PENALTY_MARGIN</code>.</li>
+<li><code>revert_rate</code> (a cancelled Intelligent dispatch going back to peak) and <code>floor_kw</code> are unchanged.</li>
+<li>No change to <code>prediction_kernel.cpp</code> and no <code>KERNEL_ABI_VERSION</code> bump.</li>
+<li>CLAUDE.md rules:</li>
+<li>Run GitNexus <code>impact</code> (upstream) before editing a symbol. Run <code>gitnexus analyze --index_only</code> first, because the index is stale.</li>
+<li>Docstrings on every new function.</li>
+<li>British English, including in comments and docs.</li>
+<li>Run tests from <code>coverage/</code> with output saved to a file.</li>
+<li>Run <code>detect_changes</code> before each commit.</li>
+</ul>
+<h2 id="review-focus">Review Focus</h2>
+<ul>
+<li><strong>A slot whose export rate is only partly above the threshold:</strong> it passes the gate when any <code>PREDICT_STEP</code> in it reaches the threshold (export over any part cancels the whole slot today). Test: <code>test_export_rate_gate_partial_slot</code> (Task 1).</li>
+<li><strong>A negative value set in apps.yaml, bypassing the UI minimum:</strong> clamped to 0, so it behaves as main does. Test: <code>test_export_rate_negative_is_zero</code> (Task 1).</li>
+<li><strong>A slot a charger is already holding off (forced), with a low export rate:</strong> it stays forced. Test: <code>test_export_rate_gate_keeps_forced</code> (Task 1).</li>
+<li><strong>The published sensor:</strong> a slot that fails the gate is never listed in <code>cancelled_for_export</code>, even with a target export over it. Test: <code>test_publish_export_rate_gate</code> (Task 1).</li>
+<li><strong>No export rate data for the slot's minutes:</strong> with a threshold set, the missing rate is read as 0 and the slot is not cancellable. Test: <code>test_export_rate_gate_missing_rate</code> (Task 1).</li>
+</ul>
+<hr />
+<h3 id="task-1-setting-and-export-rate-gate">Task 1: Setting and export rate gate</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/config.py</code> (after the <code>car_charging_cancel_for_export</code> item, about line 987)
+- Modify: <code>apps/predbat/plan.py</code>: add <code>car_cancel_export_rate()</code> next to <code>car_cancel_enabled()</code> (about line 740), and change <code>car_cancel_slots()</code> (about lines 750–766)
+- Test: <code>apps/predbat/tests/test_car_cancel.py</code>: new tests, plus registration in <code>run_car_cancel_tests()</code></p>
+<p><strong>Interfaces:</strong>
+- Produces:
+  - <code>PredBat.car_cancel_export_rate(self) -&gt; float</code>, which returns <code>max(float(self.get_arg("car_charging_cancel_export_rate", 0.0)), 0.0)</code>.
+  - <code>PredBat.car_cancel_slots()</code> keeps its signature. When the threshold is above 0, it leaves out every non-forced slot for which <code>max(self.rate_export.get(m, 0) for m in range(slot.start, slot.end, PREDICT_STEP))</code> is below the threshold.
+- Test helper: <code>_set_export_rate(my_predbat, value)</code>, which calls <code>my_predbat.expose_config("car_charging_cancel_export_rate", value, force=True)</code>, like <code>_set_switch</code>. Every new test saves and restores the setting with try/finally, as the existing tests do for the switch.</p>
+<ul>
+<li>[ ] <strong>Step 1: Refresh the index and run impact analysis</strong></li>
+</ul>
+<p>Run: <code>gitnexus analyze --index_only</code>, then <code>impact({target: "car_cancel_slots", direction: "upstream"})</code>.
+Expected: the callers include <code>calculate_plan</code>'s cancel table build, <code>car_cancelled_for_export_windows</code>, and <code>car_cancel_keys</code>. Report the risk level to the user, and stop if it is HIGH or CRITICAL.</p>
+<ul>
+<li>[ ] <strong>Step 2: Write the failing tests</strong></li>
+</ul>
+<p>Each test sets up one Predbat-led car, following the <code>test_car_cancel_slots</code> pattern, and sets <code>my_predbat.rate_export</code> as a minute-to-rate dict.</p>
+<pre><code class="language-python">def test_export_rate_zero_unchanged(my_predbat):
+    # Threshold 0, slot (120,150) with rate_export 5p over it: still cancellable (current behaviour)
+    assert [(s.start, s.end) for s in my_predbat.car_cancel_slots()] == [(120, 150)]
+
+def test_export_rate_gate(my_predbat):
+    # Threshold 20: slot (120,150) at 25p kept, slot (180,210) at 15p dropped, slot (240,270) at exactly 20p kept
+    assert [s.start for s in my_predbat.car_cancel_slots()] == [120, 240]
+
+def test_export_rate_gate_partial_slot(my_predbat):
+    # Threshold 20, slot (120,180): 10p for 120-149, 25p for 150-179 -&gt; kept
+    assert [s.start for s in my_predbat.car_cancel_slots()] == [120]
+
+def test_export_rate_gate_keeps_forced(my_predbat):
+    # Threshold 20, 5p export, car_force_hold_until covers slot (60,90): kept and forced
+    slots = my_predbat.car_cancel_slots()
+    assert [(s.start, s.forced) for s in slots] == [(60, True)]
+
+def test_export_rate_gate_missing_rate(my_predbat):
+    # Threshold 20, rate_export = {}: no slot cancellable
+    assert my_predbat.car_cancel_slots() == []
+
+def test_export_rate_negative_is_zero(my_predbat):
+    # Threshold set to -1 via my_predbat.args (bypasses the UI min): car_cancel_export_rate() == 0.0 and the 5p slot stays cancellable
+    assert my_predbat.car_cancel_export_rate() == 0.0
+
+def test_publish_export_rate_gate(my_predbat):
+    # _publish_scenario(export_over=(30, 60)) with rate_export 10p everywhere and threshold 20:
+    # attributes[&quot;cancelled_for_export&quot;] == [], both slots in &quot;planned&quot;, car_cancelled_for_export == {}
+    # Then threshold 5 (same scenario): slot A listed in cancelled_for_export, as in test_publish_cancelled_for_export
+</code></pre>
+<p>Register all seven in <code>run_car_cancel_tests()</code>, after <code>test_full_car_not_cancellable</code>, except <code>test_publish_export_rate_gate</code>, which goes after <code>test_publish_cancelled_for_export</code>.</p>
+<p>Also add a gate test using <code>_gate_run</code>. With threshold 20 and <code>rate_export</code> at 10p over the slot, <code>allow_this_export_window(0)</code> returns the same as <code>test_gate_blocked_for_uncancellable</code>: the export window is blocked. Name it <code>test_gate_blocked_below_export_rate</code>.</p>
+<ul>
+<li>[ ] <strong>Step 3: Run them to see them fail</strong></li>
+</ul>
+<p>Run: <code>cd coverage &amp;&amp; ./run_all --test car_cancel &gt; /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t1.txt 2&gt;&amp;1; grep -n "Error\|assert\|passed" /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t1.txt</code>
+Expected: FAIL with <code>AttributeError</code> on <code>car_cancel_export_rate</code>, or an assertion in <code>test_export_rate_gate</code>.</p>
+<ul>
+<li>
+<p>[ ] <strong>Step 4: Add the config item and the gate</strong></p>
+</li>
+<li>
+<p>Add the config item exactly as in Global Constraints, with <code>"friendly_name": "Export rate that allows a car slot to be cancelled"</code> and <code>"icon": "mdi:currency-gbp"</code>.</p>
+</li>
+<li>In <code>car_cancel_slots()</code>, filter the result of <code>cancellable_slots(...)</code>. Keep <code>cancellable_slots()</code> in car_cancel.py free of rate data, so its unit tests are unchanged.</li>
+<li>
+<p>Filtering after the <code>CAR_CANCEL_MAX_SLOTS</code> cap could leave fewer than 64 slots where more were eligible. Accept that, and say so in a comment: 64 future cancellable car slots does not happen in practice.</p>
+</li>
+<li>
+<p>[ ] <strong>Step 5: Run the tests to see them pass</strong></p>
+</li>
+</ul>
+<p>Run: <code>cd coverage &amp;&amp; ./run_all --test car_cancel --test config &gt; /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t1.txt 2&gt;&amp;1; tail -5 /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t1.txt</code>
+Expected: <code>car cancel tests passed</code> and no failures.</p>
+<ul>
+<li>[ ] <strong>Step 6: Commit</strong></li>
+</ul>
+<p>Run <code>detect_changes()</code>: only <code>car_cancel_slots</code>, <code>car_cancel_export_rate</code>, <code>CONFIG_ITEMS</code> and the test file should change.</p>
+<pre><code class="language-bash">git add apps/predbat/config.py apps/predbat/plan.py apps/predbat/tests/test_car_cancel.py
+git commit -m &quot;feat(car): only cancel a car slot when the export rate reaches car_charging_cancel_export_rate&quot;
+</code></pre>
+<hr />
+<h3 id="task-2-buy-back-priced-at-the-cheapest-import-rate">Task 2: Buy-back priced at the cheapest import rate</h3>
+<blockquote>
+<p>Revised 2026-12-05 after the first build: the penalty is <code>max(rate_min_base, 0)</code>, not the threshold (see the spec's "Rejected during build"). The tests assert penalty_rate == the cheapest rate (OFF_PEAK in the fixtures), and <code>test_penalty_negative_min_rate</code> asserts a negative rate_min_base gives 0.</p>
+</blockquote>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/car_cancel.py</code>, in <code>build_car_cancel_table()</code> (about line 186) and the <code>CarCancelTable</code> docstring line for <code>penalty_rate</code>
+- Test: <code>apps/predbat/tests/test_car_cancel.py</code> (engine and end-to-end tests)
+- Test: <code>apps/predbat/tests/test_kernel_parity.py</code> (<code>apply_random_car_cancel</code>)</p>
+<p><strong>Interfaces:</strong>
+- Consumes: <code>base.car_cancel_export_rate() -&gt; float</code> (Task 1).
+- Produces: <code>CarCancelTable.penalty_rate</code> is <code>max(rate_min_base, 0)</code> when <code>threshold &gt; 0</code>, otherwise <code>rate_max_base * CAR_CANCEL_PENALTY_MARGIN</code>.
+- <code>_plan(...)</code> in the tests gains a keyword argument, <code>export_rate_threshold=0.0</code>. It sets the setting through <code>expose_config</code> before <code>calculate_plan</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Run impact analysis</strong></li>
+</ul>
+<p>Run: <code>impact({target: "build_car_cancel_table", direction: "upstream"})</code>. Report it, and stop on HIGH or CRITICAL.</p>
+<ul>
+<li>[ ] <strong>Step 2: Write the failing tests</strong></li>
+</ul>
+<pre><code class="language-python">def test_penalty_threshold(my_predbat):
+    # _engine_scenario, slot (1080,1110), threshold 20 and rate_export 25p over the slot:
+    # table.penalty_rate == 20.0; metric_keep rise vs no car == CAR_KWH * 20.0 (as test_valuation_ready_time_not_free)
+
+def test_penalty_threshold_zero(my_predbat):
+    # Same with threshold 0: table.penalty_rate == PENALTY
+
+def test_valuation_threshold_cancels():
+    # _plan(20.0, export_rate_threshold=20.0): _exports_over_slot non-empty and cancelled_mask(...) == 1
+
+def test_valuation_threshold_above_export():
+    # _plan(20.0, export_rate_threshold=25.0): slots == [] and no export over the slot
+
+def test_valuation_threshold_zero_still_loses():
+    # _plan(20.0): slot cancellable but cancelled_mask(...) == 0 (33p buy-back beats a 20p export)
+</code></pre>
+<p><code>test_valuation_threshold_cancels</code> is the user's own case (cancel at 20p+). If the plan does not cancel because the battery is worth more covering the 30p peak later, do not tune the scenario to force a pass. Stop and report the metric numbers: that is a design finding.</p>
+<p>Register these after <code>test_valuation_ready_time_not_free</code> (the engine tests) and after <code>test_valuation_peak_slot_not_cancelled</code> (the plan tests).</p>
+<p>In <code>apply_random_car_cancel</code> (test_kernel_parity.py), as the <strong>last</strong> draw before <code>car_slots_model = ...</code> (so the earlier draws in each scenario are not shifted), add the following. Restore it to 0 wherever the switch is reset after a scenario, if such a reset exists. Otherwise reset it alongside <code>set_car_cancel_switch(my_predbat, False)</code>.</p>
+<pre><code class="language-python">my_predbat.expose_config(&quot;car_charging_cancel_export_rate&quot;, rng.choice([0.0, 0.0, round(rng.uniform(5, 40), 1)]), force=True)
+</code></pre>
+<ul>
+<li>[ ] <strong>Step 3: Run them to see them fail</strong></li>
+</ul>
+<p>Run: <code>cd coverage &amp;&amp; ./run_all --test car_cancel &gt; /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t2.txt 2&gt;&amp;1; grep -n "Error\|assert\|passed" /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t2.txt</code>
+Expected: FAIL in <code>test_penalty_threshold</code> (<code>penalty_rate</code> is 33.0, not 20.0).</p>
+<ul>
+<li>[ ] <strong>Step 4: Implement the penalty change in <code>build_car_cancel_table()</code></strong></li>
+</ul>
+<pre><code class="language-python">threshold = base.car_cancel_export_rate()
+penalty_rate = threshold if threshold &gt; 0 else peak_rate * CAR_CANCEL_PENALTY_MARGIN
+</code></pre>
+<p>Leave <code>revert_rate</code>, which uses <code>peak_rate</code>, untouched. Update the module comment above <code>CAR_CANCEL_PENALTY_MARGIN</code> and the <code>penalty_rate</code> docstring line.</p>
+<ul>
+<li>[ ] <strong>Step 5: Run the tests to see them pass</strong></li>
+</ul>
+<p>Run: <code>cd coverage &amp;&amp; ./run_all --test car_cancel --test kernel_parity &gt; /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t2.txt 2&gt;&amp;1; tail -8 /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_t2.txt</code>
+Expected: both pass. Check <code>./run_all --list</code> for the parity test's exact name.</p>
+<ul>
+<li>[ ] <strong>Step 6: Commit</strong></li>
+</ul>
+<p>Run <code>detect_changes()</code>: expect <code>build_car_cancel_table</code> plus the tests.</p>
+<pre><code class="language-bash">git add apps/predbat/car_cancel.py apps/predbat/tests/test_car_cancel.py apps/predbat/tests/test_kernel_parity.py
+git commit -m &quot;feat(car): price a cancelled car slot's energy at car_charging_cancel_export_rate when set&quot;
+</code></pre>
+<hr />
+<h3 id="task-3-documentation-and-full-verification">Task 3: Documentation and full verification</h3>
+<p><strong>Files:</strong>
+- Modify: <code>docs/car-charging.md</code>, the "Cancelling a car slot for an export" section (about line 1105) and the settings list (about line 1324)
+- Modify: <code>docs/customisation.md</code> (after line 369)
+- Modify: <code>docs/components.md</code> (about line 1349, the "1.1 times the peak import rate" sentence)</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the docs</strong></li>
+</ul>
+<p>In <code>car-charging.md</code>, add <strong>input_number.predbat_car_charging_cancel_export_rate</strong> to "What a cancellation costs" and to "Which slots can be cancelled". Cover every point in the spec's "The docs must explain" list:</p>
+<ul>
+<li>what 0 means;</li>
+<li>the worked example: 20p threshold, 7p slot, 13p per kWh, cancelling at about 20p;</li>
+<li>that it is not a guarantee, because the battery may be worth more later;</li>
+<li>why it cannot go below 0;</li>
+<li>the small-threshold option (for example 1p) and its warning that the car may miss charge it needs.</li>
+</ul>
+<p>Add a one-line entry in <code>customisation.md</code> and in the car-charging settings list, each linking to the section. In <code>components.md</code>, change the 1.1 x peak sentence to "...at 1.1 times the peak import rate, or at <strong>car_charging_cancel_export_rate</strong> when that is set...".</p>
+<ul>
+<li>[ ] <strong>Step 2: Run the checks and the quick suite</strong></li>
+</ul>
+<p>Run: <code>./run_pre_commit &gt; /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_pre.txt 2&gt;&amp;1; tail -30 /private/tmp/claude-501/-Users-treforsouthwell-predbat-batpred/b6a8df32-ef5b-4d98-b6bb-90846ce7cc0f/scratchpad/cc_pre.txt</code>
+Expected: every hook Passed or Skipped, and the quick suite passes. Add any word CSpell rejects to <code>.cspell/custom-dictionary-workspace.txt</code> and re-stage it.</p>
+<ul>
+<li>[ ] <strong>Step 3: Commit</strong></li>
+</ul>
+<p>Run <code>detect_changes({scope: "compare", base_ref: "main"})</code> and confirm only the symbols from Tasks 1 and 2 have changed.</p>
+<pre><code class="language-bash">git add docs/car-charging.md docs/customisation.md docs/components.md .cspell/custom-dictionary-workspace.txt
+git commit -m &quot;docs(car): car_charging_cancel_export_rate&quot;
+</code></pre>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

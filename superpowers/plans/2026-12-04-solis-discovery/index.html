@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Solis Cloud automatic configuration through discovery: implementation plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Solis Cloud automatic configuration through discovery: implementation plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-04-solis-discovery.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Solis Cloud automatic configuration through discovery: implementation plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="solis-cloud-automatic-configuration-through-discovery-implementation-plan">Solis Cloud automatic configuration through discovery: implementation plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> Solis Cloud configures its inverters through the discovery coordinator, with nothing lost: the per-direction slot power caps, every inverter's PV, the parallel fold, and the user's hand-set values for settings Solis never binds.</p>
+<p><strong>Architecture:</strong>
+- The coordinator gains a small set of user tuning it writes from records where the user gives none (<code>WRITTEN_TUNING</code>).
+- <code>SolisAPI</code> opts in through <code>allow_automatic_config()</code>, with a fallback set for everything its record never binds. It latches the parallel fold itself.
+- Its old <code>automatic_config()</code> body survives as a pure <code>_legacy_bindings()</code> with a passive checker, as Fox's does (#6517).</p>
+<p><strong>Tech Stack:</strong> Python 3; Predbat's test runner (<code>coverage/run_all</code>).</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-04-solis-discovery-automatic-config-design.md</code></p>
+<h2 id="global-constraints">Global Constraints</h2>
+<ul>
+<li>Run tests from <code>coverage/</code> with <code>./run_all --test &lt;name&gt;</code>. Save the output to a file in the scratchpad and read the file: never pipe it into grep.</li>
+<li>Every new function and class has a docstring. Names are <code>lower_case_with_underscores</code>. Black line length is 256. Spelling is British English; add new words to <code>.cspell/custom-dictionary-workspace.txt</code>.</li>
+<li><code>WRITTEN_TUNING</code> = <code>inverter_limit_charge</code>, <code>inverter_limit_discharge</code>, <code>battery_export_permitted</code>, <code>soc_max_fallback</code>.</li>
+<li><strong>Solis opt-in:</strong></li>
+<li><code>skip_settings = ("load_today", "pv_today", "load_power", "pv_power")</code> under <code>solis_cloud_pv_load_ignore</code>, else <code>()</code>;</li>
+<li><code>keep_user_settings = ()</code>;</li>
+<li><code>include_pv_only = True</code>;</li>
+<li><code>fallback_user_settings = SOLIS_FALLBACK_USER_SETTINGS</code>.</li>
+<li>Solis inverter types a hand-written slot may carry, casefolded: <code>gs</code>, <code>gs_fb00</code>, <code>solis_rc</code>, <code>soliscloud</code>.</li>
+<li>A single <code>apps.yaml</code> value is inverter 0's: no whole-key special case.</li>
+<li>Commits end with <code>Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</code>. The GitNexus index is stale, so use grep for callers before editing a symbol.</li>
+</ul>
+<h2 id="review-focus">Review Focus</h2>
+<ol>
+<li><strong>The template's single <code>soc_max: 7.5</code> with one Solis inverter.</strong> It survives configuration as inverter 0's value, and is never deleted. Covered by Task 5.</li>
+<li><strong>A user <code>inverter_limit_charge</code> list in <code>apps.yaml</code>.</strong> It wins at its slot. A slot it leaves empty gets the record's cap sensor. Covered by Tasks 1 and 5.</li>
+<li><strong>A parallel master and slave whose master detail arrives a cycle late.</strong>
+   - The slave isn't folded and the fold isn't latched until the master is read.
+   - Once read, the record and <code>is_folded_parallel_slave()</code> agree, and the latch holds through a later poll that drops <code>batteryHealthSoh</code>.
+   - Covered by Task 3.</li>
+<li><strong>A leftover Solis Modbus slot (<code>inverter_type: GS</code>)</strong> beside Solis Cloud. It is kept, and one Warn names it. Covered by Tasks 4 and 5.</li>
+<li><strong>First cycle with details unread.</strong> Info rather than Warn, no exception, and configuration follows on the cycle the details arrive. Covered by Tasks 3 and 5.</li>
+</ol>
+<hr />
+<h3 id="task-1-the-coordinator-writes-reported-tuning-user-wins">Task 1: The coordinator writes reported tuning, user wins</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/bindings.py</code>: new <code>WRITTEN_TUNING</code>, and <code>desired_args()</code>
+- Modify: <code>apps/predbat/tests/discovery_contract.py</code>: <code>REPORTED_TUNING = WRITTEN_TUNING</code>
+- Modify: <code>docs/discovery-catalogue.md</code>: Automatic configuration, a short "Tuning a record names" paragraph
+- Test: <code>apps/predbat/tests/test_bindings.py</code>, registered in <code>test_bindings_all</code></p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>bindings.WRITTEN_TUNING: frozenset[str]</code>. <code>desired_args()</code> decides a <code>WRITTEN_TUNING</code> member only when some discovered slot's <code>settings</code> binds it.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests.</strong> Records come from <code>_rec</code> with <code>inverter_limit_charge: _ro("sensor.a_charge_max")</code>.</li>
+<li><code>test_replay_written_tuning_from_the_record</code>: one discovered slot, <code>apps.yaml</code> silent. <code>desired["inverter_limit_charge"] == ["sensor.a_charge_max"]</code>.</li>
+<li><code>test_replay_written_tuning_user_wins</code>:<ul>
+<li><code>apps.yaml</code> <code>inverter_limit_charge: [3000]</code> (a list) gives <code>[3000]</code>, the slot's own value;</li>
+<li><code>apps.yaml</code> <code>inverter_limit_charge: 3000</code> (one value) is inverter 0's, so <code>[3000]</code> too;</li>
+<li>with two discovered slots and <code>apps.yaml</code> <code>[3000]</code>, the result is <code>[3000, "sensor.b_charge_max"]</code>.</li>
+</ul>
+</li>
+<li><code>test_replay_written_tuning_left_alone_when_no_record_binds_it</code>:<ul>
+<li>no record binds it: <code>"inverter_limit_charge" not in desired</code>, and an <code>apps.yaml</code> value survives replay untouched;</li>
+<li>a manual slot beside a binding discovered slot keeps its live entry.</li>
+</ul>
+</li>
+<li><code>test_replay_written_tuning_moves_with_its_inverter</code>: after compaction moves <code>b11111</code> from slot 1 to slot 0, <code>inverter_limit_charge[0]</code> is <code>b</code>'s sensor.</li>
+<li>Update <code>test_binding_settings_leave_tuning_alone</code>: tuning is still not in <code>BINDING_SETTINGS</code>, and <code>WRITTEN_TUNING</code> is a subset of that tuning set.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test bindings</code>. Expected: FAIL (ImportError on <code>WRITTEN_TUNING</code>, then the asserts).</li>
+<li>[ ] <strong>Step 3: Implement.</strong></li>
+<li>In <code>desired_args()</code>, loop over <code>WRITTEN_TUNING</code> members that some discovered entry's <code>settings</code> binds (a descriptor that isn't <code>user_fallback</code>).</li>
+<li>Build each slot's entry with the kept-setting rule <code>_discovered_value()</code> already applies. Simplest: treat the setting as in the entry's <code>keep_user_settings</code> for that call.</li>
+<li>Manual slots use <code>slot_value(args.get(setting), slot)</code>.</li>
+<li>Skip a setting whose every entry is None.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test bindings --test coordinator --test discovery_contract --test discovery_automatic --test fox_api --test givtcp_component --test ge_cloud</code>. Expected: all pass. GE Cloud, GivTCP and Fox records bind no tuning, so nothing changes for them.</li>
+<li>[ ] <strong>Step 5: Document, then commit</strong>: <code>feat(discovery): write reported tuning from records where the user gives none</code>.</li>
+</ul>
+<h3 id="task-2-_legacy_bindings-a-pure-function-of-todays-solis-configuration">Task 2: <code>_legacy_bindings()</code>, a pure function of today's Solis configuration</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/solis.py</code>: <code>automatic_config()</code>, and new <code>_legacy_bindings()</code>
+- Test: <code>apps/predbat/tests/test_solis.py</code></p>
+<p><strong>Interfaces:</strong>
+- Produces:
+  - <code>SolisAPI._legacy_bindings() -&gt; dict</code>: today's body from the battery count to the last <code>set_arg_auto</code>, returning <code>{setting: value}</code>.
+    - Pure: no logging, no latch.
+    - <code>{}</code> wherever today returns False, or True having bound nothing.
+  - <code>SOLIS_LEGACY_USER_WINS = ("inverter_limit_charge", "inverter_limit_discharge")</code>: the keys written with <code>overwrite=False</code>.
+  - Test helper <code>_run_legacy(api) -&gt; dict</code>: applies <code>_legacy_bindings()</code> through <code>api.set_arg_auto(key, value, overwrite=key not in SOLIS_LEGACY_USER_WINS)</code> and returns the dict.</p>
+<ul>
+<li>[ ] <strong>Step 1: Convert the tests.</strong></li>
+<li>Every <code>await api.automatic_config()</code> / <code>asyncio.run(api.automatic_config())</code> in <code>test_solis.py</code> that then reads the recorded <code>set_arg_auto</code> values becomes <code>_run_legacy(api)</code>. That covers <code>_run_automatic_config()</code>, <code>_capture_fold()</code> (return <code>(bool(recorded), recorded)</code>), <code>test_automatic_config</code> and the limit tests near line 7552.</li>
+<li>A test asserting the False (retry) result asserts <code>api._legacy_bindings() == {}</code>.</li>
+<li><code>test_parallel_fold_latched_by_automatic_config</code> keeps calling the real <code>automatic_config()</code> for now; Task 3 rewrites it.</li>
+<li>The agreement tests (<code>_assert_solis_fleet_agrees</code>) capture <code>dict(api._legacy_bindings())</code> instead of <code>capture_automatic_config(api)</code>.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test solis</code>. Expected: FAIL (<code>_legacy_bindings</code> missing).</li>
+<li>[ ] <strong>Step 3: Implement.</strong></li>
+<li>Move the binding body into <code>_legacy_bindings()</code>.</li>
+<li><code>automatic_config()</code> keeps today's logging and return values, applying the dict through <code>set_arg_auto</code> with the <code>SOLIS_LEGACY_USER_WINS</code> rule, then latching. Behaviour is unchanged in this task.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test solis --test solis_handover --test discovery_contract</code>. Expected: PASS.</li>
+<li>[ ] <strong>Step 5: Commit</strong>: <code>refactor(solis): previous automatic configuration as pure _legacy_bindings()</code>.</li>
+</ul>
+<h3 id="task-3-solis-opts-in-to-the-coordinator">Task 3: Solis opts in to the coordinator</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/solis.py</code>:
+  - module constants <code>SOLIS_RECORD_SETTINGS</code> and <code>SOLIS_FALLBACK_USER_SETTINGS</code>;
+  - <code>automatic_config()</code>, <code>run_cycle()</code> (the block at about lines 5450-5463), <code>initialize()</code>;
+  - new <code>latch_fold_when_ready()</code>.
+- Modify: <code>docs/components.md</code>: the Solis section
+- Test: <code>apps/predbat/tests/test_solis.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: Task 2's <code>_legacy_bindings()</code>; <code>ComponentBase.allow_automatic_config</code>, <code>refresh_discovery</code>.
+- Produces:
+  - <code>SOLIS_RECORD_SETTINGS: frozenset</code>: every key <code>_discovery_entities()</code> / <code>_discovery_pv_entities()</code> can bind;
+  - <code>SOLIS_FALLBACK_USER_SETTINGS: tuple</code>: <code>sorted(BINDING_SETTINGS - SOLIS_RECORD_SETTINGS - set(INVERT_SETTINGS) - SITE_SETTINGS - set(SUMMED_SETTINGS) - {"inverter_type"})</code>;
+  - <code>async SolisAPI.latch_fold_when_ready() -&gt; None</code>;
+  - <code>self.automatic_unavailable_warned</code>, <code>self.no_battery_logged</code>, <code>self.automatic_check_logged</code> set in <code>initialize()</code>.
+  - <code>automatic_config()</code> returns True once opted in, so <code>automatic_config_done</code> now means "opted in".</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests.</strong></li>
+<li><code>test_solis_automatic_config_opts_in</code>: with a recorder on <code>allow_automatic_config</code> returning True, the kwargs equal the Global Constraints values, <code>refresh_discovery</code> is called once, and <code>set_arg_auto</code> is never called.</li>
+<li><code>test_solis_automatic_config_pv_load_ignore_skips</code>: <code>solis_cloud_pv_load_ignore</code> gives the four skipped settings.</li>
+<li><code>test_solis_fallback_user_settings_cover_what_the_record_does_not_bind</code>:<ul>
+<li><code>SOLIS_RECORD_SETTINGS</code> equals the union of <code>_discovery_entities("X")</code> and <code>_discovery_pv_entities("X")</code> keys;</li>
+<li><code>"soc_max" in SOLIS_FALLBACK_USER_SETTINGS</code>;</li>
+<li>the fallback set has nothing in common with the record settings, invert, site or summed settings.</li>
+</ul>
+</li>
+<li><code>test_solis_no_battery_logs</code>:<ul>
+<li>details all read with no battery inverter: exactly one line starting <code>"Warn: Solis API: no inverter with a battery Predbat can drive"</code>;</li>
+<li>details unread: exactly one line starting <code>"Info: Solis API: inverter details not read yet"</code>;</li>
+<li>no exception in either case, and it still opts in.</li>
+</ul>
+</li>
+<li><code>test_solis_without_coordinator_warns_once</code>: the recorder returns False. One line <code>"Warn: Solis API: automatic configuration needs the discovery coordinator, which is not available - no inverter is configured"</code> across two calls.</li>
+<li><code>test_solis_run_cycle_opts_in_before_first_report</code>: in <code>_make_run_api(automatic=True)</code>, with a recorder on <code>refresh_discovery</code>, <code>automatic_config</code> comes before the first <code>refresh_discovery</code>.</li>
+<li>
+<p>Rewrite <code>test_parallel_fold_latched_by_automatic_config</code> as <code>test_parallel_fold_latched_when_ready</code>:</p>
+<ol>
+<li>With the master's detail unread, <code>latch_fold_when_ready()</code> leaves <code>parallel_folded is None</code>.</li>
+<li>Once read, it latches <code>{slave: master}</code>.</li>
+<li>A later poll dropping <code>batteryHealthSoh</code> keeps <code>is_folded_parallel_slave(slave)</code> true.</li>
+<li>A second call changes nothing.</li>
+</ol>
+<p>Keep the existing decode/share assertions.
+- [ ] <strong>Step 2: Run</strong> <code>./run_all --test solis</code>. Expected: the new tests fail.
+- [ ] <strong>Step 3: Implement.</strong>
+  - <strong><code>automatic_config()</code>:</strong>
+1. Return False if <code>not self.automatic</code> or there are no inverters.
+2. Log the no-battery line, once each kind (<code>self.no_battery_logged</code>), when no inverter <code>drives_battery()</code>.
+3. Opt in with the Global Constraints options.
+4. On True, <code>self.refresh_discovery()</code> and return True; otherwise the one-time Warn, and return False.
+  - <strong><code>latch_fold_when_ready()</code>:</strong> when <code>self.automatic</code>, <code>self.parallel_folded is None</code> and <code>self._legacy_bindings()</code> is non-empty, <code>await self.latch_parallel_fold(self.folded_parallel_slaves())</code>.
+  - <strong><code>run_cycle()</code>:</strong>
+1. Move the <code>automatic_config()</code> gate above the cycle's <code>refresh_discovery()</code>.
+2. After <code>refresh_discovery()</code>, <code>await self.latch_fold_when_ready()</code>.
+3. Rewrite the comment block to explain the new order.
+- [ ] <strong>Step 4: Run</strong> <code>./run_all --test solis --test solis_handover</code>. Expected: PASS.
+- [ ] <strong>Step 5: Document.</strong> In <code>docs/discovery-catalogue.md</code>, add Solis Cloud (<code>solis_automatic</code>) to the components the Automatic configuration intro names, and Solis's <code>solis_cloud_pv_load_ignore</code> skip to Options a component passes. In <code>docs/components.md</code> (Solis), say:
+  - it configures through discovery;
+  - hand-set values of settings it does not configure, <code>soc_max</code> among them, are kept;
+  - its slot power caps are written only where <code>apps.yaml</code> gives none;
+  - its PV joins the totals once each inverter's details are read.
+- [ ] <strong>Step 6: Commit</strong>: <code>feat(solis): configure through the discovery coordinator</code>.</p>
+</li>
+</ul>
+<h3 id="task-4-the-passive-checker">Task 4: The passive checker</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/solis.py</code>: <code>check_automatic_config()</code>, <code>_check_automatic_config()</code>, <code>_check_manual_solis_slots()</code>, <code>_log_check_once()</code>, <code>_warn_check()</code>
+- Modify: <code>docs/discovery-catalogue.md</code>: "Checking it against the old configuration"
+- Test: <code>apps/predbat/tests/test_solis.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: <code>_legacy_bindings()</code>; <code>discovery_slot_map()</code>, <code>discovery_standby()</code>, <code>apps_yaml_value()</code>; <code>SITE_SETTINGS</code>, <code>SUMMED_SETTINGS</code>, <code>slot_value</code> from <code>bindings</code>.
+- Produces: <code>SolisAPI.check_automatic_config(slots) -&gt; list[str]</code>, with the same contract as <code>FoxAPI.check_automatic_config</code> (<code>fox.py</code>).</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests.</strong> Each uses a real <code>CoordinatorHarness</code> (<code>from mock_base import CoordinatorHarness, MockBase</code>) and a real <code>SolisAPI</code> built on it, with <code>inverter_sn</code>, <code>inverter_details</code> and <code>cached_values</code> filled from the existing fixtures (<code>_DETAIL_WITH_BATTERY</code>).</li>
+<li><code>test_solis_checker_quiet_on_a_matching_site</code>: no Warn, and exactly one line starting <code>"Solis API: discovery configuration matches the previous automatic configuration"</code>.</li>
+<li><code>test_solis_checker_warns_on_a_changed_slot_setting</code>: with <code>base.args["soc_percent"] = ["sensor.other"]</code>, the result is <code>["Warn: Solis API: discovery set soc_percent[0] to sensor.other, the previous automatic configuration would set sensor.predbat_solis_&lt;sn&gt;_battery_soc"]</code>.</li>
+<li><code>test_solis_checker_compares_battery_power_invert_as_a_bool</code>: the legacy <code>"True"</code> against the live <code>True</code> is not a difference.</li>
+<li><code>test_solis_checker_skips_user_caps</code>: <code>apps.yaml</code> <code>inverter_limit_charge: [3000]</code> gives no Warn.</li>
+<li><code>test_solis_checker_unread_pv_is_info</code>: an inverter whose detail is unread is in the legacy PV lists but not the live ones. That is one Info line naming it, not a Warn.</li>
+<li><code>test_solis_checker_warns_on_a_leftover_modbus_slot</code>: <code>apps.yaml</code> with a manual <code>GS</code> slot gives one Warn starting <code>"Warn: Solis API: inverter slot 0 is configured by hand as GS"</code>.</li>
+<li><code>test_solis_checker_never_raises</code>: with <code>_legacy_bindings</code> raising, the result is <code>[]</code> and one Info line is logged.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test solis</code>. Expected: FAIL.</li>
+<li>[ ] <strong>Step 3: Implement</strong>, mirroring <code>FoxAPI</code>'s checker.</li>
+<li><strong>Per slot.</strong> Legacy index <code>i</code> is the <code>i</code>-th battery inverter <code>_legacy_bindings()</code> binds, in <code>inverter_sn</code> order minus folded slaves: device <code>"solis:" + sn</code>.</li>
+<li><strong>Summed settings,</strong> compared by content:<ul>
+<li>every legacy entity id must be in the live list;</li>
+<li>a legacy id belonging to an inverter whose detail is unread is Info;</li>
+<li>a live id listed twice is a Warn containing <code>"counted twice"</code>.</li>
+</ul>
+</li>
+<li><strong>The caps</strong> are compared only where <code>slot_value(self.apps_yaml_value(setting), slot)</code> is None.</li>
+<li><strong><code>battery_power_invert</code></strong> is compared as a bool.</li>
+<li><strong>Leftover Modbus slots:</strong> the per-type Warn, with the Global Constraints types.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test solis</code>. Expected: PASS.</li>
+<li>[ ] <strong>Step 5: Document, then commit</strong>: <code>feat(solis): checker comparing discovery with the previous automatic configuration</code>.</li>
+</ul>
+<h3 id="task-5-acceptance-with-a-real-solisapi-and-a-real-coordinator">Task 5: Acceptance with a real SolisAPI and a real Coordinator</h3>
+<p><strong>Files:</strong>
+- Test: <code>apps/predbat/tests/test_discovery_automatic.py</code>, registered in <code>test_discovery_automatic_all</code></p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>_solis_site(details, apps_yaml=None, pv_load_ignore=False, parallel_slaves=None) -&gt; (base, api, log_lines)</code>.
+  - It builds a <code>MockBase</code> with a <code>CoordinatorHarness</code>, then a real <code>SolisAPI(base, api_key="k", api_secret="s", automatic=True, parallel_slaves=parallel_slaves)</code>.
+  - It sets <code>component_name="solis"</code>, registers it, and fills <code>inverter_sn</code> and <code>inverter_details</code> (and <code>cached_values</code> empty) from <code>details</code>.
+  - It runs one cycle's configuration steps directly: <code>run_async(api.automatic_config())</code>, <code>api.refresh_discovery()</code>, <code>run_async(api.latch_fold_when_ready())</code>.
+  - <code>apps_yaml</code> is the snapshot and the starting args. <code>solis_cloud_pv_load_ignore</code> is set in <code>base.args</code> when asked.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the tests.</strong> Unless a test says otherwise, each asserts that every key <code>_legacy_bindings()</code> holds equals <code>base.args</code>, with these exceptions:</li>
+<li>summed settings are compared by content;</li>
+<li><code>battery_power_invert</code> is compared as a bool;</li>
+<li>caps are compared only where <code>apps.yaml</code> is silent;</li>
+<li><code>num_inverters</code> is compared directly.</li>
+</ul>
+<p>Each also asserts no <code>"Warn: Solis API: discovery"</code> line.
+  - <code>test_accept_solis_one_battery</code>, with <code>apps_yaml={"soc_max": 7.5}</code> (Review Focus 1): <code>base.args["soc_max"] == [7.5]</code>.
+  - <code>test_accept_solis_two_batteries</code>.
+  - <code>test_accept_solis_battery_plus_pv_only</code>: the PV-only inverter's PV is in both lists.
+  - <code>test_accept_solis_parallel_folded</code>: one slot, both inverters' PV counted, <code>api.parallel_folded == {slave: master}</code> (Review Focus 3).
+  - <code>test_accept_solis_pv_load_ignore</code>: the four settings stay as <code>apps.yaml</code> has them.
+  - <code>test_accept_solis_user_charge_cap</code> (Review Focus 2): <code>apps.yaml</code> <code>inverter_limit_charge: [3000]</code> stays <code>[3000]</code>, and <code>inverter_limit_discharge</code> is the record's sensor.
+  - <code>test_accept_solis_details_unread_then_read</code> (Review Focus 5): the first pass configures nothing and logs the Info line; filling the details and calling <code>refresh_discovery()</code> configures the inverter.
+  - <code>test_accept_solis_leftover_modbus_slot</code> (Review Focus 4): <code>apps.yaml</code> <code>{"num_inverters": 1, "inverter_type": ["GS"], "charge_rate": ["number.solis_charge_rate"]}</code> gives <code>inverter_type == ["GS", "SolisCloud"]</code> and one leftover-slot Warn.
+  - <code>test_accept_solis_no_battery</code>: no <code>inverter_type</code> written, one Warn, nothing raised.
+- [ ] <strong>Step 2: Run</strong> <code>./run_all --test discovery_automatic</code>. Expected: PASS. A failure is a finding against Tasks 1 to 4: fix it at its source, under TDD.
+- [ ] <strong>Step 3: Check one test can fail.</strong> Remove the <code>fallback_user_settings</code> argument from <code>automatic_config()</code>'s <code>allow_automatic_config()</code> call, and <code>test_accept_solis_one_battery</code> must fail on <code>soc_max</code>. Restore it.
+- [ ] <strong>Step 4: Run</strong> the full suite (<code>./run_all</code>) and <code>./run_pre_commit --checks-only</code> from <code>coverage/</code>. Expected: all pass. Re-stage anything a hook rewrote.
+- [ ] <strong>Step 5: Commit</strong>: <code>test(discovery): Solis Cloud acceptance through the real coordinator</code>.</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

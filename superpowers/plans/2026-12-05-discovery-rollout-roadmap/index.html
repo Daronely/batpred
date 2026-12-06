@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Discovery automatic configuration: rollout roadmap - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Discovery automatic configuration: rollout roadmap";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-05-discovery-rollout-roadmap.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Discovery automatic configuration: rollout roadmap</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="discovery-automatic-configuration-rollout-roadmap">Discovery automatic configuration: rollout roadmap</h1>
+<p>The checklist for moving automatic inverter configuration into the discovery coordinator. It lists what
+is left, in the order we intend to do it. Each item becomes its own spec and plan when we start it; this
+file is the index, and is ticked off as PRs merge.</p>
+<p>State on <code>main</code> at 50b002c8 (5 Dec 2026).</p>
+<h2 id="done">Done</h2>
+<ul>
+<li>[x] Record vocabulary and the catalogue (#5228, #5917, #5924, #5928-#5936): 23 of 33 components report.</li>
+<li>[x] GE Cloud configured through discovery (#6188).</li>
+<li>[x] GivTCP configured through discovery; one source per inverter, ranked EMS &gt; Gateway &gt; direct, then
+      local before cloud (#6514).</li>
+<li>[x] <code>inverter_hybrid</code> left alone when a GivEnergy model names neither hybrid nor AC (#6515).</li>
+<li>[x] Fox Cloud configured through discovery; <code>extra_entities</code> for metered third-party generation (#6517, #6518).</li>
+<li>[x] Solis Cloud configured through discovery; the coordinator writes the tuning a record reports, and
+      the user's value wins (#6523).</li>
+<li>[x] The coordinator keeps the user's <code>apps.yaml</code> value for any per-inverter setting a record does not bind,
+      and a component names only what it resets (<code>reset_settings</code>) (#6530). Converting a component no longer
+      needs a per-component list of settings to keep.</li>
+</ul>
+<h2 id="the-conversion-recipe">The conversion recipe</h2>
+<p>Every conversion so far has had the same shape. Each item in sections 1 and 3 is this recipe plus the
+component's own exceptions.</p>
+<ol>
+<li>Keep the old <code>automatic_config()</code> writes as <code>_legacy_bindings()</code>: the settings it would write, computed
+   without writing them.</li>
+<li>Opt in with <code>allow_automatic_config(...)</code> before the first report, passing <code>skip_settings</code>,
+   <code>keep_user_settings</code>, <code>include_pv_only</code> and <code>reset_settings</code> where they apply.</li>
+<li>A passive <code>check_automatic_config()</code> logs any difference between the coordinator's result and
+   <code>_legacy_bindings()</code>, and never raises.</li>
+<li>Acceptance tests run the real component through the real <code>Coordinator</code>, and assert that the new
+   configuration equals the old one with the checker quiet. They cover single-inverter, multi-inverter and
+   PV-only sites, and a site where the user has set values by hand.</li>
+<li>Writes that are not bindings (<code>num_cars</code>, feature switches) stay in the component, unless the coordinator
+   already owns them (<code>inverter_type</code>, <code>num_inverters</code>, <code>inverter_hybrid</code>).</li>
+<li>Docs: the component's section in <code>components.md</code>, and the catalogue's list of converted components.
+   If the component's inverter records carry <code>account_ids</code>, each value takes over a hand-written slot whose entities name
+   it as a whole word (<code>bindings.slot_account_ids()</code>). Check that the ids are long enough not to be found by chance in
+   another device's entity names, and drop <code>account_ids</code> from the inverter record if they never name its entities.</li>
+<li>predbat.com: roll out on the alpha ring and compare each site's configuration before and after.</li>
+</ol>
+<h2 id="1-gateway-predbat-hub-gatewaypy-next">1. Gateway (PredBat Hub, <code>gateway.py</code>), next</h2>
+<p>The Gateway has the biggest <code>automatic_config()</code> (about 300 lines, 38 bound settings). It already reports
+records built from the same choice of units it configures (<code>build_discovery()</code> reads
+<code>_inverter_slot_serials</code>), and <code>tests/test_gateway.py</code> checks that <code>_discovery_entities()</code> agrees with its
+writes. Unlike the others it writes with plain <code>set_arg</code>, so it overwrites hand-set values today.</p>
+<p>Questions to settle in the spec:</p>
+<ul>
+<li>[x] <strong>Who wins when the user has set a value by hand.</strong> Decided: <code>apps.yaml</code> wins for every inverter and site setting (spec D1). Today the Gateway overwrites every bound setting.
+      Should it keep overwriting (<code>keep_user_settings=()</code>, the record wins), or let the user win for some
+      settings, as GivTCP does with <code>givtcp_user_wins_keys()</code>?</li>
+<li>[x] <strong>Which settings it resets.</strong> Decided: none; with <code>apps.yaml</code> winning they would only clear empty settings (spec D2). Its <code>reset_settings</code> should be what it sets to <code>None</code> today:
+      <code>idle_start_time</code>, <code>idle_end_time</code>, <code>charge_rate_percent</code>, <code>discharge_rate_percent</code>, <code>pause_mode</code>,
+      <code>pause_start_time</code>, <code>pause_end_time</code>, <code>discharge_target_soc</code>. It also writes <code>soc_max</code> as <code>None</code> at a
+      slot with no battery size. <code>givtcp_rest</code> is never written by discovery; check whether a stale value
+      left over from GivTCP still needs clearing.</li>
+<li>[x] <strong>Two sources for one serial.</strong> Decided: the Hub drives it; pinned by a test (spec D7). Gateway and GivTCP are both <code>local</code>, so a tie at the same rank goes
+      to the alphabetical source name, which picks <code>gateway</code>. Decide whether that is the rule we want, or
+      whether the Hub should rank above GivTCP explicitly. Against GE Cloud the Hub wins as the local source.</li>
+<li>[x] <strong>Writes that are not bindings.</strong> Decided: <code>ge_cloud_*</code>, <code>givtcp_rest</code> and car registration stay in the Hub; <code>ems_total_*</code> dropped (spec D5, D6).</li>
+<li><code>ge_cloud_data</code> and <code>ge_cloud_direct</code> are set to False to stop double counting. Should they stay
+    component writes, or be decided from the coordinator's view of which source drives the serial?</li>
+<li><code>ems_total_*</code> (six settings) are written but nothing outside <code>gateway.py</code> reads them. Drop them, or keep
+    them as component writes?</li>
+<li>Car registration (<code>_register_ev_car()</code>: <code>num_cars</code>, <code>car_charging_*</code>) stays in the component until
+    section 4.</li>
+<li>[x] <strong>When it re-configures.</strong> Unchanged triggers; each ends in opt-in and <code>refresh_discovery()</code> (spec D8). <code>_needs_reconfigure()</code> (first telemetry, a new usable serial, a slot that
+      gains a battery size, a new charger) becomes a <code>refresh_discovery()</code> call. Check how a deferred
+      configuration (no battery telemetry yet, or a <code>gateway_inverter_serial</code> that matches nothing) maps to
+      reporting no record.</li>
+<li>[ ] <strong>Startup with stored records.</strong> Deferred: not in the first Hub PR. <code>_load_discovery()</code> keeps each unit's record across restarts. Should
+      the Hub report from stored records before the first telemetry, so a restarted engine has
+      <code>inverter_type</code> straight away instead of assuming GE? That would remove the "no inverter_type is set,
+      so GivEnergy is assumed" warning after a restart while the hub is offline.</li>
+<li>[ ] Read the open draft #5526 ("Compose physical inverter mappings and fence selected gateway sinks")
+      before starting, in case it overlaps.</li>
+</ul>
+<p>Work:</p>
+<ul>
+<li>[x] Spec: <code>docs/superpowers/specs/2026-12-05-gateway-discovery-automatic-config-design.md</code>.</li>
+<li>[x] Split <code>automatic_config()</code> into choosing the units (it keeps setting <code>_inverter_slot_serials</code>,
+      <code>_pv_only_serials</code>, <code>_suffix_to_serial</code>, <code>_configured_*</code>) and <code>_legacy_bindings()</code>.</li>
+<li>[x] Opt in, and add the checker. Also found and fixed: rate caps and commanded serials now follow the coordinator's slots.</li>
+<li>[x] Cases for acceptance tests:</li>
+<li>one AIO;</li>
+<li>two or more AIOs behind a Gateway (the Gateway drives them);</li>
+<li>a Plant EMS;</li>
+<li>a battery inverter plus a PV-only inverter, with and without <code>gateway_inverter_serial</code>;</li>
+<li><code>gateway_shared_ct</code>;</li>
+<li><code>gateway_integrate_power</code>;</li>
+<li>a listed inverter the hub is not reading;</li>
+<li><code>gateway_display_only</code> (configures nothing);</li>
+<li>the Hub plus GivTCP for the same serial;</li>
+<li>the Hub plus GE Cloud for the same serial.</li>
+<li>[x] Docs: the catalogue's Automatic configuration section and <code>components.md</code>'s list of converted components.</li>
+<li>[ ] predbat.com alpha rollout. Hub sites include Gateway-plus-AIO and EMS layouts; compare the
+      configuration before and after on each.</li>
+</ul>
+<h2 id="2-givtcp-part-2-switching-to-a-backup-source-for-one-serial">2. GivTCP part 2: switching to a backup source for one serial</h2>
+<p>Agreed as the follow-up to #6514, with no spec written yet.</p>
+<ul>
+<li>[ ] Spec: switch from the active source when its records go <code>online: false</code>, waiting 10 minutes before
+      switching either way.</li>
+<li>[ ] A liveness check in the coordinator, and re-evaluation on a timer as well as on a report.</li>
+<li>[ ] Test cases: a GivTCP outage moves control to GE Cloud and back, and a short drop does not switch.
+      Once section 1 lands, also test the Hub against GivTCP.</li>
+</ul>
+<h2 id="3-the-other-cloud-integrations">3. The other cloud integrations</h2>
+<p>Each one already reports records and still writes <code>set_arg_auto</code> itself. The settings the coordinator
+already binds are listed first, then each one's extras.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: right;">Bound settings</th>
+<th>Extras the conversion has to place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AlphaESS</td>
+<td style="text-align: right;">24</td>
+<td><code>car_charging_energy</code>/<code>car_charging_power</code> (a charger, section 4)</td>
+</tr>
+<tr>
+<td>Deye</td>
+<td style="text-align: right;">22</td>
+<td>none; see 6(a) first</td>
+</tr>
+<tr>
+<td>Sunsynk</td>
+<td style="text-align: right;">24</td>
+<td><code>soc_max_fallback</code> (already in <code>WRITTEN_TUNING</code>)</td>
+</tr>
+<tr>
+<td>Hanchu</td>
+<td style="text-align: right;">24</td>
+<td><code>inverter_reserve_max</code>, which is not a binding setting</td>
+</tr>
+<tr>
+<td>Growatt</td>
+<td style="text-align: right;">23</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Enphase</td>
+<td style="text-align: right;">23</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Sigenergy</td>
+<td style="text-align: right;">26</td>
+<td><code>inverter_limit_charge</code>/<code>inverter_limit_discharge</code> (in <code>WRITTEN_TUNING</code>); <code>car_charging_energy</code></td>
+</tr>
+<tr>
+<td>SolaX</td>
+<td style="text-align: right;">27</td>
+<td><code>battery_temperature_history</code> (a site setting, already handled)</td>
+</tr>
+<tr>
+<td>Teslemetry</td>
+<td style="text-align: right;">23</td>
+<td><code>battery_export_permitted</code> (in <code>WRITTEN_TUNING</code>); <code>battery_min_soc</code>/<code>soc_max</code> written with <code>overwrite</code></td>
+</tr>
+<tr>
+<td><code>dummy_inverter</code></td>
+<td style="text-align: right;">-</td>
+<td>test fixture; convert last or leave</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>[x] Batch A, closest in shape to Fox and Solis: SolaX (#6558), Enphase (#6560), Growatt; hand-written cloud slots named
+      by an account id are taken over (#6561).</li>
+<li>[ ] Batch B, with tuning: Sigenergy, Teslemetry, Sunsynk.</li>
+<li>[ ] Batch C, after 6(a): Deye, AlphaESS, Hanchu (decide where <code>inverter_reserve_max</code> belongs).</li>
+<li>[ ] For each one: the recipe above, and a drift test deriving <code>reset_settings</code> (if any) from
+      <code>_legacy_bindings()</code>.</li>
+</ul>
+<h2 id="4-car-chargers">4. Car chargers</h2>
+<ul>
+<li>[ ] Spec: the coordinator gives out car slots from <code>chargers</code>/<code>cars</code> records, as it does inverter slots
+      (part of the original coordinator design, not started).</li>
+<li>[ ] Move car registration over from the Hub, GE Cloud EVC, myenergi, Wallbox, Hypervolt, Ohme and the
+      Kraken SmartFlex cars.</li>
+<li>[ ] Loose ends in the catalogue: <code>contested_car_slots</code> is silent for two charger integrations; the spec
+      still lists <code>car_charging_now</code>.</li>
+</ul>
+<h2 id="5-devices-read-their-configuration-from-discovery-not-from-args">5. Devices read their configuration from discovery, not from args</h2>
+<p>Today the coordinator builds the bindings and then copies them back into args (<code>replay_bindings()</code>), and
+<code>inverter.py</code> reads args: 137 <code>base.get_arg(..., index=self.id)</code> calls covering 67 settings. The aim is for
+each inverter to read its own binding from the coordinator, so args stop being the way configuration
+reaches a device. Cars and chargers then follow the same pattern. This is the "longer direction" from the
+14 Nov 2026 design.</p>
+<p>What exists to build on: the bindings already describe manual slots as well as discovered ones (built from
+args), and each descriptor carries more than an arg does (<code>access</code>, <code>unit</code>, <code>format</code>, <code>invert</code>,
+<code>step_percent_of_capacity</code>). What is missing:</p>
+<ul>
+<li>The coordinator builds bindings only once some component opts in (<code>Coordinator.configure()</code> does nothing
+  until <code>allow_automatic()</code>), so a site configured entirely by hand has none.</li>
+<li>22 of the 67 settings <code>inverter.py</code> reads are not binding settings. Some are per-inverter options
+  (<code>inverter_limit_override</code>, <code>set_reserve_min</code>, <code>inverter_reserve_max</code>, <code>inverter_limit_export</code>,
+  <code>inverter_limit_charge_dc</code>, <code>inverter_battery_rate_min</code>, <code>soc_max_nominal</code>, the update buttons,
+  <code>energy_control_switch</code>, <code>mqtt_topic</code>, <code>device_id</code>, <code>solax_modbus_new</code>, <code>charge_time</code>/<code>discharge_time</code>).
+  Some are site or global (<code>inverter_type</code>, <code>num_inverters</code>, <code>timezone</code>, <code>auto_restart</code>, <code>set_system_notify</code>,
+  <code>battery_scaling_last_known</code>).</li>
+<li><code>get_arg</code> does more than look a value up: entity indirection, attributes, <code>required_unit</code>, <code>{name}</code>
+  templates, regex matches, and overrides from the Predbat UI (<code>can_override</code>). The binding reader has to do
+  the same, or say which of these it drops.</li>
+<li>Other readers of the same args: <code>fetch.py</code> reads the site counters and power sums (<code>pv_today</code>,
+  <code>load_today</code>, <code>import_today</code>, <code>export_today</code>, <code>pv_power</code>, ...), and the web config page, MCP tools and
+  debug dumps show args.</li>
+</ul>
+<p>TODOs:</p>
+<ul>
+<li>[x] Decided (maintainer, 6 Dec 2026): <code>apps.yaml</code> becomes a discovery source of its own. A built-in "manual"
+      source files a record for each hand-configured inverter, so <code>inverter.py</code> has one route to every inverter's
+      configuration, and cars and chargers follow the same pattern. Not a reader that falls back to args: that
+      would keep two routes for good. Building the manual record takes over what <code>get_arg</code> does for hand
+      configuration (entity indirection, templates, <code>re:</code> patterns, UI and API overrides).</li>
+<li>[ ] Spec: the reader interface. A proposal to settle in the spec: <code>base.binding(setting, inverter_id)</code>
+      returns a descriptor, plus <code>read_binding(descriptor)</code> that resolves it to a value. Also decide where
+      the per-inverter options that are not bindings live: as manual-only binding settings, or a separate
+      per-slot options table.</li>
+<li>[ ] The coordinator always builds bindings at startup, from args alone when no component has opted in, so
+      a site configured by hand gets the same structure.</li>
+<li>[ ] Move <code>inverter.py</code> over one group of settings at a time behind the new reader: live readings, then
+      controls, then ratings and tuning. During the move, test that the binding read and the args read agree
+      for every slot (a checker, as in the conversions).</li>
+<li>[ ] Use what the descriptors carry instead of guessing in <code>inverter.py</code>: units, time formats, invert flags,
+      rate steps.</li>
+<li>[ ] Move the other readers over (<code>fetch.py</code> site counters and summed settings, <code>execute.py</code>), then stop
+      replaying the bindings into args. Keep <code>apps.yaml</code> as the source of manual bindings.</li>
+<li>[ ] Debug dumps carry the bindings, and <code>--debug_file</code> replay rebuilds from them, so old and new dumps both
+      replay. Check the <code>coverage/cases</code> golden runs still match.</li>
+<li>[ ] Web config page and MCP: show where each setting came from (discovered, manual, user value kept).</li>
+<li>[ ] Cars and chargers, once section 4 gives out car slots: the same reader for <code>car_charging_*</code>. <code>fetch.py</code>
+      has about 27 car reads, with more in <code>car_charger_control.py</code>, <code>execute.py</code>, <code>plan.py</code> and
+      <code>load_ml_component.py</code>.</li>
+<li>[ ] Then the same for the other per-device lists (iBoost, and any other indexed settings) if they gain
+      records.</li>
+</ul>
+<p>Order: the reader and "always build bindings" do not depend on sections 1-3, and can start any time.
+Stopping the replay into args needs every reader moved first.</p>
+<h2 id="6-questions-about-the-record-vocabulary">6. Questions about the record vocabulary</h2>
+<p>These carry over from #5228 and matter once the coordinator writes the settings.</p>
+<ul>
+<li>[ ] (a) Deye and AlphaESS drop their energy bindings when a poll comes back incomplete, while Sunsynk keeps
+      them once it has seen them. Under the coordinator that difference makes the configuration flip back
+      and forth. Pick one rule (probably Sunsynk's) before batch C.</li>
+<li>[ ] (b) <code>inverter_definition</code> reads the battery level in kWh first (<code>soc_kw</code>), but <code>inverter.py</code> reads the
+      percentage first (<code>soc_percent</code>). Make them agree.</li>
+<li>[ ] (c) Fox <code>export_limit</code>/<code>import_limit</code> ratings are numeric only, but live settings may return strings.</li>
+</ul>
+<h2 id="7-clean-up-once-everything-is-converted">7. Clean-up once everything is converted</h2>
+<ul>
+<li>[ ] Remove each component's <code>_legacy_bindings()</code> and checker once a release has run with the checker quiet
+      on predbat.com.</li>
+<li>[x] Fix stale docs: <code>components.md</code> no longer says "GE Cloud is the only component converted so far".</li>
+<li>[ ] Remove the remaining <code>set_arg_auto</code> paths and the <code>*_automatic</code> switches that no longer gate anything.
+      Keep the <code>apps.yaml</code> keys so manual configuration still works.</li>
+<li>[ ] Catalogue loose ends: a display-only Hub files no inverter records; GE Cloud reports <code>automatic: false</code>
+      on installs with only a charger; reporters that are missing are invisible on the discovery page
+      (<code>_can_report</code>).</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

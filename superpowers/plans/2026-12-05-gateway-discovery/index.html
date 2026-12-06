@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>PredBat Hub (Gateway) automatic configuration through discovery: implementation plan - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "PredBat Hub (Gateway) automatic configuration through discovery: implementation plan";
+        var mkdocs_page_input_path = "superpowers/plans/2026-12-05-gateway-discovery.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">PredBat Hub (Gateway) automatic configuration through discovery: implementation plan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="predbat-hub-gateway-automatic-configuration-through-discovery-implementation-plan">PredBat Hub (Gateway) automatic configuration through discovery: implementation plan</h1>
+<blockquote>
+<p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (<code>- [ ]</code>) syntax for tracking.</p>
+</blockquote>
+<p><strong>Goal:</strong> The discovery coordinator configures the PredBat Hub's inverters from <code>GatewayMQTT.build_discovery()</code>'s
+records, with a value in <code>apps.yaml</code> winning over the Hub's, and a checker comparing the result with the old
+<code>automatic_config()</code> writes.</p>
+<p><strong>Architecture:</strong> <code>automatic_config()</code> is split into choosing the units (unchanged rules) and <code>_legacy_bindings()</code> (the
+old writes, computed but not written). It then opts in with <code>allow_automatic_config(keep_user_settings=GATEWAY_KEEP_USER_SETTINGS, include_pv_only=True)</code>
+and files its report. One coordinator change lets a kept site setting yield to <code>apps.yaml</code>. <code>check_automatic_config()</code>
+logs any difference from the old configuration.</p>
+<p><strong>Tech Stack:</strong> Python 3, Predbat's own test runner (<code>coverage/run_all</code>), protobuf status messages (<code>gateway_status_pb2</code> as <code>pb</code>).</p>
+<p><strong>Spec:</strong> <code>docs/superpowers/specs/2026-12-05-gateway-discovery-automatic-config-design.md</code> (decisions D1-D9)</p>
+<h2 id="global-constraints">Global Constraints</h2>
+<ul>
+<li>Line length 256 (Black), 250 (Flake8); a docstring on every new function and class (<code>interrogate</code> 100%); British
+  English in comments, docs and log lines; <code>lower_case_with_underscores</code> names.</li>
+<li>Tests run from <code>coverage/</code>: <code>./run_all --test &lt;name&gt;</code>. Save output to a file and read it, never pipe to grep only.</li>
+<li><code>GATEWAY_KEEP_USER_SETTINGS = tuple(sorted(BINDING_SETTINGS | SITE_SETTINGS))</code>; it never contains <code>inverter_type</code> or <code>num_inverters</code>.</li>
+<li>No <code>reset_settings</code> for the Hub (D2).</li>
+<li><code>ge_cloud_data = False</code>, <code>ge_cloud_direct = False</code>, <code>givtcp_rest = None</code> and <code>_register_ev_car()</code> stay component writes (D5).</li>
+<li><code>ems_total_*</code> are no longer written (D6).</li>
+<li>Without a coordinator, <code>automatic_config()</code> writes no binding setting and logs one Warn line per process (D4).</li>
+<li>New <code>test_gateway.py</code> test classes must be added to <code>test_classes</code> in <code>run_gateway_tests()</code>; new <code>test_discovery_automatic.py</code>
+  and <code>test_bindings.py</code> functions must be added to <code>test_discovery_automatic_all()</code> / <code>test_bindings_all()</code>.</li>
+<li><code>git add</code> new files before running pre-commit (it skips untracked files).</li>
+<li>Commits end with <code>Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</code>.</li>
+</ul>
+<h2 id="review-focus">Review Focus</h2>
+<ol>
+<li>A listed inverter (<code>gateway_inverter_serial</code>) the hub is not reading after a restart: its record is built from the
+   stored discovery record, and it must keep its slot and entities through the coordinator. Pinned in Task 5.</li>
+<li>A PV-only inverter the hub starts reading after start-up (one that powers off at night): the re-run must add its
+   <code>pv_power</code>, and its <code>pv_today</code> only when counted (<code>_pv_only_counters</code>). Pinned in Task 5.</li>
+<li>A slot with no battery size yet (<code>soc_max</code> unbound, then bound when it reports one): no stale <code>soc_max</code> left at the
+   slot, and the re-run binds it. Pinned in Task 5.</li>
+<li>An <code>apps.yaml</code> single value (not a list) for a kept per-inverter setting on a two-inverter Hub: the coordinator treats
+   it as the user's for every slot (the existing kept-scalar rule), and the checker says so at Info. Pinned in Task 4.</li>
+<li>The deferred case (no battery telemetry yet) after a successful configuration: the records and slots from the earlier
+   success stay; nothing is cleared. Pinned in Task 5.</li>
+</ol>
+<hr />
+<h3 id="task-1-a-kept-site-setting-yields-to-appsyaml">Task 1: A kept site setting yields to apps.yaml</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/bindings.py</code> (<code>desired_args()</code>, the site-settings loop near line 879)
+- Test: <code>apps/predbat/tests/test_bindings.py</code></p>
+<p><strong>Interfaces:</strong>
+- Produces: <code>desired_args()</code> leaves out a <code>SITE_SETTINGS</code> member that a discovered slot's <code>keep_user_settings</code> lists and
+  that <code>apps_yaml</code> gives a value (not None). It is then not written, so args keep the user's value. Unchanged for every
+  other case.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong> in <code>test_bindings.py</code>, using the file's existing <code>_src</code> and record helpers:</li>
+<li><code>test_kept_site_setting_yields_to_apps_yaml</code>: source with <code>keep_user_settings=("battery_temperature_history",)</code>, a record
+    whose entities include <code>battery_temperature_history</code> (<code>sensor.rec_temp</code>), <code>apps_yaml = {"battery_temperature_history": "sensor.mine"}</code>.
+    Assert <code>"battery_temperature_history" not in desired_args(bindings, apps_yaml, args)</code>.</li>
+<li><code>test_site_setting_written_when_not_kept</code>: the same without <code>keep_user_settings</code>. Assert
+    <code>desired_args(...)["battery_temperature_history"] == "sensor.rec_temp"</code>.</li>
+<li><code>test_kept_site_setting_written_when_apps_yaml_has_none</code>: kept, with <code>apps_yaml = {}</code>. Assert the value is <code>"sensor.rec_temp"</code>.
+  Add all three to <code>test_bindings_all()</code>.</li>
+<li>[ ] <strong>Step 2: Run and see the first fail.</strong> <code>cd coverage &amp;&amp; ./run_all --test bindings &gt; /tmp/t1.log 2&gt;&amp;1</code>; the kept test fails (the value is written).</li>
+<li>[ ] <strong>Step 3: Implement</strong> in <code>desired_args()</code>: skip a site setting <code>name</code> when <code>name in kept and apps_yaml.get(name) is not None</code>. <code>kept</code> is already computed there. Update the docstring.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test bindings --test discovery_automatic</code>; expect all pass.</li>
+<li>[ ] <strong>Step 5: Commit</strong> <code>fix(discovery): a kept site setting yields to the user's apps.yaml value</code>.</li>
+</ul>
+<h3 id="task-2-split-choosing-units-from-the-old-writes-no-behaviour-change">Task 2: Split choosing units from the old writes (no behaviour change)</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/gateway.py</code> (<code>automatic_config()</code>, lines 2493-2796)
+- Test: <code>apps/predbat/tests/test_gateway.py</code></p>
+<p><strong>Interfaces:</strong>
+- Produces:
+  - <code>GatewayMQTT._choose_units(self) -&gt; bool</code>: every rule in today's <code>automatic_config()</code> up to and including setting
+    <code>_inverter_slot_serials</code>, <code>_pv_only_serials</code>, <code>_pv_only_counters</code>, <code>_suffix_to_serial</code> and the slots without a battery
+    size. It returns False on the deferred and aborted paths, logging and setting <code>_auto_configured = False</code> exactly as today.
+  - <code>GatewayMQTT._legacy_bindings(self) -&gt; dict</code>: pure; <code>{setting: value}</code> for every binding, site, <code>inverter_type</code> and
+    <code>num_inverters</code> write the old code made, with the same values and list order. It covers the <code>None</code> writes listed in
+    spec D2, but not <code>ems_total_*</code>, <code>ge_cloud_*</code>, <code>givtcp_rest</code> or the car settings. It returns <code>{}</code> when <code>_inverter_slot_serials</code> is empty. Units
+    come from <code>_discovery_unit(serial, units)</code>, so a listed inverter the hub is not reporting is included.
+  - <code>automatic_config()</code> in this task: <code>_choose_units()</code>, then <code>set_arg</code> for each <code>_legacy_bindings()</code> item, then the D5
+    writes and the <code>ems_total_*</code> writes as today, then <code>_register_ev_car()</code> and the state updates. The output is identical to today.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing test</strong> <code>TestLegacyBindings</code> in <code>test_gateway.py</code>, added to <code>run_gateway_tests()</code>. For each
+      fixture (single AIO; Gateway + two AIOs; Plant EMS; battery inverter + PV-only without a serial list; the same with
+      <code>gateway_inverter_serial</code>; <code>gateway_shared_ct</code> with two inverters; <code>gateway_integrate_power</code>; a slot without a battery
+      size), build the gateway with the existing <code>TestAutomaticConfig._make_gateway()</code> helpers. Run <code>automatic_config()</code>
+      capturing <code>set_arg</code>, and assert that <code>gw._legacy_bindings()</code> equals the captured writes restricted to its keys, and
+      that every captured binding/site/<code>inverter_type</code>/<code>num_inverters</code> key is in it.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test gateway &gt; /tmp/t2.log 2&gt;&amp;1</code>; fails with <code>AttributeError: _legacy_bindings</code>.</li>
+<li>[ ] <strong>Step 3: Implement</strong> the split as in Interfaces. Move code; do not change any rule.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test gateway --test discovery_contract</code>; all pass, including every existing automatic config test.</li>
+<li>[ ] <strong>Step 5: Commit</strong> <code>refactor(gateway): choose units separately from the configuration they produce</code>.</li>
+</ul>
+<h3 id="task-3-the-hub-opts-in-to-the-coordinator">Task 3: The Hub opts in to the coordinator</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/gateway.py</code> (<code>automatic_config()</code>, module constants, imports from <code>bindings</code>)
+- Modify: <code>apps/predbat/tests/test_gateway.py</code> (test helpers, <code>TestBuildDiscovery._configured</code>)
+- Test: <code>apps/predbat/tests/test_gateway.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: <code>_choose_units()</code>, <code>_legacy_bindings()</code> (Task 2).
+- Produces:
+  - <code>GATEWAY_KEEP_USER_SETTINGS</code> (module constant, Global Constraints).
+  - <code>automatic_config()</code>: <code>_choose_units()</code>; if False, return as today. Otherwise write the D5 settings, then
+    <code>allow_automatic_config(keep_user_settings=GATEWAY_KEEP_USER_SETTINGS, include_pv_only=True)</code>. If True, call
+    <code>refresh_discovery()</code>. If False, log <code>Warn: GatewayMQTT: automatic configuration needs the discovery coordinator, which is not available - no inverter is configured</code>
+    once per process (<code>self._automatic_unavailable_warned</code>). Then <code>_register_ev_car()</code> and the state updates. It no longer
+    writes <code>_legacy_bindings()</code> or <code>ems_total_*</code>.
+  - Test helper <code>_run_automatic_config(gw)</code> in <code>test_gateway.py</code>: <code>result = gw.automatic_config(); gw._args.update(gw._legacy_bindings()); return result</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong> in a new <code>TestDiscoveryOptIn</code> class (added to <code>run_gateway_tests()</code>):</li>
+<li><code>test_opts_in_with_keep_user_settings</code>: base whose coordinator is a recording stub; after <code>automatic_config()</code>, the stub
+    saw <code>component_name == "gateway"</code>, <code>keep_user_settings == GATEWAY_KEEP_USER_SETTINGS</code>, <code>include_pv_only is True</code>,
+    <code>skip_settings == ()</code> and <code>reset_settings == ()</code>.</li>
+<li><code>test_writes_no_binding_setting</code>: captured <code>set_arg</code> keys are exactly <code>{"ge_cloud_data", "ge_cloud_direct", "givtcp_rest"}</code>
+    (with <code>gateway_evc_automatic</code> off).</li>
+<li><code>test_ems_total_not_written</code>: the EMS fixture writes no <code>ems_total_*</code> key.</li>
+<li><code>test_no_coordinator_configures_nothing</code>: <code>gw.base.components = None</code>; no binding key is written, the Warn line is logged
+    once across two calls, and <code>_auto_configured</code> is True.</li>
+<li><code>test_keep_user_settings_has_no_coordinator_owned_keys</code>: <code>"inverter_type"</code> and <code>"num_inverters"</code> are not in <code>GATEWAY_KEEP_USER_SETTINGS</code>,
+    and <code>"battery_temperature_history"</code> is.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test gateway</code>; the new tests fail.</li>
+<li>[ ] <strong>Step 3: Implement</strong> as in Interfaces.</li>
+<li>[ ] <strong>Step 4: Migrate the existing tests.</strong> Replace each <code>gw.automatic_config()</code> whose test reads <code>gw._args</code> with
+      <code>_run_automatic_config(gw)</code>. Make <code>TestBuildDiscovery._configured</code> capture with <code>_run_automatic_config</code> instead of
+      <code>capture_automatic_config</code>. Delete or rewrite any test asserting <code>ems_total_*</code> writes as a test of their absence. No
+      other assertion changes; a test that needs any other change is a finding to report, not to silence.</li>
+<li>[ ] <strong>Step 5: Run</strong> <code>./run_all --test gateway --test discovery_contract --test discovery_automatic</code>; all pass.</li>
+<li>[ ] <strong>Step 6: Commit</strong> <code>feat(gateway): the PredBat Hub configures its inverters through discovery</code>.</li>
+</ul>
+<h3 id="task-4-the-checker">Task 4: The checker</h3>
+<p><strong>Files:</strong>
+- Modify: <code>apps/predbat/gateway.py</code>
+- Test: <code>apps/predbat/tests/test_gateway.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: <code>_legacy_bindings()</code>, <code>discovery_slot_map()</code>, <code>discovery_standby()</code>, <code>apps_yaml_value()</code>.
+- Produces:
+  - <code>GATEWAY_KNOWN_DIFFERENCES: dict[str, str]</code>: setting to reason, logged at Info. It starts empty; add an entry only for a
+    difference a Task 5 test proves is intended, with the reason.
+  - <code>GatewayMQTT.check_automatic_config(self, slots) -&gt; list[str]</code>: the Warn lines, following GivTCP's
+    <code>check_automatic_config()</code> contract. It is synchronous, has no I/O, never raises (a failure is one Info line and <code>[]</code>),
+    and logs each line once per process. Each driven serial's record <code>gateway:{serial}</code> is found in <code>discovery_slot_map()</code>.
+    Legacy entry n is compared with args at that slot. <code>SUMMED_SETTINGS</code> are compared as an ordered subsequence, and
+    <code>SITE_SETTINGS</code> and scalars directly. <code>num_inverters</code> is never compared. A record on standby is skipped, as are
+    the site and summed settings while any record is on standby. A difference is Info with the reason
+    <code>the user's apps.yaml value for the slot is kept</code> where <code>apps_yaml_value(setting)</code> gives the slot a value (or is a
+    single value); Info for a <code>GATEWAY_KNOWN_DIFFERENCES</code> key; Warn otherwise.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the failing tests</strong> in <code>TestCheckAutomaticConfig</code> (added to <code>run_gateway_tests()</code>):</li>
+<li><code>test_quiet_when_args_match</code>: args equal to <code>_legacy_bindings()</code> at a slot map <code>{"gateway:&lt;serial&gt;": 0}</code> → <code>[]</code> and no log lines.</li>
+<li><code>test_warns_on_difference</code>: <code>args["charge_rate"][0]</code> changed → one Warn line naming <code>charge_rate</code>.</li>
+<li><code>test_user_value_is_info</code>: the same with <code>apps.yaml</code> giving <code>charge_rate: ["number.mine"]</code> → <code>[]</code> and one Info line with the reason.</li>
+<li><code>test_scalar_user_value_is_info_on_two_inverters</code> (Review Focus 4): two inverters, <code>apps.yaml</code> <code>inverter_limit: 3600</code> → <code>[]</code>, Info lines.</li>
+<li><code>test_never_raises</code>: <code>_legacy_bindings</code> raising → <code>[]</code> and one Info line.</li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test gateway</code>; the new tests fail.</li>
+<li>[ ] <strong>Step 3: Implement</strong> as in Interfaces.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>./run_all --test gateway</code>; all pass.</li>
+<li>[ ] <strong>Step 5: Commit</strong> <code>feat(gateway): compare the discovery configuration with the previous automatic configuration</code>.</li>
+</ul>
+<h3 id="task-5-acceptance-through-the-real-coordinator">Task 5: Acceptance through the real coordinator</h3>
+<p><strong>Files:</strong>
+- Test: <code>apps/predbat/tests/test_discovery_automatic.py</code></p>
+<p><strong>Interfaces:</strong>
+- Consumes: everything above.
+- Produces: test helper <code>_gateway_site(status, apps_yaml=None, gecloud_records=None, givtcp_blobs=None, **attrs) -&gt; (base, gw, log_lines)</code>.
+  A <code>GatewayMQTT</code> built as <code>TestAutomaticConfig._make_gateway()</code> builds it, but on a <code>MockBase</code> with a <code>CoordinatorHarness</code>,
+  <code>component_name = "gateway"</code>, registered with the harness, <code>base.args_from_apps_yaml</code> and <code>base.args</code> set from <code>apps_yaml</code>.
+  It optionally files GE Cloud records first (as <code>_givtcp_site</code> does), or runs a real GivTCP component for <code>givtcp_blobs</code>.
+  It sets <code>gw._last_status = status</code> and runs <code>automatic_config()</code>.</p>
+<ul>
+<li>[ ] <strong>Step 1: Write the tests</strong> (each asserts <code>base.args</code> equals <code>_legacy_bindings()</code> for the binding settings, apart from
+      the stated differences, and that no <code>Warn: GatewayMQTT: discovery</code> line is logged). Add them to <code>test_discovery_automatic_all()</code>:</li>
+<li><code>test_accept_gateway_single_aio</code></li>
+<li><code>test_accept_gateway_two_aios_behind_gateway</code> (one slot: the Gateway's)</li>
+<li><code>test_accept_gateway_ems</code></li>
+<li><code>test_accept_gateway_pv_only</code> and <code>test_accept_gateway_pv_only_listed</code> (with <code>gateway_inverter_serial</code>)</li>
+<li><code>test_accept_gateway_pv_only_appears_later</code> (Review Focus 2: a second status adds it; <code>pv_today</code> only when counted)</li>
+<li><code>test_accept_gateway_shared_ct</code> and <code>test_accept_gateway_integrate_power</code></li>
+<li><code>test_accept_gateway_listed_inverter_unread</code> (Review Focus 1)</li>
+<li><code>test_accept_gateway_battery_size_arrives_later</code> (Review Focus 3)</li>
+<li><code>test_accept_gateway_deferred_keeps_slots</code> (Review Focus 5)</li>
+<li><code>test_accept_gateway_new_inverter_keeps_existing_slots</code>: a second status adds an AIO whose serial sorts first; the
+    existing AIO keeps slot 0 and the new one takes slot 1. This is the spec's slot-order behaviour change, so it is the
+    one place the result may differ from <code>_legacy_bindings()</code> order; the checker stays quiet because it matches by <code>device_id</code>.</li>
+<li><code>test_accept_gateway_display_only</code> (configures nothing; no opt-in)</li>
+<li><code>test_accept_gateway_user_override_wins</code>: <code>apps.yaml</code> gives <code>inverter_limit: ["sensor.mine"]</code> and <code>battery_temperature_history: "sensor.mine_temp"</code>;
+    both stay; Info lines, no Warn.</li>
+<li><code>test_accept_gateway_beats_givtcp_same_serial</code> (D7): the Hub drives, and GivTCP's record is on standby.</li>
+<li><code>test_accept_gateway_beats_gecloud_same_serial</code></li>
+<li>[ ] <strong>Step 2: Run</strong> <code>./run_all --test discovery_automatic &gt; /tmp/t5.log 2&gt;&amp;1</code>. Any failure is either a bug in Tasks 1-4 (fix
+      it there, with its own failing test first) or an intended difference (add it to <code>GATEWAY_KNOWN_DIFFERENCES</code> with its reason, and say so in the PR).</li>
+<li>[ ] <strong>Step 3: Commit</strong> <code>test(discovery): PredBat Hub acceptance through the real coordinator</code>.</li>
+</ul>
+<h3 id="task-6-docs-and-roadmap">Task 6: Docs and roadmap</h3>
+<p><strong>Files:</strong>
+- Modify: <code>docs/components.md</code> (the converted-components text near line 576), <code>docs/discovery-catalogue.md</code> (Automatic configuration's list of converted components), <code>docs/superpowers/plans/2026-12-05-discovery-rollout-roadmap.md</code></p>
+<ul>
+<li>[ ] <strong>Step 1:</strong> In <code>components.md</code>, replace "GE Cloud is the only component converted so far" with the current list
+      (GE Cloud, GivTCP, Fox Cloud, Solis Cloud, the PredBat Hub). Add a short Hub paragraph: discovery configures it; a
+      value in <code>apps.yaml</code> (or a predbat.com override) wins for every inverter setting; <code>ems_total_*</code> are no longer written.</li>
+<li>[ ] <strong>Step 2:</strong> Add the Hub to the catalogue's converted list, with the D3 rule for kept site settings.</li>
+<li>[ ] <strong>Step 3:</strong> Tick roadmap section 1's settled questions, naming the decisions.</li>
+<li>[ ] <strong>Step 4: Run</strong> <code>cd coverage &amp;&amp; ./run_pre_commit</code> (the full quick suite and the checks); all pass.</li>
+<li>[ ] <strong>Step 5: Commit</strong> <code>docs(discovery): the PredBat Hub is configured through discovery</code>.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

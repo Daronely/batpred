@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Fox Cloud: automatic configuration through discovery - Predbat Documentation</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Fox Cloud: automatic configuration through discovery";
+        var mkdocs_page_input_path = "superpowers/specs/2026-12-04-fox-discovery-automatic-config-design.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Predbat Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../what-does-predbat-do/">What does Predbat do?</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../caution/">Words of caution</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Installing & configuring Predbat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../installation-summary/">Install summary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../install/">Install details</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../inverter-setup/">Inverter setup</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../apps-yaml/">apps.yaml settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../energy-rates/">Energy rates</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../components/">Predbat Components</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../discovery-catalogue/">Discovery Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../load-ml/">ML Load Prediction</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../car-charging/">Car charging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../configuration-guide/">Configuration guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../customisation/">Customisation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../video-guides/">Video Guides</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../devices/">Support 3rd party devices/integrations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../manual-api/">Manual API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewing Predbat data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../output-data/">Output data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../web-interface/">Web Interface</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predbat-plan-card/">Predbat Plan card</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../creating-charts/">Creating the charts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../compare/">Comparing Energy Tariffs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../annual-prediction/">What If Annual Prediction</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predbat development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../todo-list/">To-do list</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../developing/">Developing on Predbat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../random-scenarios/">Random Scenario Benchmarking</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../rest_api/">Predbat REST API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../plugins/">🚀 Feature: Plugin System Implementation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../hub-live-display/">Optional measured Hub display feed</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Predheat</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../predheat/">Predheat</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Predbat Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Fox Cloud: automatic configuration through discovery</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="fox-cloud-automatic-configuration-through-discovery">Fox Cloud: automatic configuration through discovery</h1>
+<p>Third slice of discovery-driven inverter configuration, after GE Cloud (#6188) and GivTCP (#6514).</p>
+<h2 id="why">Why</h2>
+<p>Fox Cloud's <code>automatic_config()</code> still writes <code>apps.yaml</code> args itself, which is the pattern discovery is replacing. Fox already files a discovery record that names every entity <code>automatic_config()</code> binds, so the coordinator can configure from it the way it does for GE Cloud and GivTCP. That gives one configuration path and one catalogue that says what is driven and why.</p>
+<h2 id="goals">Goals</h2>
+<ul>
+<li>Fox opts in to the discovery coordinator; <code>automatic_config()</code> writes no inverter args.</li>
+<li>Nothing a Fox site sees today is lost. In particular, a battery inverter with its own PV <strong>and</strong> a metered third-party generator (CT2) keeps both in <code>pv_today</code> / <code>pv_power</code>.</li>
+<li>The old configuration survives as a pure <code>_legacy_bindings()</code>. A passive checker compares discovery's result with it and logs (Info for expected differences, Warn otherwise), as GE Cloud and GivTCP do.</li>
+</ul>
+<h2 id="non-goals">Non-goals</h2>
+<ul>
+<li>Failover between sources (discovery PR 2). No other component reports Fox inverters: the Fox Modbus route is HA templates, not a component.</li>
+<li>Changing which Fox devices are driven, or any entity Fox publishes.</li>
+</ul>
+<h2 id="anti-goals">Anti-goals</h2>
+<ul>
+<li>Generation counted twice, or dropped, on any site.</li>
+<li>A Fox site left unconfigured after the upgrade.</li>
+</ul>
+<h2 id="what-exists-verified-against-main-at-61633ee7">What exists (verified against main at 61633ee7)</h2>
+<ul>
+<li><code>FoxAPI.build_discovery()</code> reports one record per device:</li>
+<li>A driven record (hasBattery, a scheduler and capacity &gt; 0) has <code>inverter_type: FoxCloud</code>, <code>connection: cloud</code> and <code>composition: direct</code>, plus every entity <code>automatic_config()</code> binds.</li>
+<li>A PV-only device's record carries just <code>pv_today</code> and <code>pv_power</code>.</li>
+<li>Tests run the real <code>automatic_config()</code> against the record (<code>assert_record_agrees</code>, <code>assert_record_binds_nothing_extra</code>).</li>
+<li><code>automatic_config()</code> binds the following.</li>
+<li><code>pv_today</code>/<code>pv_power</code> are not indexed by inverter. They list:<ul>
+<li>the PV of every battery inverter that has PV;</li>
+<li>then, only when fewer battery inverters have PV than there are battery inverters, every PV-only device;</li>
+<li>then the third-party generation of every battery inverter that meters one.</li>
+</ul>
+</li>
+<li>A battery inverter with both PV and third-party generation therefore contributes two entries. Its record can hold only one, its own PV.</li>
+<li>With no PV anywhere, <code>pv_today</code>/<code>pv_power</code> are <code>[0]</code>.</li>
+<li><code>fox_automatic_ignore_pv</code> leaves <code>pv_today</code>/<code>pv_power</code> alone.</li>
+<li>It raises <code>ValueError</code> when no device qualifies as a battery inverter.</li>
+<li>Every key is written with <code>set_arg</code> (overwrite); no apps.yaml value wins.</li>
+<li>In the coordinator, <code>pv_today</code>, <code>pv_power</code> and the energy totals are SUMMED_SETTINGS. <code>desired_args()</code> writes them as follows:</li>
+<li>each slot's entry;</li>
+<li>then the site extras: the user's apps.yaml entries past <code>num_inverters</code>, then PV-only devices' entities when the source opted in with <code>include_pv_only</code>.</li>
+<li>A summed setting the source skips is left to the user entirely.</li>
+</ul>
+<h2 id="approaches-to-the-extra-generation-trefor-picked-b-4-dec-2026">Approaches to the extra generation (Trefor picked B, 4 Dec 2026)</h2>
+<ul>
+<li><strong>A. Fox-only.</strong> Accept the lost third-party generation as an expected difference. That is a regression for exactly the retrofit sites that have both.</li>
+<li><strong>B. Small coordinator extension.</strong> A record can name extra entities for a summed setting. The coordinator adds them to that setting's list wherever the record drives a slot. Today's totals are unchanged, and any later vendor with a CT2-style meter can use it. <strong>Picked.</strong></li>
+</ul>
+<h2 id="design">Design</h2>
+<h3 id="record-extra_entities">Record: <code>extra_entities</code></h3>
+<ul>
+<li><strong>Shape.</strong> A new inverters-section container, <code>extra_entities: {setting: [descriptor, ...]}</code>, with a matching <code>inverter_record(extra_entities=...)</code> keyword.</li>
+<li><strong>Keys.</strong> A closed set: SUMMED_SETTINGS (<code>load_today</code>, <code>import_today</code>, <code>export_today</code>, <code>pv_today</code>, <code>pv_power</code>). Any other key is dropped with the coordinator's usual "not a recognised key" warning.</li>
+<li><strong>Entries.</strong> Each is cleaned by <code>_clean_descriptor</code>, and must be an <code>entity_id</code> descriptor; a <code>value</code> stand-in adds nothing to a sum. A non-list value, an empty list, or any entry that fails drops the whole key, with the coordinator's usual "does not fit the container's type" warning. That is stricter than dropping entries one by one, and it means a half-valid list never adds part of a meter.</li>
+<li><strong>Same guards as <code>entities</code>.</strong> The key is checked for credential-looking names, and the container is published to the catalogue as reported.</li>
+<li><strong>Meaning.</strong> "Count these too, wherever this inverter is configured." It is a fact about what the inverter meters, so it travels with the record into its slot.</li>
+</ul>
+<h3 id="coordinator">Coordinator</h3>
+<ul>
+<li><strong>Slot entry.</strong> <code>_discovered_entry()</code> copies the record's <code>extra_entities</code> into the slot entry. A retained entry (the source sent no driven record this pass) keeps them, as it keeps its settings.</li>
+<li><strong>Writing the lists.</strong> For each summed setting, <code>desired_args()</code> writes, in order:
+  1. each slot's entry (as today);
+  2. each discovered slot's extra entity ids, in slot order;
+  3. the site extras (as today).</li>
+<li><strong>Exclusions.</strong></li>
+<li>A record on standby contributes nothing: it has no slot.</li>
+<li>A summed setting the source skips contributes nothing, extras included, as for the slot entries today.</li>
+<li><strong>No double counting.</strong> An extra whose entity id is already in the list being built (the user listed it in apps.yaml, say) is not added a second time.</li>
+<li><strong><code>pv_power</code>.</strong> It stays slot-indexed for its first <code>num_inverters</code> entries, so the extras land after them, where Predbat already counts entries as extra PV.</li>
+</ul>
+<h3 id="foxs-record">Fox's record</h3>
+<ul>
+<li>For a driven device with its own PV and a third-party generator, <code>entities.pv_today</code>/<code>pv_power</code> stay its own PV. <code>extra_entities</code> adds <code>{"pv_today": [feedin2], "pv_power": [meterpower2]}</code>.</li>
+<li>A device with third-party generation and no PV of its own is unchanged: its <code>pv_*</code> are the third-party entities.</li>
+<li>No other device gets <code>extra_entities</code>.</li>
+</ul>
+<h3 id="fox-opting-in">Fox opting in</h3>
+<ul>
+<li><strong>When.</strong> <code>run()</code> calls <code>automatic_config()</code> before the first <code>refresh_discovery()</code> when <code>fox_automatic</code> is on, as GivTCP does, so the coordinator configures from Fox's first report.</li>
+<li><strong>The call.</strong> <code>automatic_config()</code> becomes <code>allow_automatic_config(skip_settings, keep_user_settings=(), include_pv_only=True)</code>, then <code>refresh_discovery()</code>:</li>
+<li><code>skip_settings</code> is <code>("pv_today", "pv_power")</code> when <code>fox_automatic_ignore_pv</code> is set, else <code>()</code>.</li>
+<li><code>keep_user_settings=()</code> matches today, where every key is overwritten.</li>
+<li><code>include_pv_only</code> follows the previous rule (#2943): true while some Fox battery inverter has no PV of its own, and also true when Fox drives no battery at all (Fox solar beside another manufacturer's battery). Fox re-sends its options whenever the devices change that answer. <em>Revised after the final review and confirmed by Trefor, 4 Dec 2026: the code before this change was right for a battery plus PV-only site, and with no Fox battery the PV-only device is kept. The first draft counted PV-only devices always.</em></li>
+<li><strong>No coordinator</strong> (a bare base): one Warn line, and nothing is configured.</li>
+<li><strong>No device qualifies</strong> as a battery inverter: one Warn line saying so and why (no battery, no scheduler or no capacity), and no exception. The record refreshes every cycle, so a device whose detail arrives later is configured then. This replaces today's <code>ValueError</code>, which only made <code>run()</code> retry.</li>
+<li>The failure belongs to Predbat as a whole, not to Fox (Trefor, 4 Dec 2026). With no inverter configured by anything, <code>Inverter</code> already stops with "inverter_type is not set yet - waiting for ... to configure this inverter" (<code>inverter.py</code>). A Fox solar-only site whose battery is another manufacturer's therefore runs. Its Fox PV is added to <code>pv_today</code>/<code>pv_power</code> (<code>include_pv_only</code>) when that battery is configured through discovery. When the battery is configured by hand in <code>apps.yaml</code>, the coordinator still decides <code>pv_today</code>/<code>pv_power</code>, and only those: the hand-written lists with the Fox PV added after them (Trefor, 4 Dec 2026, after the PR review: "if there isn't a fox battery then solar will be discovered").</li>
+<li><strong><code>fox_automatic</code> off:</strong> nothing changes. Fox publishes and reports, and configures nothing.</li>
+</ul>
+<h3 id="legacy-plan-and-checker">Legacy plan and checker</h3>
+<ul>
+<li><strong><code>_legacy_bindings()</code></strong> is today's <code>automatic_config()</code> body returning <code>{setting: value}</code>. It is pure, and gives <code>{}</code> when no device qualifies. It exists only for the checker, to be deleted once the checker has been quiet on real installs.</li>
+<li><strong><code>check_automatic_config(slots)</code></strong> follows GivTCP's:</li>
+<li>It finds each driven device's slot through <code>discovery_slot_map()</code> and compares per-slot settings at that slot.</li>
+<li>It compares summed settings by content, not order, since order does not change a sum and the coordinator's order differs from today's.<ul>
+<li>Every entity id the legacy list holds must be in the live list.</li>
+<li>Zero stand-ins are ignored on both sides: today's single <code>[0]</code> and discovery's per-slot <code>0</code> both sum to 0.</li>
+<li>Further live entries are not differences: the user's extras, or another source's inverters.</li>
+<li>An entity id the live list holds twice is a Warn: generation counted twice.</li>
+</ul>
+</li>
+<li>It does not compare <code>num_inverters</code>.</li>
+<li>It skips a skipped setting.</li>
+<li><strong>Any other difference</strong> is a Warn line. The checker logs one "matches" line when there are no Warns. It is synchronous, does no I/O, never raises, and changes no configuration.</li>
+</ul>
+<h2 id="behaviour-changes-for-the-release-note">Behaviour changes for the release note</h2>
+<ul>
+<li>Fox Cloud configures through discovery. <code>apps.yaml</code> inverter entries are replaced from Fox's records, as with GE Cloud.</li>
+<li>A Fox PV-only device is counted in <code>pv_today</code>/<code>pv_power</code> as today (#2943), and also when Fox has no battery inverter at all, so Fox solar beside another manufacturer's battery is counted.</li>
+<li>An inverter configured by hand as <code>FoxESS</code>/<code>FoxCloud</code> beside discovery's Fox inverters is kept, and Predbat warns that it is probably the same inverter (today's configuration overwrote it).</li>
+<li>No battery inverter found is now a warning, not a component error.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<ul>
+<li><strong>Coordinator:</strong> <code>extra_entities</code> validation (closed keys, entity-id only, credential guard, non-list).</li>
+<li><strong>Bindings:</strong></li>
+<li>extras appended after slot entries and before site extras;</li>
+<li>not added for standby records or skipped settings;</li>
+<li>deduplicated against the user's entries;</li>
+<li>kept for a retained entry;</li>
+<li>for <code>pv_power</code>, landing after the slot-indexed part.</li>
+<li><strong>Contract:</strong> <code>assert_record_agrees</code> / <code>assert_record_binds_nothing_extra</code> understand <code>extra_entities</code>, so the existing Fox agreement test checks the both-PV-and-CT2 device's third-party entries. Today it passes that device only because it compares entry <code>index</code> of the PV lists and never reaches the second entry.</li>
+<li><strong>Fox:</strong></li>
+<li>the record's <code>extra_entities</code>;</li>
+<li>opt-in arguments, including <code>fox_automatic_ignore_pv</code>;</li>
+<li>opting in before the first report;</li>
+<li>no exception when nothing qualifies;</li>
+<li><code>_legacy_bindings()</code> equal to today's writes, by converting the existing <code>automatic_config()</code> tests;</li>
+<li>the checker's Info and Warn lines.</li>
+<li><strong>Acceptance, with a real <code>FoxAPI</code> against the real <code>Coordinator</code>.</strong> For each site below, discovery's args sum to the same <code>pv_today</code>/<code>pv_power</code> as <code>_legacy_bindings()</code>, and the checker logs no Warn:</li>
+<li>one battery inverter with PV;</li>
+<li>two battery inverters;</li>
+<li>a battery inverter plus a PV-only device;</li>
+<li>a battery inverter with PV and a CT2 generator;</li>
+<li>a battery inverter whose only generation is CT2;</li>
+<li><code>fox_automatic_ignore_pv</code>;</li>
+<li>nothing qualifying.</li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><code>docs/discovery-catalogue.md</code>: the <code>extra_entities</code> container.</li>
+<li><code>docs/components.md</code> (Fox): configured through discovery; the PV-only and no-battery behaviour changes.</li>
+</ul>
+<h2 id="left-to-the-builder">Left to the builder</h2>
+<ul>
+<li>Exact log wording. It follows GE Cloud's and GivTCP's lines.</li>
+<li>Whether the multiset comparison is shared with GivTCP's checker or local to Fox.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
